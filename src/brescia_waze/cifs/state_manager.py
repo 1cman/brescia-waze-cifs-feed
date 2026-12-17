@@ -18,6 +18,7 @@ from brescia_waze.config import (
 )
 from brescia_waze.geo.osm_snapper import ResolvedSegment
 from brescia_waze.models import CifsEvent, DailySchedule, RawOrdinance, RoadMeasure
+from brescia_waze.parser.prefilter import is_non_vehicular_measure_text
 
 ROME_TZ = ZoneInfo(TIMEZONE_NAME)
 _DAY_NAMES = (
@@ -287,15 +288,19 @@ class StateManager:
         return upserted
 
     def refresh_and_prune(self, now: Optional[datetime] = None) -> None:
-        """Update statuses (scheduled/active/expired) and prune events >24h past endtime."""
+        """Update statuses (scheduled/active/expired) and prune expired, revoked, or non-vehicular events."""
         now_dt = (now or datetime.now(ROME_TZ)).astimezone(ROME_TZ)
         cutoff = now_dt - timedelta(hours=EXPIRED_RETENTION_HOURS)
         to_delete: list[str] = []
+        pruned_non_vehicular_sources: set[str] = set()
 
         for eid, ev in self.events.items():
             end_dt = parse_iso_rome(ev.endtime)
             start_dt = parse_iso_rome(ev.starttime)
-            if ev.status == "revoked" or end_dt < cutoff:
+            if is_non_vehicular_measure_text(ev.street, ev.description):
+                to_delete.append(eid)
+                pruned_non_vehicular_sources.add(ev.source_id)
+            elif ev.status == "revoked" or end_dt < cutoff:
                 to_delete.append(eid)
             elif end_dt < now_dt:
                 ev.status = "expired"
@@ -306,6 +311,18 @@ class StateManager:
 
         for eid in to_delete:
             del self.events[eid]
+
+        if pruned_non_vehicular_sources:
+            remaining_sources = {ev.source_id for ev in self.events.values()}
+            for sid in pruned_non_vehicular_sources:
+                if sid not in remaining_sources and sid in self.processed_acts:
+                    self.processed_acts[sid]["status"] = "ignored"
+                    self.processed_acts[sid]["note"] = (
+                        "Escluso: chiusura relativa a corsia/pista ciclabile, "
+                        "strada ciclopedonale, sentiero o strada/area pedonale "
+                        "(non viabilità automobilistica)"
+                    )
+                    self.processed_acts[sid]["updated_at"] = now_dt.isoformat(timespec="seconds")
 
     def active_feed_events(self, now: Optional[datetime] = None) -> list[CifsEvent]:
         """Return events eligible to appear in the Waze CIFS feed."""

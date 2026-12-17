@@ -90,6 +90,76 @@ _TRANSIT_OVERRIDE_RE = re.compile(
     re.IGNORECASE,
 )
 
+_NON_VEHICULAR_INFRA_CORE = (
+    r"corsi[ae]\s+ciclab\w*"
+    r"|pist[ae]\s+ciclab\w*"
+    r"|pist[ae]\s+ciclopedonal\w*"
+    r"|strad[ae]\s+ciclopedonal\w*"
+    r"|percors[oi]\s+ciclopedonal\w*"
+    r"|ciclopedonal[ei]"
+    r"|ciclovi[ae]"
+    r"|sentier[oi]"
+    r"|strad[ae]\s+pedonal\w*"
+    r"|are[ae]\s+pedonal\w*"
+    r"|zon[ae]\s+pedonal\w*"
+)
+
+_NON_VEHICULAR_MEASURE_RE = re.compile(
+    rf"(?<!attraversamento\s)\b(?:{_NON_VEHICULAR_INFRA_CORE}|percors[oi]\s+pedonal\w*|marciapied[ei])\b",
+    re.IGNORECASE,
+)
+
+_NON_VEHICULAR_TITLE_RE = re.compile(
+    rf"(?<!attraversamento\s)\b(?:{_NON_VEHICULAR_INFRA_CORE}|fruizione\s+escursionistica)\b",
+    re.IGNORECASE,
+)
+
+_NON_VEHICULAR_CLOSURE_TARGET_RE = re.compile(
+    rf"\b(?:chiusur[ae]|chius[oaie]|divieto\s+d[i'’]\s*(?:accesso|transito|circolazione)|interdizione|sospensione|soppressione|vieta)\b"
+    rf"[^.;\n]{{0,140}}(?<!attraversamento\s)\b(?:{_NON_VEHICULAR_INFRA_CORE})\b",
+    re.IGNORECASE,
+)
+
+_VEHICULAR_ROAD_OVERRIDE_RE = re.compile(
+    r"\b(?:"
+    r"carreggiat[ae]"
+    r"|controstrad[ae]"
+    r"|traffico\s+veicolare"
+    r"|circolazione\s+veicolare"
+    r"|transito\s+veicolare"
+    r"|viabilit[àa]\s+ordinaria"
+    r"|corsia\s+veicolare"
+    r"|senso\s+unico\s+alternato"
+    r"|istituzione\s+del\s+senso\s+unico"
+    r"|doppio\s+senso\s+di\s+circolazione"
+    r"|restringimento\s+(?:di|della)\s+carreggiata"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def is_non_vehicular_measure_text(street_name: str, description: str = "") -> bool:
+    """Return True if a measure targets a bike lane, cycleway, trail, or pedestrian path/area."""
+    combined = " ".join(f"{street_name or ''} {description or ''}".split())
+    if not combined:
+        return False
+    return bool(_NON_VEHICULAR_MEASURE_RE.search(combined))
+
+
+def is_non_vehicular_only_ordinance(title: str, raw_text: str = "") -> bool:
+    """Return True if an ordinance restricts only cycleways, cycle/pedestrian paths, trails, or pedestrian streets."""
+    norm_title = " ".join((title or "").split())
+    norm_raw = " ".join((raw_text or "").split())
+    combined = f"{norm_title}\n{norm_raw}".strip()
+    if not combined:
+        return False
+    if _VEHICULAR_ROAD_OVERRIDE_RE.search(combined):
+        return False
+    return bool(
+        _NON_VEHICULAR_TITLE_RE.search(norm_title)
+        or _NON_VEHICULAR_CLOSURE_TARGET_RE.search(combined)
+    )
+
 
 def is_traffic_candidate(title: str, category: str = "") -> bool:
     """Return True if an ordinance title/category likely concerns road traffic or works."""
@@ -101,6 +171,9 @@ def is_traffic_candidate(title: str, category: str = "") -> bool:
         return False
 
     if _PARKING_ONLY_TITLE_RE.search(t) and not _TRANSIT_OVERRIDE_RE.search(t):
+        return False
+
+    if _NON_VEHICULAR_TITLE_RE.search(t) and not _VEHICULAR_ROAD_OVERRIDE_RE.search(t):
         return False
 
     has_strong_traffic = any(kw in combined for kw in STRONG_TRAFFIC_KEYWORDS)

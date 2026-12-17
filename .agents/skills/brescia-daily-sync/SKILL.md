@@ -84,8 +84,10 @@ Per **ogni** elemento in `pending_items`, analizza `ordinance.title` + `ordinanc
 #### Regole semantiche e toponomastiche obbligatorie
 
 1. **Pertinenza (`relevant`)**:
-   - `true` solo se l'ordinanza modifica la circolazione veicolare (chiusure totali, divieti di transito, sensi unici temporanei, sensi unici alternati, restringimenti di carreggiata, lavori in sede stradale).
-   - `false` (con `measures: []`) se riguarda **solo** divieti di sosta / rimozione forzata (senza chiusura o restringimento corsie), aree esclusivamente pedonali, o provvedimenti non stradali / annullati (`[Annullato]`).
+   - `true` solo se l'ordinanza modifica la circolazione veicolare automobilistica sulla carreggiata stradale (chiusure totali, divieti di transito veicolare, sensi unici temporanei, sensi unici alternati, restringimenti di carreggiata, lavori in sede stradale veicolare).
+   - **Non deve mai essere applicata alcuna chiusura** se l'ordinanza (o una singola misura) riguarda **corsie o piste ciclabili, ciclovie, strade/piste/percorsi ciclopedonali, sentieri/boschi, marciapiedi o strade/aree pedonali**:
+     - Se l'ordinanza interessa **solo** tali infrastrutture (anche con formule come `"divieto d'accesso e transito carraio, pedonale e ciclabile al bosco ... e alla ciclopedonale tra Via A e Via B"`), oppure **solo** divieti di sosta / rimozione forzata o provvedimenti non stradali / annullati (`[Annullato]`), imposta `relevant: false` e `measures: []` (non trasformare mai le vie citate come estremi geografici del percorso ciclopedonale in chiusure per le auto).
+     - Se un'ordinanza mista chiude/sopprime una pista o corsia ciclabile insieme a un distinto provvedimento sulla carreggiata automobilistica (es. chiusura controstrada o senso unico auto), ometti completamente la misura sulla pista/corsia ciclabile ed estrai **solo** il provvedimento sulla carreggiata per le auto.
 2. **Regola UNA STRADA = UN ELEMENTO**: se un'ordinanza interessa più vie distinte, genera un oggetto `RoadMeasure` separato per **ciascuna** singola via/strada. Non unire due vie diverse nello stesso `street_name`.
 3. **Tipo e sottotipo** (`measure_type` / `subtype`):
    - `ROAD_CLOSED` + `ROAD_CLOSED_CONSTRUCTION`: chiusura totale al transito di tutte le corsie per lavori/scavi/cantieri (anche con eccezione "eccetto residenti" o "mezzi di soccorso").

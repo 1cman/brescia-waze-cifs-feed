@@ -37,6 +37,10 @@ from brescia_waze.models import (
 )
 from brescia_waze.parser.ordinance_analyzer import analyze_ordinance
 from brescia_waze.parser.pdf_extractor import extract_text_from_pdf_bytes
+from brescia_waze.parser.prefilter import (
+    is_non_vehicular_measure_text,
+    is_non_vehicular_only_ordinance,
+)
 from brescia_waze.preview.render_map import render_preview_html
 
 logger = logging.getLogger(__name__)
@@ -210,6 +214,34 @@ def apply_precomputed_analyses(
         for m in analysis.measures:
             if len(m.short_description) > MAX_DESCRIPTION_LEN:
                 m.short_description = m.short_description[:MAX_DESCRIPTION_LEN].rstrip()
+        if analysis.relevant:
+            if is_non_vehicular_only_ordinance(ord_obj.title, ord_obj.raw_text):
+                analysis = OrdinanceAnalysis(
+                    relevant=False,
+                    reason=(
+                        "Escluso automaticamente: ordinanza relativa esclusivamente a "
+                        "corsie/piste ciclabili, strade ciclopedonali, sentieri o strade/aree pedonali "
+                        "(nessuna chiusura per auto)."
+                    ),
+                    measures=[],
+                )
+            elif analysis.measures:
+                orig_count = len(analysis.measures)
+                analysis.measures = [
+                    m
+                    for m in analysis.measures
+                    if not (
+                        m.action_type == "NEW"
+                        and is_non_vehicular_measure_text(m.street_name, m.short_description)
+                    )
+                ]
+                if orig_count > 0 and not analysis.measures:
+                    analysis.relevant = False
+                    analysis.measures = []
+                    analysis.reason = (
+                        "Escluso automaticamente: tutte le misure riguardano "
+                        "corsie/piste ciclabili, strade ciclopedonali, sentieri o strade/aree pedonali."
+                    )
         analyzed_items.append((ord_obj, item.pdf_url, analysis))
         if analysis.relevant:
             for m in analysis.measures:

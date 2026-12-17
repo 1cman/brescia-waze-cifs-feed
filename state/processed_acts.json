@@ -61,9 +61,9 @@
       "act_number": "9342",
       "act_year": 2026,
       "title": "ORDINANZA DI DIVIETO D’ACCESSO E TRANSITO CARRAIO, PEDONALE E CICLABILE AL BOSCO DI S.ANNA E ALLA CICLOPEDONALE A FONDO STERRATO TRA VIA DEL SANTELLONE E VIA DEL CARRETTO.",
-      "status": "accepted",
-      "note": "",
-      "updated_at": "2026-12-17T16:16:17+01:00"
+      "status": "ignored",
+      "note": "Escluso: chiusura relativa a corsia/pista ciclabile, strada ciclopedonale, sentiero o strada/area pedonale (non viabilità automobilistica)",
+      "updated_at": "2026-12-17T21:11:36+01:00"
     },
     "2863940": {
       "act_number": "9326",

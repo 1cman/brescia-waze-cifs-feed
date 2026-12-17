@@ -251,6 +251,112 @@ class TestPrefilterAndAnalyzer(unittest.TestCase):
         self.assertFalse(_is_valid_street_or_landmark("Via Donegani"))
         self.assertFalse(_is_valid_street_or_landmark("Piazza Loggia"))
 
+    def test_prefilter_rejects_bike_cycle_pedestrian_and_trail_titles(self) -> None:
+        self.assertFalse(
+            is_traffic_candidate(
+                "ORDINANZA DI DIVIETO D’ACCESSO E TRANSITO CARRAIO, PEDONALE E CICLABILE AL BOSCO DI S.ANNA E ALLA CICLOPEDONALE A FONDO STERRATO TRA VIA DEL SANTELLONE E VIA DEL CARRETTO.",
+                "ATTI AMMINISTRATIVI / ORDINANZE",
+            )
+        )
+        self.assertFalse(
+            is_traffic_candidate(
+                "ORDINANZA CHIUSURA PISTA CICLABILE VIA MILANO",
+                "ATTI AMMINISTRATIVI / ORDINANZE",
+            )
+        )
+        self.assertFalse(
+            is_traffic_candidate(
+                "ORDINANZA CHIUSURA CORSIA CICLABILE VIALE VENEZIA",
+                "ATTI AMMINISTRATIVI / ORDINANZE",
+            )
+        )
+        self.assertFalse(
+            is_traffic_candidate(
+                "ORDINANZA CHIUSURA SENTIERO COLLINE DI BRESCIA",
+                "ATTI AMMINISTRATIVI / ORDINANZE",
+            )
+        )
+        self.assertFalse(
+            is_traffic_candidate(
+                "ORDINANZA DIVIETO DI TRANSITO STRADA PEDONALE CORSO ZANARDELLI",
+                "ATTI AMMINISTRATIVI / ORDINANZE",
+            )
+        )
+        self.assertTrue(
+            is_traffic_candidate(
+                "ORDINANZA CHIUSURA CARREGGIATA E PISTA CICLABILE VIA DIVISIONE ACQUI",
+                "ATTI AMMINISTRATIVI / ORDINANZE",
+            )
+        )
+
+    def test_heuristic_rejects_non_vehicular_closures_and_keeps_mixed_vehicular(self) -> None:
+        ord_santellone = RawOrdinance(
+            source_id="2864390",
+            act_number="9342",
+            act_year=2026,
+            title="ORDINANZA DI DIVIETO D’ACCESSO E TRANSITO CARRAIO, PEDONALE E CICLABILE AL BOSCO DI S.ANNA E ALLA CICLOPEDONALE A FONDO STERRATO TRA VIA DEL SANTELLONE E VIA DEL CARRETTO.",
+            raw_text=(
+                "RITENUTO che il cantiere forestale è incompatibile con la fruizione in sicurezza "
+                "dell'intero bosco comunale di S. Anna, comprensivo della pista ciclopedonale a fondo "
+                "sterrato tra via del Santellone e via del Carretto. VIETA dal 21 al 31 dicembre 2026 "
+                "l'accesso e la fruizione escursionistica."
+            ),
+        )
+        self.assertFalse(analyze_ordinance_heuristic(ord_santellone).relevant)
+
+        ord_bike_lane = RawOrdinance(
+            source_id="990001",
+            act_number="9901",
+            act_year=2026,
+            title="ORDINANZA CHIUSURA CORSIA CICLABILE VIA SOLFERINO",
+            raw_text="ORDINA la chiusura della corsia ciclabile in Via Solferino dal 21/12/2026 al 22/12/2026.",
+        )
+        self.assertFalse(analyze_ordinance_heuristic(ord_bike_lane).relevant)
+
+        ord_trail = RawOrdinance(
+            source_id="990002",
+            act_number="9902",
+            act_year=2026,
+            title="ORDINANZA CHIUSURA SENTIERO N. 1 MADDALENA",
+            raw_text="ORDINA il divieto di transito sul sentiero n. 1 della Maddalena dal 21/12/2026 al 23/12/2026.",
+        )
+        self.assertFalse(analyze_ordinance_heuristic(ord_trail).relevant)
+
+        ord_pedestrian = RawOrdinance(
+            source_id="990003",
+            act_number="9903",
+            act_year=2026,
+            title="ORDINANZA CHIUSURA STRADA PEDONALE CORSO ZANARDELLI",
+            raw_text="ORDINA la chiusura della strada pedonale in Corso Zanardelli il giorno 22/12/2026.",
+        )
+        self.assertFalse(analyze_ordinance_heuristic(ord_pedestrian).relevant)
+
+        ord_mixed = RawOrdinance(
+            source_id="2865814",
+            act_number="9371",
+            act_year=2026,
+            title="ORDINANZA VIA DIVISIONE ACQUI - PROVVEDIMENTI LIMITATIVI AL TRAFFICO",
+            raw_text=(
+                "ORDINA dalle ore 8,00 del 21 dicembre 2026 al 28 luglio 2027: "
+                "la soppressione della pista ciclabile direzione est-ovest e la chiusura della "
+                "controstrada di Via Divisione Acqui dal civico 102 a Via Lunga."
+            ),
+        )
+        self.assertTrue(analyze_ordinance_heuristic(ord_mixed).relevant)
+
+        ord_vehicular_with_sidewalk_note = RawOrdinance(
+            source_id="2865183",
+            act_number="9365",
+            act_year=2026,
+            title="ORDINANZA VIA QUINTA VILL. BADIA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO",
+            raw_text=(
+                "ORDINA il 21 dicembre 2026 dalle ore 9,00 alle ore 17,00 la chiusura al transito "
+                "veicolare in Via Quinta Villaggio Badia fronte civico 134; venga garantito un percorso "
+                "in sicurezza per i pedoni sul marciapiede."
+            ),
+        )
+        self.assertTrue(analyze_ordinance_heuristic(ord_vehicular_with_sidewalk_note).relevant)
+
 
 if __name__ == "__main__":
     unittest.main()

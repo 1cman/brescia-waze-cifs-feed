@@ -1,29 +1,27 @@
 {
-  "timestamp": "2026-12-17T20:53:04+01:00",
+  "timestamp": "2026-12-17T21:11:36+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
   "gemini_enabled": false,
-  "fetched_candidates": 23,
-  "newly_analyzed": 3,
-  "relevant_acts": 1,
-  "accepted_events": 29,
+  "fetched_candidates": 22,
+  "newly_analyzed": 0,
+  "relevant_acts": 0,
+  "accepted_events": 27,
   "review_needed_count": 0,
-  "closures_count": 22,
+  "closures_count": 20,
   "incidents_count": 7,
   "gemini_model": "Antigravity Agent (Flash)",
   "gemini_calls_succeeded": 0,
   "gemini_calls_failed": 0,
   "gemini_last_error": null,
-  "osm_ways_loaded": 628,
-  "osm_streets_indexed": 108,
-  "osm_boundary_loaded": true,
-  "osm_cache_hits": 619,
+  "osm_ways_loaded": 0,
+  "osm_streets_indexed": 0,
+  "osm_boundary_loaded": false,
+  "osm_cache_hits": 0,
   "osm_overpass_ways": 0,
-  "osm_nominatim_ways": 9,
-  "osm_errors": [
-    "Overpass unavailable for batch (Sovera, Capriolo, Goffredo)"
-  ],
+  "osm_nominatim_ways": 0,
+  "osm_errors": [],
   "albo_probe_summary": [
     {
       "source_id": "2869053",
@@ -31,7 +29,7 @@
       "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
       "title": "REALIZZAZIONE DI SEGNALETICA ORIZZONTALE E VERTICALE NELL’AMBITO DEL PROGETTO DI VIABILITÀ RELATIVO ALL'AMPLIAMENTO DELL",
       "attachments_count": 4,
-      "pdf_chars": 4805
+      "pdf_chars": 1101
     },
     {
       "source_id": "2869003",
@@ -39,7 +37,7 @@
       "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
       "title": "INDENNITÀ DI CIVICO RISTORO RELATIVA AD INTERFERENZE CON IL TRASPORTO PUBBLICO DEI LAVORI DI MANOMISSIONE DEL SUOLO PUBB",
       "attachments_count": 4,
-      "pdf_chars": 3634
+      "pdf_chars": 1053
     },
     {
       "source_id": "2868011",

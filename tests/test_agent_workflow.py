@@ -465,6 +465,135 @@ class TestAgentWorkflow(unittest.TestCase):
             self.assertEqual(dry_payload["stats"]["closures_count"], 1)
             self.assertFalse(docs_dir.exists())
 
+    def test_non_vehicular_guardrail_filters_measures_and_prunes_existing_events(self) -> None:
+        now_dt = datetime(2026, 12, 17, 12, 0, tzinfo=ROME)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            state_dir = tmp_path / "state"
+            docs_dir = tmp_path / "docs"
+
+            mgr = StateManager(state_dir)
+            mgr.events["BS-2026-9342-01"] = CifsEvent(
+                id="BS-2026-9342-01",
+                source_id="2864390",
+                act_number="9342",
+                source_url="https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2864390",
+                creationtime="2026-12-17T10:00:00+01:00",
+                updatetime="2026-12-17T10:00:00+01:00",
+                description="Chiusura ciclopedonale - Ord. 9342/2026",
+                type="ROAD_CLOSED",
+                subtype="ROAD_CLOSED_CONSTRUCTION",
+                street="Via del Santellone",
+                polyline="45.534120 10.215430 45.535200 10.217400",
+                direction="BOTH_DIRECTIONS",
+                starttime="2026-12-21T00:00:00+01:00",
+                endtime="2026-12-31T23:59:59+01:00",
+                status="scheduled",
+            )
+            mgr.processed_acts["2864390"] = {
+                "act_number": "9342",
+                "act_year": 2026,
+                "title": "ORDINANZA Ciclopedonale Santellone",
+                "status": "accepted",
+                "note": "",
+                "updated_at": "2026-12-17T10:00:00+01:00",
+            }
+            mgr.save()
+
+            ord_cycle_only = RawOrdinance(
+                source_id="7009342",
+                act_number="9942",
+                act_year=2026,
+                title="ORDINANZA DI DIVIETO D’ACCESSO AL BOSCO E ALLA CICLOPEDONALE TRA VIA DEL SANTELLONE E VIA DEL CARRETTO",
+                raw_text="VIETA l'accesso alla pista ciclopedonale tra Via Solferino e Via Romanino dal 21/12/2026 al 31/12/2026.",
+            )
+            ord_mixed = RawOrdinance(
+                source_id="7009371",
+                act_number="9971",
+                act_year=2026,
+                title="ORDINANZA VIA SOLFERINO - PROVVEDIMENTI LIMITATIVI AL TRAFFICO",
+                raw_text=(
+                    "ORDINA dal 18/12/2026 al 22/12/2026 la soppressione della pista ciclabile "
+                    "e la chiusura della carreggiata di Via Solferino tra Via Romanino e Via XX Settembre."
+                ),
+            )
+            batch = fetch_pending_ordinances(
+                state_dir=state_dir,
+                ordinances_override=[ord_cycle_only, ord_mixed],
+                now=now_dt,
+            )
+
+            analyses = {
+                "7009342": OrdinanceAnalysis(
+                    relevant=True,
+                    reason="Chiusura ciclopedonale",
+                    measures=[
+                        RoadMeasure(
+                            street_name="Via Solferino",
+                            measure_type="ROAD_CLOSED",
+                            subtype="ROAD_CLOSED_CONSTRUCTION",
+                            direction_hint="BOTH_DIRECTIONS",
+                            start_datetime="2026-12-21T00:00:00+01:00",
+                            end_datetime="2026-12-31T23:59:59+01:00",
+                            short_description="Chiusura ciclopedonale - Ord. 9942/2026",
+                            confidence=0.9,
+                        )
+                    ],
+                ),
+                "7009371": OrdinanceAnalysis(
+                    relevant=True,
+                    reason="Ordinanza mista pista ciclabile + carreggiata",
+                    measures=[
+                        RoadMeasure(
+                            street_name="Via Solferino",
+                            measure_type="ROAD_CLOSED",
+                            subtype="ROAD_CLOSED_CONSTRUCTION",
+                            direction_hint="BOTH_DIRECTIONS",
+                            start_datetime="2026-12-18T08:00:00+01:00",
+                            end_datetime="2026-12-22T18:00:00+01:00",
+                            short_description="Chiusura pista ciclabile - Ord. 9971",
+                            confidence=0.9,
+                        ),
+                        RoadMeasure(
+                            street_name="Via Solferino",
+                            from_landmark="Via Romanino",
+                            to_landmark="Via XX Settembre",
+                            measure_type="ROAD_CLOSED",
+                            subtype="ROAD_CLOSED_CONSTRUCTION",
+                            direction_hint="BOTH_DIRECTIONS",
+                            start_datetime="2026-12-18T08:00:00+01:00",
+                            end_datetime="2026-12-22T18:00:00+01:00",
+                            short_description="Chiusura carreggiata - Ord. 9971/2026",
+                            confidence=0.95,
+                        ),
+                    ],
+                ),
+            }
+
+            stats = apply_precomputed_analyses(
+                batch,
+                analyses,
+                docs_dir=docs_dir,
+                state_dir=state_dir,
+                xsd_path=None,
+                osm_index_override=_extended_osm_index(),
+                dry_run=False,
+                now=now_dt,
+            )
+
+            self.assertEqual(stats["accepted_events"], 1)
+            self.assertEqual(stats["closures_count"], 1)
+            self.assertEqual(stats["review_needed_count"], 0)
+
+            reloaded = StateManager(state_dir)
+            self.assertNotIn("BS-2026-9342-01", reloaded.events)
+            self.assertEqual(reloaded.processed_acts["2864390"]["status"], "ignored")
+            self.assertEqual(reloaded.processed_acts["7009342"]["status"], "ignored")
+            self.assertEqual(reloaded.processed_acts["7009371"]["status"], "accepted")
+            remaining_events = list(reloaded.events.values())
+            self.assertEqual(len(remaining_events), 1)
+            self.assertEqual(remaining_events[0].description, "Chiusura carreggiata - Ord. 9971/2026")
+
 
 if __name__ == "__main__":
     unittest.main()

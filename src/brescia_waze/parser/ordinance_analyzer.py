@@ -19,6 +19,10 @@ from brescia_waze.models import (
     RawOrdinance,
     RoadMeasure,
 )
+from brescia_waze.parser.prefilter import (
+    is_non_vehicular_measure_text,
+    is_non_vehicular_only_ordinance,
+)
 
 try:
     from google import genai
@@ -136,7 +140,7 @@ GEMINI_SYSTEM_PROMPT = """Sei un analizzatore esperto di ordinanze stradali ital
 
 Regole rigide da seguire:
 1. Valuta se l'ordinanza comporta modifiche reali alla circolazione veicolare (chiusure totali, divieti di transito, sensi unici temporanei, sensi unici alternati, restringimenti di carreggiata, lavori in sede stradale).
-2. Se l'ordinanza riguarda SOLO divieti di sosta con rimozione forzata (senza chiusura o restringimento di corsie/transito) oppure aree esclusivamente pedonali, imposta relevant=false.
+2. NON applicare MAI alcuna chiusura se l'ordinanza (o la singola misura) riguarda corsie o piste ciclabili, ciclovie, strade/piste/percorsi ciclopedonali, sentieri/boschi, marciapiedi o strade/aree pedonali, oppure SOLO divieti di sosta con rimozione forzata (senza chiusura o restringimento della carreggiata automobilistica). Se l'ordinanza riguarda solo tali percorsi non veicolari (anche se cita "transito carraio, pedonale e ciclabile" su una pista sterrata/bosco individuata "tra Via A e Via B"), imposta relevant=false e measures=[] senza trasformare mai Via A e Via B in chiusure per le auto; nelle ordinanze miste estrai solo le misure sulla carreggiata automobilistica.
 3. REGOLA UNA STRADA = UN ELEMENTO: se l'ordinanza chiude o interessa più vie distinte, crea un oggetto RoadMeasure separato per CIASCUNA singola via/strada. Non unire due vie diverse in un unico RoadMeasure.
 4. Tipo e sottotipo:
    - ROAD_CLOSED + ROAD_CLOSED_CONSTRUCTION: chiusura totale al transito di tutte le corsie per lavori/scavi/cantieri (anche se con eccezione "eccetto residenti" o "mezzi di soccorso").
@@ -194,6 +198,16 @@ def analyze_ordinance_heuristic(ordinance: RawOrdinance) -> OrdinanceAnalysis:
     if not text:
         return OrdinanceAnalysis(relevant=False, reason="Testo ordinanza vuoto")
 
+    if is_non_vehicular_only_ordinance(ordinance.title, ordinance.raw_text):
+        return OrdinanceAnalysis(
+            relevant=False,
+            reason=(
+                "Provvedimento relativo esclusivamente a corsie/piste ciclabili, "
+                "strade ciclopedonali, sentieri o strade/aree pedonali "
+                "(nessuna chiusura alla viabilità automobilistica)"
+            ),
+        )
+
     has_transit_ban = any(
         kw in lower
         for kw in (
@@ -202,6 +216,10 @@ def analyze_ordinance_heuristic(ordinance: RawOrdinance) -> OrdinanceAnalysis:
             "chiusura al traffico",
             "chiusura al transito",
             "chiusura totale",
+            "chiusura della controstrada",
+            "chiusura della carreggiata",
+            "chiusura alla viabilità ordinaria",
+            "chiusura alla viabilita ordinaria",
             "sospensione della circolazione",
             "interdizione al transito",
             "chiusa al traffico",
@@ -471,6 +489,16 @@ def analyze_ordinance(
     if not text_body and not ordinance.title:
         return OrdinanceAnalysis(relevant=False, reason="Nessun testo disponibile")
 
+    if is_non_vehicular_only_ordinance(ordinance.title, text_body):
+        return OrdinanceAnalysis(
+            relevant=False,
+            reason=(
+                "Provvedimento relativo esclusivamente a corsie/piste ciclabili, "
+                "strade ciclopedonali, sentieri o strade/aree pedonali "
+                "(nessuna chiusura alla viabilità automobilistica)"
+            ),
+        )
+
     if resolved_key and genai is not None and types is not None:
         schema_dict = _build_gemini_json_schema()
         model_candidates = [requested_model]
@@ -564,6 +592,23 @@ def analyze_ordinance(
                         for m in analysis.measures:
                             if len(m.short_description) > MAX_DESCRIPTION_LEN:
                                 m.short_description = m.short_description[:MAX_DESCRIPTION_LEN].rstrip()
+
+                        if analysis.relevant and analysis.measures:
+                            orig_count = len(analysis.measures)
+                            analysis.measures = [
+                                m
+                                for m in analysis.measures
+                                if not (
+                                    m.action_type == "NEW"
+                                    and is_non_vehicular_measure_text(m.street_name, m.short_description)
+                                )
+                            ]
+                            if orig_count > 0 and not analysis.measures:
+                                analysis.relevant = False
+                                analysis.reason = (
+                                    "Escluso automaticamente: misure relative esclusivamente a "
+                                    "corsie/piste ciclabili, strade ciclopedonali, sentieri o strade/aree pedonali"
+                                )
 
                         if telemetry is not None:
                             telemetry["calls_succeeded"] = telemetry.get("calls_succeeded", 0) + 1
