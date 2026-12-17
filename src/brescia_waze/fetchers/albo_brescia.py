@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 from html.parser import HTMLParser
 import logging
 import re
@@ -33,12 +34,15 @@ except ImportError:  # pragma: no cover - optional in offline minimal VM
 logger = logging.getLogger(__name__)
 
 _ACT_NUM_RE = re.compile(
-    r"(?:ordinanza|atto|n\.?|nr\.?|num\.?)\s*[:.]?\s*(\d{1,6})(?:\s*/\s*(\d{4}))?",
+    r"(?:ordinanza(?:\s+prot\.?)?|atto)\s*(?:n\.?|nr\.?|num\.?)?\s*[:.]?\s*0*(\d{1,8})(?:\s*/\s*(20\d{2}))?",
     re.IGNORECASE,
 )
+_REG_SLASH_RE = re.compile(r"\b(20\d{2})\s*/\s*0*(\d{1,8})\b")
 _YEAR_RE = re.compile(r"\b(20\d{2})\b")
 _DATE_RE = re.compile(r"\b(\d{2}/\d{2}/20\d{2})\b")
 _ID_PARAM_RE = re.compile(r"(?:_id=|/display/)(\d+)")
+_ATOB_RE = re.compile(r"""atob\(\s*['"]([A-Za-z0-9+/=]+)['"]\s*\)""")
+_WIN_OPEN_URL_RE = re.compile(r"""window\.open\(\s*['"](https?://[^'"]+|/[^'"]+)['"]""")
 
 
 class _SimpleHTMLParser(HTMLParser):
@@ -70,7 +74,13 @@ class _SimpleHTMLParser(HTMLParser):
             self._cur_cell = {"tag": t, "text": "", "links": []}
         elif t == "a":
             href = attr_map.get("href", "")
-            link = {"href": href, "text": "", "title": attr_map.get("title", "")}
+            link = {
+                "href": href,
+                "text": "",
+                "title": attr_map.get("title", ""),
+                "onclick": attr_map.get("onclick", ""),
+                "data-title": attr_map.get("data-title", ""),
+            }
             self._cur_link = link
             if self._cur_cell is not None:
                 self._cur_cell["links"].append(link)
@@ -164,16 +174,29 @@ def _extract_source_id(href: str, row_text: str, fallback_idx: int) -> str:
     return f"row-{fallback_idx}"
 
 
-def _extract_act_number_and_year(text: str, fallback_date: Optional[str] = None) -> tuple[str, int]:
-    m = _ACT_NUM_RE.search(text)
+def _extract_act_number_and_year(
+    num_cell: str, title: str, row_text: str, fallback_date: Optional[str] = None
+) -> tuple[str, int]:
     year = 0
     num = ""
+
+    # 1. Explicit "Ordinanza n. X/YYYY" or "Prot. N. X/YYYY" in title/text
+    m = _ACT_NUM_RE.search(f"{title} {row_text}")
     if m:
         num = m.group(1)
         if m.group(2):
             year = int(m.group(2))
+
+    # 2. Registro cell "2026/9396"
+    m_reg = _REG_SLASH_RE.search(num_cell or row_text)
+    if m_reg:
+        if not year:
+            year = int(m_reg.group(1))
+        if not num:
+            num = m_reg.group(2)
+
     if not year:
-        m_y = _YEAR_RE.search(text)
+        m_y = _YEAR_RE.search(f"{num_cell} {title}")
         if m_y:
             year = int(m_y.group(1))
         elif fallback_date:
@@ -184,10 +207,14 @@ def _extract_act_number_and_year(text: str, fallback_date: Optional[str] = None)
         from datetime import datetime
 
         year = datetime.now().year
+
     if not num:
-        # Try bare integer token in first 60 chars
-        m_bare = re.search(r"\b(\d{1,5})\b", text[:60])
-        num = m_bare.group(1) if m_bare else "0"
+        # Check ELIXFORMS or generic "N. 1234" avoiding year 202x
+        m_n = re.search(r"\b(?:n\.?|elixforms)\s*0*(\d{1,7})\b", title, re.IGNORECASE)
+        if m_n and not (len(m_n.group(1)) == 4 and m_n.group(1).startswith("20")):
+            num = m_n.group(1)
+        else:
+            num = "0"
     return num, year
 
 
@@ -258,7 +285,8 @@ def parse_list_html(html: str, base_url: str) -> list[RawOrdinance]:
                 if not detail_href:
                     continue
 
-                source_id = _extract_source_id(detail_href, row_text, idx)
+                data_id = str(tr.get("data-id") or "").strip()
+                source_id = data_id or _extract_source_id(detail_href, row_text, idx)
                 if source_id in seen_ids:
                     continue
                 seen_ids.add(source_id)
@@ -291,7 +319,7 @@ def parse_list_html(html: str, base_url: str) -> list[RawOrdinance]:
                 act_date = all_dates[0] if all_dates else pub_start
 
                 act_number, act_year = _extract_act_number_and_year(
-                    f"{num_cell} {title} {row_text}", fallback_date=act_date
+                    num_cell, title, row_text, fallback_date=act_date
                 )
                 ordinances.append(
                     RawOrdinance(
@@ -322,7 +350,7 @@ def parse_list_html(html: str, base_url: str) -> list[RawOrdinance]:
                     seen_ids.add(source_id)
                     dates = _DATE_RE.findall(text)
                     act_number, act_year = _extract_act_number_and_year(
-                        text, fallback_date=dates[0] if dates else None
+                        "", text, text, fallback_date=dates[0] if dates else None
                     )
                     ordinances.append(
                         RawOrdinance(
@@ -343,7 +371,11 @@ def parse_list_html(html: str, base_url: str) -> list[RawOrdinance]:
     parser = _SimpleHTMLParser()
     parser.feed(html)
     for table in parser.tables:
-        headers = [c["text"] for c in table[0]] if table and all(c["tag"] == "th" for c in table[0]) else []
+        headers = (
+            [c["text"] for c in table[0]]
+            if table and all(c["tag"] == "th" for c in table[0])
+            else []
+        )
         col_map = _map_header_indices(headers)
         for idx, row in enumerate(table):
             if all(c["tag"] == "th" for c in row):
@@ -360,7 +392,13 @@ def parse_list_html(html: str, base_url: str) -> list[RawOrdinance]:
                 hl = href.lower()
                 if "downloadallegato" in hl or hl.endswith((".pdf", ".p7m")):
                     signed = "downloadsigned=true" in hl or hl.endswith(".p7m")
-                    atts.append(RawAttachment(filename=lnk["text"] or "allegato.pdf", url=href, signed=signed))
+                    atts.append(
+                        RawAttachment(
+                            filename=lnk["text"] or "allegato.pdf",
+                            url=href,
+                            signed=signed,
+                        )
+                    )
                     if not detail_href:
                         detail_href = href
                 elif "mostradettaglio" in hl or "papca/display" in hl or "_id=" in hl:
@@ -397,7 +435,7 @@ def parse_list_html(html: str, base_url: str) -> list[RawOrdinance]:
             pub_end = pub_dates[1] if len(pub_dates) >= 2 else None
             act_date = all_dates[0] if all_dates else pub_start
             act_number, act_year = _extract_act_number_and_year(
-                f"{num_cell} {title} {row_text}", fallback_date=act_date
+                num_cell, title, row_text, fallback_date=act_date
             )
             ordinances.append(
                 RawOrdinance(
@@ -416,24 +454,79 @@ def parse_list_html(html: str, base_url: str) -> list[RawOrdinance]:
     return ordinances
 
 
-def extract_pagination_urls(html: str, base_url: str) -> list[str]:
-    """Extract pagination URLs (cur=2, Successiva, etc.) in page order."""
-    urls: list[str] = []
-    seen: set[str] = set()
+def extract_next_page_url(html: str, base_url: str) -> Optional[str]:
+    """Extract the 'Avanti' / NEXT pagination link from JCityGov Liferay HTML."""
     if BeautifulSoup is not None:
         soup = BeautifulSoup(html, "lxml" if _has_lxml() else "html.parser")
-        for a in soup.find_all("a", href=True):
-            href = urljoin(base_url, a["href"])
-            text = a.get_text(" ", strip=True).lower()
+        pag_container = soup.find(id="master-detail-pagination-ul") or soup.find(
+            class_=re.compile(r"pagination|page-iterator", re.I)
+        )
+        scope = pag_container or soup
+        for a in scope.find_all("a", href=True):
+            raw_href = a["href"]
+            if raw_href.startswith(("javascript:", "#")):
+                continue
+            href = urljoin(base_url, raw_href)
             hl = href.lower()
+            text = a.get_text(" ", strip=True).lower()
+            if "papca/display" in hl or "mostradettaglio" in hl:
+                continue
             if (
-                f"_{PORTLET_ID}_cur=" in hl
-                or "_cur=" in hl
-                or "pagina" in text
+                "paginationaction=next" in hl
+                or "avanti" in text
                 or "successiv" in text
-                or text.isdigit()
+                or "_cur=2" in hl
             ):
-                if href != base_url and href not in seen and "javascript:" not in hl:
+                return href
+        return None
+
+    parser = _SimpleHTMLParser()
+    parser.feed(html)
+    for lnk in parser.links:
+        raw_href = lnk["href"]
+        if raw_href.startswith(("javascript:", "#")):
+            continue
+        href = urljoin(base_url, raw_href)
+        hl = href.lower()
+        text = lnk["text"].strip().lower()
+        if "papca/display" in hl or "mostradettaglio" in hl:
+            continue
+        if (
+            "paginationaction=next" in hl
+            or "avanti" in text
+            or "successiv" in text
+            or "_cur=2" in hl
+        ):
+            return href
+    return None
+
+
+def extract_pagination_urls(html: str, base_url: str) -> list[str]:
+    """Extract pagination URLs inside pagination controls (never matching item rows)."""
+    urls: list[str] = []
+    seen: set[str] = set()
+    nxt = extract_next_page_url(html, base_url)
+    if nxt:
+        seen.add(nxt)
+        urls.append(nxt)
+
+    if BeautifulSoup is not None:
+        soup = BeautifulSoup(html, "lxml" if _has_lxml() else "html.parser")
+        pag_container = soup.find(id="master-detail-pagination-ul") or soup.find(
+            class_=re.compile(r"pagination|page-iterator", re.I)
+        )
+        if pag_container is not None:
+            for a in pag_container.find_all("a", href=True):
+                raw_href = a["href"]
+                if raw_href.startswith(("javascript:", "#")):
+                    continue
+                href = urljoin(base_url, raw_href)
+                hl = href.lower()
+                if (
+                    "papca/display" not in hl
+                    and "paginationaction=last" not in hl
+                    and href not in seen
+                ):
                     seen.add(href)
                     urls.append(href)
         return urls
@@ -441,33 +534,80 @@ def extract_pagination_urls(html: str, base_url: str) -> list[str]:
     parser = _SimpleHTMLParser()
     parser.feed(html)
     for lnk in parser.links:
-        href = urljoin(base_url, lnk["href"])
+        raw_href = lnk["href"]
+        if raw_href.startswith(("javascript:", "#")):
+            continue
+        href = urljoin(base_url, raw_href)
         hl = href.lower()
-        text = lnk["text"].strip().lower()
-        if ("_cur=" in hl or "successiv" in text or text.isdigit()) and href not in seen:
+        if (
+            ("_cur=" in hl or "paginationaction=" in hl)
+            and "papca/display" not in hl
+            and href not in seen
+        ):
             seen.add(href)
             urls.append(href)
     return urls
 
 
+def _decode_onclick_url(onclick: str, base_url: str) -> Optional[str]:
+    if not onclick:
+        return None
+    m_b64 = _ATOB_RE.search(onclick)
+    if m_b64:
+        try:
+            decoded = base64.b64decode(m_b64.group(1)).decode("utf-8", errors="ignore").strip()
+            if decoded:
+                return urljoin(base_url, decoded)
+        except Exception:
+            pass
+    m_open = _WIN_OPEN_URL_RE.search(onclick)
+    if m_open:
+        return urljoin(base_url, m_open.group(1))
+    return None
+
+
 def parse_detail_html(html: str, base_url: str) -> list[RawAttachment]:
-    """Extract downloadable PDF / P7M attachment links from an ordinance detail page."""
+    """Extract downloadable PDF / P7M attachment links from href or onclick atob()."""
     attachments: list[RawAttachment] = []
     seen_urls: set[str] = set()
 
     if BeautifulSoup is not None:
         soup = BeautifulSoup(html, "lxml" if _has_lxml() else "html.parser")
-        anchors = [(a["href"], a.get_text(" ", strip=True), a.get("title", "")) for a in soup.find_all("a", href=True)]
+        candidates: list[tuple[str, str, str, str]] = []
+        for a in soup.find_all(["a", "button"]):
+            candidates.append(
+                (
+                    a.get("href", ""),
+                    a.get_text(" ", strip=True),
+                    a.get("title", "") or a.get("data-title", ""),
+                    a.get("onclick", ""),
+                )
+            )
     else:
         parser = _SimpleHTMLParser()
         parser.feed(html)
-        anchors = [(lnk["href"], lnk["text"], lnk["title"]) for lnk in parser.links]
+        candidates = [
+            (
+                lnk["href"],
+                lnk["text"],
+                lnk.get("title", "") or lnk.get("data-title", ""),
+                lnk.get("onclick", ""),
+            )
+            for lnk in parser.links
+        ]
 
-    for raw_href, text, title_attr in anchors:
-        if raw_href.startswith(("javascript:", "#")):
+    for raw_href, text, title_attr, onclick in candidates:
+        resolved_href = ""
+        if onclick:
+            decoded = _decode_onclick_url(onclick, base_url)
+            if decoded:
+                resolved_href = decoded
+        if not resolved_href and raw_href and not raw_href.startswith(("javascript:", "#")):
+            resolved_href = urljoin(base_url, raw_href)
+        if not resolved_href:
             continue
-        href = urljoin(base_url, raw_href)
-        hl = href.lower()
+
+        hl = resolved_href.lower()
         combined_label = f"{text} {title_attr}".strip()
         cl = combined_label.lower()
         is_attachment = (
@@ -477,19 +617,20 @@ def parse_detail_html(html: str, base_url: str) -> list[RawAttachment]:
             or ".pdf" in cl
             or "allegat" in cl
             or "scarica atto" in cl
+            or "download documento" in cl
         )
-        if not is_attachment or href in seen_urls:
+        if not is_attachment or resolved_href in seen_urls:
             continue
-        seen_urls.add(href)
+        seen_urls.add(resolved_href)
         signed = (
             "downloadsigned=true" in hl
             or hl.endswith(".p7m")
             or ".p7m" in cl
         )
-        filename = combined_label or href.split("/")[-1].split("?")[0] or "ordinanza.pdf"
-        attachments.append(RawAttachment(filename=filename[:160], url=href, signed=signed))
+        filename = combined_label or resolved_href.split("/")[-1].split("?")[0] or "ordinanza.pdf"
+        attachments.append(RawAttachment(filename=filename[:160], url=resolved_href, signed=signed))
 
-    # Prefer unsigned PDFs first, keeping original relative order otherwise
+    # Prefer unsigned PDFs first
     attachments.sort(key=lambda att: (att.signed, att.url))
     return attachments
 
@@ -577,8 +718,6 @@ def probe_portal() -> dict[str, Any]:
             forms = _inspect_forms(html, final_url)
             table_headers = []
             row_count = 0
-            first_row_html = ""
-            pagination_html = ""
             if soup is not None:
                 for tbl in soup.find_all("table"):
                     ths = [th.get_text(" ", strip=True) for th in tbl.find_all("th")]
@@ -586,14 +725,9 @@ def probe_portal() -> dict[str, Any]:
                     if ths or trs:
                         table_headers.append(ths)
                         row_count += len(trs)
-                        if trs and not first_row_html:
-                            first_row_html = str(trs[0])[:2500]
-                pag = soup.find(class_=re.compile(r"pagin|lfr-pagination|page-iterator", re.I))
-                if pag is not None:
-                    pagination_html = str(pag)[:2500]
 
             parsed_rows = parse_list_html(html, final_url)
-            pagination = extract_pagination_urls(html, final_url)
+            next_url = extract_next_page_url(html, final_url)
             sample_detail: dict[str, Any] = {}
             target_row = next(
                 (r for r in parsed_rows if "ORDINANZ" in r.category.upper()),
@@ -603,54 +737,12 @@ def probe_portal() -> dict[str, Any]:
                 d_status, d_url, d_raw = client.get(target_row.detail_url)
                 d_html = d_raw.decode("utf-8", errors="replace")
                 atts = parse_detail_html(d_html, d_url)
-                d_soup = (
-                    BeautifulSoup(d_html, "lxml" if _has_lxml() else "html.parser")
-                    if BeautifulSoup is not None
-                    else None
-                )
-                portlet_html = ""
-                allegati_table_html = ""
-                all_links = []
-                if d_soup is not None:
-                    portlet = d_soup.find(id=re.compile(r"jcitygovalbopubblicazioni", re.I))
-                    if portlet is not None:
-                        portlet_html = str(portlet)[:5000]
-                        al_tbl = portlet.find(class_=re.compile(r"allegati-table|dettaglio-pratica-rght", re.I))
-                        if al_tbl is not None:
-                            allegati_table_html = str(al_tbl)
-                        all_links = [
-                            {
-                                "text": a.get_text(" ", strip=True)[:80],
-                                "href": a.get("href", ""),
-                                "onclick": a.get("onclick", ""),
-                                "attrs": {k: str(v)[:300] for k, v in a.attrs.items() if k.startswith("data-")},
-                            }
-                            for a in portlet.find_all(["a", "button"])
-                        ][:25]
-                    else:
-                        all_links = [
-                            {
-                                "text": a.get_text(" ", strip=True)[:80],
-                                "href": a.get("href", "")[:250],
-                                "onclick": a.get("onclick", ""),
-                            }
-                            for a in d_soup.find_all(["a", "button"])
-                            if any(
-                                k in (a.get("href", "") + a.get("onclick", "") + a.get_text()).lower()
-                                for k in ("allegat", "download", "pdf", "p7m", "papca", "stampa", "scarica")
-                            )
-                        ][:25]
-
                 sample_detail = {
                     "target_source_id": target_row.source_id,
                     "status": d_status,
                     "url": d_url,
-                    "html_bytes": len(d_raw),
                     "attachments": [att.model_dump() for att in atts],
-                    "text_excerpt": extract_detail_fallback_text(d_html)[:1500],
-                    "allegati_table_html": allegati_table_html,
-                    "portlet_links": all_links,
-                    "portlet_html_head": portlet_html,
+                    "text_excerpt": extract_detail_fallback_text(d_html)[:800],
                 }
 
             report = {
@@ -662,10 +754,8 @@ def probe_portal() -> dict[str, Any]:
                 "forms": forms,
                 "table_headers": table_headers,
                 "table_row_count": row_count,
-                "first_row_html": first_row_html,
-                "pagination_html": pagination_html,
                 "parsed_count": len(parsed_rows),
-                "pagination_links": pagination[:10],
+                "next_page_url": next_url,
                 "sample_rows": [r.model_dump() for r in parsed_rows[:10]],
                 "sample_detail": sample_detail,
             }
@@ -678,45 +768,31 @@ def probe_portal() -> dict[str, Any]:
     return {"ok": False, "attempts": attempts}
 
 
-def _find_ordinanza_filter_form(html: str, base_url: str) -> Optional[tuple[str, str, dict[str, str]]]:
-    """Locate a category/tipologia select matching 'Ordinanz' if the portal exposes one."""
+def _try_set_page_size_50(html: str, base_url: str, http: _HttpClient) -> Optional[tuple[str, str]]:
+    """Use Brescia's form_page_size to fetch 50 results per page when present."""
     if BeautifulSoup is None:
         return None
     soup = BeautifulSoup(html, "lxml" if _has_lxml() else "html.parser")
-    for form in soup.find_all("form"):
-        action = urljoin(base_url, form.get("action", ""))
-        method = form.get("method", "GET").upper()
-        payload: dict[str, str] = {}
-        matched_select = False
-        for inp in form.find_all("input"):
-            name = inp.get("name")
-            if not name:
-                continue
-            itype = (inp.get("type") or "text").lower()
-            if itype in ("hidden", "text", "search"):
-                payload[name] = inp.get("value", "")
-        for sel in form.find_all("select"):
-            name = sel.get("name")
-            if not name:
-                continue
-            selected_val = ""
-            for opt in sel.find_all("option"):
-                label = opt.get_text(" ", strip=True).lower()
-                val = opt.get("value", "")
-                if "ordinanz" in label and val:
-                    selected_val = val
-                    matched_select = True
-                    break
-                if opt.has_attr("selected") and val:
-                    selected_val = val
-            payload[name] = selected_val
-        if matched_select and action:
-            return action, method, payload
+    form = soup.find("form", id="form_page_size")
+    if form is None:
+        return None
+    action = urljoin(base_url, form.get("action", ""))
+    if not action:
+        return None
+    payload = {"hidden_page_size": "50", "hidden_page_to": "1"}
+    try:
+        st, u2, r2 = http.post(action, payload)
+        if st == 200 and len(r2) > 1000:
+            html2 = r2.decode("utf-8", errors="replace")
+            if parse_list_html(html2, u2):
+                return u2, html2
+    except Exception as exc:
+        logger.debug("Setting page size to 50 failed (%s), using default 20", exc)
     return None
 
 
 def fetch_recent_ordinances(
-    max_pages: int = 3,
+    max_pages: int = 4,
     max_acts: int = 50,
     category_filter: Optional[str] = "ordinanz",
     client: Optional[_HttpClient] = None,
@@ -739,34 +815,27 @@ def fetch_recent_ordinances(
     if not html:
         raise RuntimeError("Unable to reach any Comune di Brescia Albo Pretorio URL")
 
-    # Optionally apply category filter form if available
-    if category_filter:
-        form_info = _find_ordinanza_filter_form(html, current_url)
-        if form_info is not None:
-            action_url, method, payload = form_info
-            try:
-                if method == "POST":
-                    st, u2, r2 = http.post(action_url, payload)
-                else:
-                    st, u2, r2 = http.get(action_url, params=payload)
-                if st == 200 and len(r2) > 500:
-                    filtered_html = r2.decode("utf-8", errors="replace")
-                    if parse_list_html(filtered_html, u2):
-                        html = filtered_html
-                        current_url = u2
-            except Exception as exc:
-                logger.info("Category filter submission skipped (%s), using default view", exc)
+    # Try increasing page size to 50 for better coverage per request
+    resized = _try_set_page_size_50(html, current_url, http)
+    if resized is not None:
+        current_url, html = resized
 
     pages_html: list[tuple[str, str]] = [(current_url, html)]
-    if max_pages > 1:
-        next_urls = extract_pagination_urls(html, current_url)
-        for next_url in next_urls[: max_pages - 1]:
-            try:
-                st, u_next, raw_next = http.get(next_url)
-                if st == 200:
-                    pages_html.append((u_next, raw_next.decode("utf-8", errors="replace")))
-            except Exception as exc:
-                logger.warning("Pagination fetch failed for %s: %s", next_url, exc)
+    cur_page_url, cur_page_html = current_url, html
+    for _ in range(max(0, max_pages - 1)):
+        next_url = extract_next_page_url(cur_page_html, cur_page_url)
+        if not next_url:
+            break
+        try:
+            st, u_next, raw_next = http.get(next_url)
+            if st != 200:
+                break
+            next_html = raw_next.decode("utf-8", errors="replace")
+            pages_html.append((u_next, next_html))
+            cur_page_url, cur_page_html = u_next, next_html
+        except Exception as exc:
+            logger.warning("Pagination fetch failed for %s: %s", next_url, exc)
+            break
 
     candidates: list[RawOrdinance] = []
     seen_ids: set[str] = set()
@@ -782,7 +851,7 @@ def fetch_recent_ordinances(
         if len(candidates) >= max_acts:
             break
 
-    # Populate detail page attachments if missing or if detail_url is a page
+    # Populate detail page attachments and fallback metadata text
     for item in candidates:
         if item.detail_url and "downloadallegato" not in item.detail_url.lower():
             try:

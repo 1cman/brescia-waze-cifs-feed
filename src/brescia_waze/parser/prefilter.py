@@ -6,6 +6,9 @@ import re
 
 STRONG_TRAFFIC_KEYWORDS = (
     "viabilit",
+    "provvedimenti viabilistic",
+    "provvedimenti limitativi al traffico",
+    "limitativi al traffico",
     "circolazion",
     "divieto di transito",
     "divieto di circolazione",
@@ -28,6 +31,7 @@ STRONG_TRAFFIC_KEYWORDS = (
     "modifiche alla viabilit",
     "gestione del traffico",
     "settore mobilit",
+    "settore infrastrutture stradali",
     "polizia locale",
 )
 
@@ -78,6 +82,13 @@ EXCLUSION_KEYWORDS = (
 
 _TSO_RE = re.compile(r"\btso\b", re.IGNORECASE)
 _ORD_RE = re.compile(r"\bordinanz[ae]\b", re.IGNORECASE)
+_PARKING_ONLY_TITLE_RE = re.compile(
+    r"(?:limitativi\s+alla\s+sosta|divieto\s+di\s+sosta)", re.IGNORECASE
+)
+_TRANSIT_OVERRIDE_RE = re.compile(
+    r"(?:traffico|transito|circolazion|chiusur|senso\s+unico|viabilit|carreggiata|corsia)",
+    re.IGNORECASE,
+)
 
 
 def is_traffic_candidate(title: str, category: str = "") -> bool:
@@ -87,6 +98,9 @@ def is_traffic_candidate(title: str, category: str = "") -> bool:
     combined = f"{c} {t}".strip()
 
     if not combined:
+        return False
+
+    if _PARKING_ONLY_TITLE_RE.search(t) and not _TRANSIT_OVERRIDE_RE.search(t):
         return False
 
     has_strong_traffic = any(kw in combined for kw in STRONG_TRAFFIC_KEYWORDS)
@@ -102,7 +116,6 @@ def is_traffic_candidate(title: str, category: str = "") -> bool:
     if is_ordinance and has_road_context:
         return True
 
-    # Generic Albo title without specific street in list view: keep if category is traffic/ordinance
     if "ordinanz" in c and (
         "dirigente" in t or "responsabile" in t or "settore" in t or "mobilit" in t
     ):

@@ -38,6 +38,33 @@ jobs:
       - name: Run pytest suite
         run: pytest -v
 
+      - name: Validate populated sample CIFS XML with xmllint
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          from brescia_waze.cifs.builder import events_to_cifs_xml
+          from brescia_waze.models import CifsEvent
+          ev = CifsEvent(
+              id='BS-2026-4188-01',
+              source_id='6262162',
+              act_number='4188',
+              source_url='https://albopretorio.comune.brescia.it/',
+              creationtime='2026-12-17T07:00:00+01:00',
+              updatetime='2026-12-17T07:00:00+01:00',
+              description='Lavori - Ord. 4188/2026',
+              type='ROAD_CLOSED',
+              subtype='ROAD_CLOSED_CONSTRUCTION',
+              street='Via Solferino',
+              polyline='45.534120 10.215430 45.534510 10.216120 45.534890 10.216840',
+              direction='BOTH_DIRECTIONS',
+              starttime='2026-12-18T08:30:00+01:00',
+              endtime='2026-12-22T17:30:00+01:00',
+              schedule={'monday': ['08:30-12:30', '14:00-17:30'], 'tuesday': ['08:30-17:30']},
+          )
+          Path('/tmp/sample-cifs.xml').write_text(events_to_cifs_xml([ev]), encoding='utf-8')
+          EOF
+          xmllint --noout --schema schemas/cifsv2.xsd /tmp/sample-cifs.xml
+
       - name: Validate generated feeds in docs/ if present
         run: |
           if ls docs/waze-cifs-*.xml >/dev/null 2>&1; then

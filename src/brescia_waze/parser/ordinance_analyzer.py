@@ -60,7 +60,7 @@ _SINGLE_DATE_RE = re.compile(
     re.IGNORECASE,
 )
 _TIME_RANGE_RE = re.compile(
-    r"dalle\s+(?:ore\s+)?(\d{1,2})[:.](\d{2})\s+alle\s+(?:ore\s+)?(\d{1,2})[:.](\d{2})",
+    r"dalle\s+(?:ore\s+)?(\d{1,2})[:.,](\d{2})\s+alle\s+(?:ore\s+)?(\d{1,2})[:.,](\d{2})",
     re.IGNORECASE,
 )
 

@@ -96,16 +96,15 @@ def run_sync(
 
     for ord_obj in new_ordinances:
         pdf_url = ord_obj.attachments[0].url if ord_obj.attachments else None
-        if not ord_obj.raw_text and ord_obj.attachments:
+        if ord_obj.attachments:
             for att in ord_obj.attachments:
                 try:
                     raw_bytes = download_attachment_bytes(att.url)
                     extracted = extract_text_from_pdf_bytes(raw_bytes)
-                    if len(extracted) > len(ord_obj.raw_text):
-                        ord_obj.raw_text = extracted
+                    if len(extracted.strip()) >= 80:
+                        ord_obj.raw_text = f"{ord_obj.raw_text}\n\n{extracted}".strip()
                         pdf_url = att.url
-                        if len(extracted.strip()) >= 120:
-                            break
+                        break
                 except Exception as exc:
                     logger.warning(
                         "Failed downloading/parsing attachment %s: %s", att.url, exc
