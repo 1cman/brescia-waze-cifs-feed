@@ -1,25 +1,25 @@
 {
-  "timestamp": "2026-12-17T16:11:16+01:00",
+  "timestamp": "2026-12-17T16:23:36+01:00",
   "gemini_enabled": true,
   "fetched_candidates": 31,
-  "newly_analyzed": 31,
-  "relevant_acts": 17,
-  "accepted_events": 26,
-  "review_needed_count": 13,
-  "closures_count": 20,
-  "incidents_count": 6,
+  "newly_analyzed": 5,
+  "relevant_acts": 5,
+  "accepted_events": 29,
+  "review_needed_count": 6,
+  "closures_count": 22,
+  "incidents_count": 7,
   "gemini_model": "gemini-3.5-flash-lite",
-  "gemini_calls_succeeded": 31,
+  "gemini_calls_succeeded": 5,
   "gemini_calls_failed": 0,
   "gemini_last_error": null,
-  "osm_ways_loaded": 613,
-  "osm_streets_indexed": 101,
+  "osm_ways_loaded": 619,
+  "osm_streets_indexed": 105,
   "osm_boundary_loaded": true,
-  "osm_cache_hits": 0,
-  "osm_overpass_ways": 587,
-  "osm_nominatim_ways": 63,
+  "osm_cache_hits": 607,
+  "osm_overpass_ways": 0,
+  "osm_nominatim_ways": 12,
   "osm_errors": [
-    "Overpass unavailable for batch (Venezia, Bornata, Eufemia)"
+    "Overpass unavailable for batch (Avogardo, Rovetta, Fucini)"
   ],
   "albo_probe_summary": [
     {
@@ -28,7 +28,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "REVOCA ORDINANZA PROT. N.0507433/2026 DEL 16/12/2026. ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI T",
       "attachments_count": 1,
-      "pdf_chars": 4024
+      "pdf_chars": 903
     },
     {
       "source_id": "2866069",
@@ -36,7 +36,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA PANORAMICA - PROVVEDIMENTI LIMITATIVI AL TRAFF",
       "attachments_count": 1,
-      "pdf_chars": 5982
+      "pdf_chars": 906
     },
     {
       "source_id": "2866065",
@@ -44,7 +44,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA F.LLI UGONI - PROVVEDIMENTI LIMITATIVI ALLA SO",
       "attachments_count": 1,
-      "pdf_chars": 6121
+      "pdf_chars": 917
     },
     {
       "source_id": "2866032",
@@ -52,7 +52,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "[Annullato] RIF.0488280/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVE-DIMENT",
       "attachments_count": 1,
-      "pdf_chars": 3768
+      "pdf_chars": 870
     },
     {
       "source_id": "2865814",
@@ -60,7 +60,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA DIVISIONE ACQUI - PROVVEDIMENTI LIMITATIVI AL ",
       "attachments_count": 1,
-      "pdf_chars": 7307
+      "pdf_chars": 911
     }
   ]
 }

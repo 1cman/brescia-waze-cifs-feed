@@ -77,9 +77,9 @@
       "act_number": "9324",
       "act_year": 2026,
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA G. ROVETTA/VIA ORIANI - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 21 DICEMBRE 2026, PER LA DURATA DI 01 GIORNO, NELLA FASCIA OR",
-      "status": "retry_osm",
+      "status": "accepted",
       "note": "",
-      "updated_at": "2026-12-17T16:16:22+01:00"
+      "updated_at": "2026-12-17T16:24:31+01:00"
     },
     "2863533": {
       "act_number": "9323",
@@ -93,9 +93,9 @@
       "act_number": "9318",
       "act_year": 2026,
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA G. ZOLA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 17 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 5 ORE, NELLA FASCIA ORARIA DALL",
-      "status": "retry_osm",
+      "status": "review",
       "note": "",
-      "updated_at": "2026-12-17T16:16:27+01:00"
+      "updated_at": "2026-12-17T16:24:50+01:00"
     },
     "2862787": {
       "act_number": "9314",
@@ -111,7 +111,7 @@
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA RUA SOVERA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 16 DICEMBRE 2026, PER LA DURATA DI 1 GIORNO NELLA FASCIA ORARIA DALLE OR",
       "status": "retry_osm",
       "note": "",
-      "updated_at": "2026-12-17T16:16:28+01:00"
+      "updated_at": "2026-12-17T16:24:51+01:00"
     },
     "2861910": {
       "act_number": "9293",
@@ -232,6 +232,22 @@
       "status": "ignored",
       "note": "L'ordinanza riguarda esclusivamente l'istituzione di uno stallo di sosta riservato ai veicoli al servizio delle persone disabili, senza comportare chiusure, restringimenti o modifiche alla circolazione veicolare generale.",
       "updated_at": "2026-12-17T16:16:47+01:00"
+    },
+    "2863942": {
+      "act_number": "9327",
+      "act_year": 2026,
+      "title": "ORDINANZA DI TEMPORANEI PROVVEDIMENTI VIABILISTICI IN VIA DEL CASTELLO, NELL’AM-BITO DELLA MANIFESTAZIONE “NATALE DEFENDER” DEL 20.12 2026;",
+      "status": "partial_review",
+      "note": "",
+      "updated_at": "2026-12-17T16:24:24+01:00"
+    },
+    "2861353": {
+      "act_number": "9260",
+      "act_year": 2026,
+      "title": "RIF.0503404/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVE-DIMENTI VIABILISTICI IN CENTRO STORICO, NELL’AMBITO DELL’EVENTO “CARNEVALE BOLIVIANO” DEL 20.12.20",
+      "status": "partial_review",
+      "note": "",
+      "updated_at": "2026-12-17T16:24:52+01:00"
     }
   }
 }
