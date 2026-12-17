@@ -53,7 +53,8 @@ _ITALIAN_MONTHS = {
     "dicembre": 12,
 }
 
-_OFFICE_STREET_HINTS = ("donegani", "loggia", "marconi")
+_OFFICE_STREET_HINTS = ("donegani", "loggia")
+_OFFICE_MARCONI_RE = re.compile(r"\bmarconi\b\s*,?\s*(?:n\.?\s*)?12\b", re.IGNORECASE)
 _TRAILING_STOPWORDS = frozenset(
     {"e", "ed", "o", "da", "dal", "di", "del", "della", "a", "al", "in", "il", "lo", "la", "l", "per", "con"}
 )
@@ -86,6 +87,8 @@ def _is_valid_street_or_landmark(candidate: str) -> bool:
         return False
     low = s.lower()
     if any(hint in low for hint in _OFFICE_STREET_HINTS):
+        return False
+    if _OFFICE_MARCONI_RE.search(low):
         return False
     if re.search(r"\bcivico\b", low):
         return True
@@ -151,7 +154,9 @@ Regole rigide da seguire:
 9. Assegna confidence (0.0-1.0): >= 0.85 se strada, tratto e date sono espliciti; < 0.70 se il tratto stradale o le date sono ambigui o mancanti.
 10. Se trattasi di proroga o revoca di precedente ordinanza, imposta action_type ("EXTENSION" o "REVOCATION") e referenced_act_number.
 11. TOPONOMASTICA E DATE ITALIANE:
-   - In street_name inserisci il nome ufficiale pulito della via a Brescia SENZA suffissi di frazione/villaggio (es. "Via Quinta" invece di "Via Quinta Vill. Badia"), espandi "V.le"->"Viale", "P.zza"->"Piazza", "C.so"->"Corso", "F.lli"->"Fratelli", ed escludi sempre gli indirizzi degli uffici comunali nel piè di pagina (Via Marconi, Via Donegani, Piazza Loggia).
+   - In street_name e nei landmark MANTIENI SEMPRE il nome del quartiere, frazione o villaggio ed espandi le abbreviazioni ("Vill. Badia"->"Villaggio Badia", "Q.re Abba"->"Quartiere Giuseppe Cesare Abba", "Vill. Sereno"->"Villaggio Sereno", "Vill. Prealpino"->"Villaggio Prealpino", "Vill. Violino"->"Villaggio Violino", "Vill. la Famiglia"->"Villaggio la Famiglia", "V.le"->"Viale", "P.zza"->"Piazza", "C.so"->"Corso", "F.lli"->"Fratelli"). NON accorciare mai "Via Quinta Vill. Badia" in "Via Quinta": a Brescia esistono più vie con lo stesso numero ordinale in villaggi diversi.
+   - Escludi gli indirizzi degli uffici comunali nell'intestazione o nel piè di pagina (Via Marconi 12, Via Donegani, Piazza Loggia) SOLO quando compaiono come recapiti d'ufficio, NON quando la strada è oggetto dell'ordinanza (es. chiusura di Via Marconi).
+   - Formatta eventuali numeri civici in from_landmark/to_landmark come "civico 28a" o "civico 102" (senza parole come "altezza" o "fronte").
    - Riconosci date scritte per esteso in italiano (es. "21 dicembre 2026", "dal 15 al 18 dicembre 2026") e orari con la virgola ("dalle ore 8,00 alle ore 18,00").
 """
 

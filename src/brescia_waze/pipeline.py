@@ -128,9 +128,10 @@ def run_sync(
                         needed_streets.append(m.to_landmark)
 
     osm_cache_path = state_dir / "osm_cache.json"
+    osm_boundary_path = state_dir / "brescia_boundary.json"
     osm_index: BresciaOsmIndex = osm_index_override or (
         BresciaOsmIndex.load_streets_from_overpass(
-            needed_streets, cache_path=osm_cache_path
+            needed_streets, cache_path=osm_cache_path, boundary_path=osm_boundary_path
         )
         if needed_streets
         else BresciaOsmIndex()
@@ -254,6 +255,7 @@ def run_sync(
     stats["gemini_last_error"] = gemini_telemetry["last_error"]
     stats["osm_ways_loaded"] = osm_index.total_ways
     stats["osm_streets_indexed"] = len(osm_index.ways_by_norm_name)
+    stats["osm_boundary_loaded"] = osm_index.boundary is not None
     stats["osm_cache_hits"] = osm_index.cache_hits
     stats["osm_overpass_ways"] = osm_index.overpass_ways_loaded
     stats["osm_nominatim_ways"] = osm_index.nominatim_ways_loaded

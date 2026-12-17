@@ -241,5 +241,16 @@ class TestPrefilterAndAnalyzer(unittest.TestCase):
         self.assertEqual(len(res.measures[0].schedules), 1)
 
 
+    def test_marconi_ordinance_allowed_while_marconi_12_office_rejected(self) -> None:
+        from brescia_waze.parser.ordinance_analyzer import _is_valid_street_or_landmark
+
+        self.assertTrue(_is_valid_street_or_landmark("Via Marconi"))
+        self.assertTrue(_is_valid_street_or_landmark("Via Guglielmo Marconi"))
+        self.assertFalse(_is_valid_street_or_landmark("Via Marconi 12"))
+        self.assertFalse(_is_valid_street_or_landmark("Via Marconi, 12"))
+        self.assertFalse(_is_valid_street_or_landmark("Via Donegani"))
+        self.assertFalse(_is_valid_street_or_landmark("Piazza Loggia"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -209,9 +209,15 @@ class TestOsmSnapper(unittest.TestCase):
                 }
             ]
         }
-        with patch(
-            "brescia_waze.geo.osm_snapper._query_overpass_with_mirrors",
-            return_value=fake_overpass,
+        with (
+            patch(
+                "brescia_waze.geo.osm_snapper.BresciaBoundary.load_or_fetch",
+                return_value=None,
+            ),
+            patch(
+                "brescia_waze.geo.osm_snapper._query_overpass_with_mirrors",
+                return_value=fake_overpass,
+            ),
         ):
             idx = BresciaOsmIndex.load_streets_from_overpass(["Via G. Matteotti", "civico 14"])
         canon, ways = idx.find_street_ways("Via G. Matteotti")
@@ -247,10 +253,10 @@ class TestOsmSnapper(unittest.TestCase):
         ways = [
             OsmWay(
                 way_id=2001,
-                name="Via Quinta",
+                name="Via Quinta Villaggio Badia",
                 highway="residential",
                 node_ids=[1, 2],
-                coords=[(45.5500, 10.1750), (45.5510, 10.1760)],
+                coords=[(45.5496, 10.1572), (45.5507, 10.1656)],
             ),
             OsmWay(
                 way_id=2002,
@@ -282,7 +288,7 @@ class TestOsmSnapper(unittest.TestCase):
             ),
         ]
         idx = BresciaOsmIndex.from_ways(ways, allow_network_geocode=False)
-        self.assertEqual(idx.find_street_ways("Via Quinta Vill. Badia")[0], "Via Quinta")
+        self.assertEqual(idx.find_street_ways("Via Quinta Vill. Badia")[0], "Via Quinta Villaggio Badia")
         self.assertEqual(idx.find_street_ways("Via Nullo")[0], "Via Francesco Nullo")
         self.assertEqual(idx.find_street_ways("Via G. Rovetta")[0], "Via Gerolamo Rovetta")
         self.assertEqual(idx.find_street_ways("Via G. Zola")[0], "Via Giuseppe Zola")
@@ -298,6 +304,7 @@ class TestOsmSnapper(unittest.TestCase):
                 "category": "highway",
                 "type": "residential",
                 "name": "Via Panoramica",
+                "address": {"city": "Brescia", "county": "Brescia"},
                 "extratags": {"oneway": "yes"},
                 "geojson": {
                     "type": "LineString",
@@ -310,6 +317,7 @@ class TestOsmSnapper(unittest.TestCase):
                 "category": "highway",
                 "type": "residential",
                 "name": "Via Panoramica",
+                "address": {"city": "Brescia", "county": "Brescia"},
                 "extratags": {"oneway": "yes"},
                 "geojson": {
                     "type": "MultiLineString",
@@ -324,6 +332,7 @@ class TestOsmSnapper(unittest.TestCase):
                 "category": "highway",
                 "type": "pedestrian",
                 "name": "Via Panoramica",
+                "address": {"city": "Brescia", "county": "Brescia"},
                 "extratags": {},
                 "geojson": {
                     "type": "LineString",
@@ -365,9 +374,15 @@ class TestOsmSnapper(unittest.TestCase):
             idx1 = build_sample_brescia_index()
             idx1.save_cache(cache_file)
 
-            with patch(
-                "brescia_waze.geo.osm_snapper._query_overpass_with_mirrors"
-            ) as mock_overpass:
+            with (
+                patch(
+                    "brescia_waze.geo.osm_snapper.BresciaBoundary.load_or_fetch",
+                    return_value=None,
+                ),
+                patch(
+                    "brescia_waze.geo.osm_snapper._query_overpass_with_mirrors"
+                ) as mock_overpass,
+            ):
                 idx2 = BresciaOsmIndex.load_streets_from_overpass(
                     ["Via Solferino"], cache_path=cache_file
                 )
@@ -376,6 +391,170 @@ class TestOsmSnapper(unittest.TestCase):
             self.assertEqual(canon, "Via Solferino")
             self.assertEqual(len(ways), 1)
             self.assertGreater(idx2.cache_hits, 0)
+
+    def test_brescia_boundary_excludes_flero_via_mazzini(self) -> None:
+        from brescia_waze.geo.osm_snapper import BresciaBoundary
+
+        boundary = BresciaBoundary.from_geojson(
+            {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [10.140, 45.505],
+                        [10.290, 45.505],
+                        [10.290, 45.595],
+                        [10.140, 45.595],
+                        [10.140, 45.505],
+                    ]
+                ],
+            }
+        )
+        self.assertTrue(boundary._passes_sanity_check())
+        flero_way = OsmWay(
+            way_id=5001,
+            name="Via Giuseppe Mazzini",
+            highway="residential",
+            node_ids=[10, 11],
+            coords=[(45.48304, 10.17698), (45.48390, 10.17750)],
+        )
+        brescia_way = OsmWay(
+            way_id=5002,
+            name="Via Giuseppe Mazzini",
+            highway="residential",
+            node_ids=[20, 21],
+            coords=[(45.53643, 10.22201), (45.53879, 10.22263)],
+        )
+        idx = BresciaOsmIndex.from_ways(
+            [flero_way, brescia_way], allow_network_geocode=False, boundary=boundary
+        )
+        canon, matched = idx.find_street_ways("Via Giuseppe Mazzini")
+        self.assertEqual(canon, "Via Giuseppe Mazzini")
+        self.assertEqual([w.way_id for w in matched], [5002])
+
+        measure = RoadMeasure(
+            street_name="Via Mazzini",
+            measure_type="ROAD_CLOSED",
+            subtype="ROAD_CLOSED_CONSTRUCTION",
+            direction_hint="BOTH_DIRECTIONS",
+            start_datetime="2026-12-21T08:00:00+01:00",
+            end_datetime="2026-12-21T18:00:00+01:00",
+            short_description="Chiusura - Ord. 9350/2026",
+            confidence=0.90,
+        )
+        segs, _, reason = idx.resolve_measure(measure)
+        self.assertIn("intera via", reason)
+        self.assertEqual(len(segs), 1)
+        self.assertGreater(segs[0].coords[0][0], 45.53)
+
+    def test_nominatim_municipality_filter_rejects_flero(self) -> None:
+        from unittest.mock import patch
+        from brescia_waze.geo.osm_snapper import _is_in_comune_di_brescia
+
+        self.assertFalse(_is_in_comune_di_brescia({"village": "Flero", "county": "Brescia"}))
+        self.assertFalse(_is_in_comune_di_brescia({"town": "Rezzato", "county": "Brescia"}))
+        self.assertTrue(_is_in_comune_di_brescia({"city": "Brescia", "county": "Brescia"}))
+
+        fake_nominatim = [
+            {
+                "osm_type": "way",
+                "osm_id": 92001,
+                "category": "highway",
+                "type": "residential",
+                "name": "Via Giuseppe Mazzini",
+                "address": {"village": "Flero", "county": "Brescia"},
+                "extratags": {},
+                "geojson": {
+                    "type": "LineString",
+                    "coordinates": [[10.17698, 45.48304], [10.17750, 45.48390]],
+                },
+            },
+            {
+                "osm_type": "way",
+                "osm_id": 92002,
+                "category": "highway",
+                "type": "residential",
+                "name": "Via Giuseppe Mazzini",
+                "address": {"city": "Brescia", "county": "Brescia"},
+                "extratags": {},
+                "geojson": {
+                    "type": "LineString",
+                    "coordinates": [[10.22201, 45.53643], [10.22263, 45.53879]],
+                },
+            },
+        ]
+        idx = BresciaOsmIndex(allow_network_geocode=True)
+        measure = RoadMeasure(
+            street_name="Via Giuseppe Mazzini",
+            measure_type="ROAD_CLOSED",
+            subtype="ROAD_CLOSED_CONSTRUCTION",
+            direction_hint="BOTH_DIRECTIONS",
+            start_datetime="2026-12-21T08:00:00+01:00",
+            end_datetime="2026-12-21T18:00:00+01:00",
+            short_description="Chiusura - Ord. 9350/2026",
+            confidence=0.90,
+        )
+        with patch.object(idx, "_nominatim_get_json", return_value=fake_nominatim):
+            segs, _, reason = idx.resolve_measure(measure)
+        self.assertIn("intera via", reason)
+        self.assertEqual(len(segs), 1)
+        self.assertGreater(segs[0].coords[0][0], 45.53)
+
+    def test_villaggio_disambiguation_via_quinta(self) -> None:
+        badia_way = OsmWay(
+            way_id=6001,
+            name="Via Quinta Villaggio Badia",
+            highway="residential",
+            node_ids=[1, 2],
+            coords=[(45.5496, 10.1572), (45.5507, 10.1656)],
+        )
+        famiglia_way = OsmWay(
+            way_id=6002,
+            name="Via Quinta Villaggio la Famiglia",
+            highway="residential",
+            node_ids=[3, 4],
+            coords=[(45.54334, 10.17365), (45.54400, 10.17450)],
+        )
+        idx_both = BresciaOsmIndex.from_ways(
+            [badia_way, famiglia_way], allow_network_geocode=False
+        )
+        canon_badia, ways_badia, _ = idx_both.find_street_ways_checked("Via Quinta Vill. Badia")
+        self.assertEqual(canon_badia, "Via Quinta Villaggio Badia")
+        self.assertEqual([w.way_id for w in ways_badia], [6001])
+
+        canon_bare, ways_bare, _ = idx_both.find_street_ways_checked("Via Quinta")
+        self.assertIsNone(canon_bare)
+        self.assertEqual(ways_bare, [])
+
+        idx_wrong_only = BresciaOsmIndex.from_ways(
+            [famiglia_way], allow_network_geocode=False
+        )
+        canon_wrong, _, _ = idx_wrong_only.find_street_ways_checked("Via Quinta Vill. Badia")
+        self.assertIsNone(canon_wrong)
+
+    def test_rejects_unrelated_street_via_della_chiesa_vs_musia(self) -> None:
+        musia_way = OsmWay(
+            way_id=7001,
+            name="Via della Musia",
+            highway="residential",
+            node_ids=[1, 2],
+            coords=[(45.5150, 10.2200), (45.5160, 10.2210)],
+        )
+        idx = BresciaOsmIndex.from_ways([musia_way], allow_network_geocode=False)
+        self.assertEqual(idx.find_street_ways("Via della Chiesa"), (None, []))
+        self.assertIsNone(idx.find_street_ways_checked("Via della Chiesa")[0])
+
+    def test_civic_regex_recognizes_civ_abbreviation(self) -> None:
+        from brescia_waze.geo.osm_snapper import _CIVIC_RE
+
+        m1 = _CIVIC_RE.search("altezza civ. 28a")
+        self.assertIsNotNone(m1)
+        assert m1 is not None
+        self.assertEqual(m1.group(1).lower(), "28a")
+
+        m2 = _CIVIC_RE.search("civ. 102")
+        self.assertIsNotNone(m2)
+        assert m2 is not None
+        self.assertEqual(m2.group(1), "102")
 
 
 if __name__ == "__main__":

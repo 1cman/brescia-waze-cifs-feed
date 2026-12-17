@@ -84,12 +84,228 @@ _PREFIX_EXPANSIONS = {
     "vic.": "vicolo",
     "str.": "strada",
     "s.": "san",
+    "s.ta": "santa",
     "ss.": "santi",
     "f.lli": "fratelli",
+    "flli": "fratelli",
+    "vill.": "villaggio",
+    "vill": "villaggio",
+    "q.re": "quartiere",
+    "qre": "quartiere",
+    "quart.": "quartiere",
+    "fraz.": "frazione",
+    "fraz": "frazione",
 }
 
-_CIVIC_RE = re.compile(r"(?:civico|n\.?|nr\.?|num\.?)\s*(\d+(?:\s*/\s*[a-zA-Z])?)", re.IGNORECASE)
+_CIVIC_RE = re.compile(
+    r"(?:civico|civ\.?|n\.?|nr\.?|num\.?)\s*(\d+(?:\s*/?\s*[a-zA-Z])?)",
+    re.IGNORECASE,
+)
 _TRAILING_CIVIC_RE = re.compile(r"\b(\d+(?:/[a-zA-Z])?)\b")
+
+_PIAZZA_LOGGIA_PT = (45.5416, 10.2118)
+_FLERO_TEST_PT = (45.48304, 10.17698)
+
+
+def _point_in_ring(lat: float, lon: float, ring: list[tuple[float, float]]) -> bool:
+    """Ray-casting point-in-polygon check on (lat, lon) ring."""
+    if len(ring) < 3:
+        return False
+    inside = False
+    n = len(ring)
+    j = n - 1
+    for i in range(n):
+        yi, xi = ring[i]
+        yj, xj = ring[j]
+        if ((yi > lat) != (yj > lat)) and (
+            lon < (xj - xi) * (lat - yi) / ((yj - yi) or 1e-18) + xi
+        ):
+            inside = not inside
+        j = i
+    return inside
+
+
+def _is_in_comune_di_brescia(address: dict[str, Any]) -> bool:
+    """Strictly verify Nominatim address belongs to municipality Brescia (ignoring county)."""
+    if not isinstance(address, dict):
+        return False
+    muni = (
+        address.get("city")
+        or address.get("town")
+        or address.get("village")
+        or address.get("municipality")
+        or ""
+    ).strip().lower()
+    return muni == "brescia"
+
+
+@dataclass
+class BresciaBoundary:
+    """Administrative boundary polygon(s) for Comune di Brescia in (lat, lon) coords."""
+
+    polygons: list[list[list[tuple[float, float]]]]
+    _bbox: Optional[tuple[float, float, float, float]] = field(
+        default=None, init=False, repr=False
+    )
+
+    def __post_init__(self) -> None:
+        all_pts = [pt for poly in self.polygons for ring in poly for pt in ring]
+        if all_pts:
+            lats = [p[0] for p in all_pts]
+            lons = [p[1] for p in all_pts]
+            self._bbox = (min(lats), min(lons), max(lats), max(lons))
+
+    def contains_point(self, lat: float, lon: float) -> bool:
+        if self._bbox is None:
+            return False
+        min_lat, min_lon, max_lat, max_lon = self._bbox
+        if not (min_lat <= lat <= max_lat and min_lon <= lon <= max_lon):
+            return False
+        for poly in self.polygons:
+            if not poly:
+                continue
+            if _point_in_ring(lat, lon, poly[0]):
+                if not any(_point_in_ring(lat, lon, hole) for hole in poly[1:]):
+                    return True
+        return False
+
+    def contains_way(self, coords: list[tuple[float, float]]) -> bool:
+        if not coords:
+            return False
+        mid = coords[len(coords) // 2]
+        if not self.contains_point(mid[0], mid[1]):
+            return False
+        hits = sum(1 for lat, lon in coords if self.contains_point(lat, lon))
+        return hits * 2 >= len(coords)
+
+    def _passes_sanity_check(self) -> bool:
+        return self.contains_point(*_PIAZZA_LOGGIA_PT) and not self.contains_point(
+            *_FLERO_TEST_PT
+        )
+
+    @classmethod
+    def from_geojson(cls, geojson: dict[str, Any]) -> "BresciaBoundary":
+        gtype = (geojson or {}).get("type")
+        raw_coords = (geojson or {}).get("coordinates") or []
+        if gtype == "Polygon":
+            poly_list = [raw_coords]
+        elif gtype == "MultiPolygon":
+            poly_list = list(raw_coords)
+        else:
+            return cls(polygons=[])
+
+        polygons: list[list[list[tuple[float, float]]]] = []
+        for poly in poly_list:
+            rings: list[list[tuple[float, float]]] = []
+            for ring in poly:
+                # CRITICAL: GeoJSON coordinates are [lon, lat]; convert to (lat, lon)
+                pts = [
+                    (float(pt[1]), float(pt[0]))
+                    for pt in ring
+                    if isinstance(pt, (list, tuple)) and len(pt) >= 2
+                ]
+                if len(pts) >= 3:
+                    rings.append(pts)
+            if rings:
+                polygons.append(rings)
+        return cls(polygons=polygons)
+
+    @classmethod
+    def load_cache(cls, path: Optional[Path]) -> Optional["BresciaBoundary"]:
+        if not path or not path.exists():
+            return None
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            if raw.get("schema_version") != 1:
+                return None
+            polygons: list[list[list[tuple[float, float]]]] = []
+            for poly in raw.get("polygons", []):
+                rings = [[(float(pt[0]), float(pt[1])) for pt in ring] for ring in poly]
+                if rings:
+                    polygons.append(rings)
+            boundary = cls(polygons=polygons)
+            if boundary.polygons and boundary._passes_sanity_check():
+                return boundary
+        except Exception as exc:
+            logger.warning("Failed reading boundary cache %s: %s", path, exc)
+        return None
+
+    def save_cache(self, path: Optional[Path]) -> None:
+        if not path:
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "schema_version": 1,
+            "name": "Comune di Brescia",
+            "polygons": [
+                [[[round(la, 6), round(lo, 6)] for la, lo in ring] for ring in poly]
+                for poly in self.polygons
+            ],
+        }
+        path.write_text(
+            json.dumps(payload, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+
+    @classmethod
+    def _fetch_from_nominatim(cls) -> Optional["BresciaBoundary"]:
+        params = {
+            "city": "Brescia",
+            "county": "Brescia",
+            "country": "Italy",
+            "format": "jsonv2",
+            "polygon_geojson": "1",
+            "addressdetails": "1",
+            "limit": "5",
+        }
+        url = f"{NOMINATIM_ENDPOINT}?{urlencode(params)}"
+        if requests is not None:
+            resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=15)
+            resp.raise_for_status()
+            results = resp.json()
+        else:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=15) as r:  # nosec B310
+                results = json.loads(r.read().decode("utf-8"))
+
+        if not isinstance(results, list):
+            return None
+        for item in results:
+            if not isinstance(item, dict) or item.get("osm_type") != "relation":
+                continue
+            cls_name = (item.get("category") or item.get("class") or "").lower()
+            if cls_name != "boundary" or (item.get("type") or "").lower() != "administrative":
+                continue
+            geojson = item.get("geojson") or {}
+            if geojson.get("type") not in ("Polygon", "MultiPolygon"):
+                continue
+            boundary = cls.from_geojson(geojson)
+            if boundary.polygons and boundary._passes_sanity_check():
+                return boundary
+        return None
+
+    @classmethod
+    def load_or_fetch(
+        cls, cache_path: Optional[Path] = None, allow_network: bool = True
+    ) -> Optional["BresciaBoundary"]:
+        cached = cls.load_cache(cache_path)
+        if cached is not None:
+            return cached
+        if not allow_network:
+            return None
+        try:
+            fetched = cls._fetch_from_nominatim()
+            if fetched is not None:
+                if cache_path is not None:
+                    fetched.save_cache(cache_path)
+                logger.info(
+                    "Loaded Comune di Brescia administrative boundary (%d polygon(s))",
+                    len(fetched.polygons),
+                )
+                return fetched
+        except Exception as exc:  # pragma: no cover - network path
+            logger.warning("Failed fetching Comune di Brescia boundary: %s", exc)
+        return None
+
 
 
 @dataclass
@@ -516,11 +732,6 @@ _STREET_PREFIXES_FOR_SEARCH = (
     "galleria ",
 )
 
-_DISTRICT_SUFFIX_RE = re.compile(
-    r"\s+(?:vill\.?|villaggio|fraz\.?|frazione|loc\.?|localit[aà]|q\.?re|quartiere)\b.*$",
-    re.IGNORECASE,
-)
-
 _WAY_PREFIXES = frozenset(
     {
         "via",
@@ -609,6 +820,63 @@ _ITALIAN_STOPWORDS = frozenset(
     }
 )
 
+_DISTRICT_GENERIC_WORDS = frozenset(
+    {
+        "villaggio",
+        "vill",
+        "quartiere",
+        "qre",
+        "quart",
+        "re",
+        "frazione",
+        "fraz",
+        "localita",
+        "località",
+        "loc",
+    }
+)
+
+_ITALIAN_ORDINALS = frozenset(
+    {
+        "prima",
+        "seconda",
+        "terza",
+        "quarta",
+        "quinta",
+        "sesta",
+        "settima",
+        "ottava",
+        "nona",
+        "decima",
+        "undicesima",
+        "dodicesima",
+        "tredicesima",
+        "quattordicesima",
+        "quindicesima",
+        "sedicesima",
+        "diciassettesima",
+        "diciottesima",
+        "diciannovesima",
+        "ventesima",
+    }
+)
+
+_DISTRICT_NO_TYPO = frozenset(
+    {
+        "villaggio",
+        "quartiere",
+        "frazione",
+        "badia",
+        "sereno",
+        "prealpino",
+        "buffalora",
+        "abba",
+        "violino",
+        "famiglia",
+        *_ITALIAN_ORDINALS,
+    }
+)
+
 _QUERY_TOKEN_EXPANSIONS = {
     **_PREFIX_EXPANSIONS,
     "vill.": "Villaggio",
@@ -617,16 +885,9 @@ _QUERY_TOKEN_EXPANSIONS = {
     "fraz": "Frazione",
     "loc.": "Località",
     "q.re": "Quartiere",
+    "qre": "Quartiere",
+    "quart.": "Quartiere",
 }
-
-
-def _strip_district_suffix(name: str) -> str:
-    """Remove trailing neighborhood/district qualifiers like 'Vill. Badia' or 'Fraz. Caionvico'."""
-    cleaned = " ".join((name or "").strip().split())
-    if not cleaned:
-        return ""
-    stripped = _DISTRICT_SUFFIX_RE.sub("", cleaned).strip(" .,:;")
-    return stripped or cleaned
 
 
 def _extract_overpass_keyword(name: str) -> Optional[str]:
@@ -636,7 +897,6 @@ def _extract_overpass_keyword(name: str) -> Optional[str]:
         return None
     if "/" in s:
         s = s.split("/", 1)[0].strip()
-    s = _strip_district_suffix(s)
     low = s.lower()
     for pref in _STREET_PREFIXES_FOR_SEARCH:
         if low.startswith(pref):
@@ -646,18 +906,30 @@ def _extract_overpass_keyword(name: str) -> Optional[str]:
     s = re.sub(r"^(?:[A-Za-z]\.\s+)+", "", s).strip()
     raw_tokens = re.findall(r"[A-Za-zÀ-Úà-ú0-9]+", s)
     candidates = [
-        tok for tok in raw_tokens if len(tok) >= 2 and tok.lower() not in _ITALIAN_STOPWORDS
+        tok
+        for tok in raw_tokens
+        if len(tok) >= 2
+        and tok.lower() not in _ITALIAN_STOPWORDS
+        and tok.lower() not in _DISTRICT_GENERIC_WORDS
     ]
     if not candidates:
-        candidates = [tok for tok in raw_tokens if len(tok) >= 2]
+        candidates = [
+            tok
+            for tok in raw_tokens
+            if len(tok) >= 2 and tok.lower() not in _DISTRICT_GENERIC_WORDS
+        ]
     chosen: Optional[str] = None
-    long_tokens = [tok for tok in candidates if len(tok) >= 4]
-    if long_tokens:
-        chosen = max(long_tokens, key=len)
+    ordinal_tokens = [tok for tok in candidates if tok.lower() in _ITALIAN_ORDINALS]
+    if ordinal_tokens:
+        chosen = ordinal_tokens[0]
     else:
-        med_tokens = [tok for tok in candidates if len(tok) >= 3]
-        if med_tokens:
-            chosen = max(med_tokens, key=len)
+        long_tokens = [tok for tok in candidates if len(tok) >= 4]
+        if long_tokens:
+            chosen = max(long_tokens, key=len)
+        else:
+            med_tokens = [tok for tok in candidates if len(tok) >= 3]
+            if med_tokens:
+                chosen = max(med_tokens, key=len)
     if not chosen:
         return None
     safe = "".join(ch if (ch.isascii() and ch.isalnum()) else "." for ch in chosen)
@@ -718,14 +990,47 @@ def _starts_with_street_prefix(text: str) -> bool:
     return first in _WAY_PREFIXES
 
 
+def _connected_way_components(ways: list[OsmWay]) -> list[list[OsmWay]]:
+    if len(ways) <= 1:
+        return [list(ways)] if ways else []
+    node_to_ways: dict[int, list[int]] = {}
+    for idx, w in enumerate(ways):
+        for nid in w.node_ids:
+            node_to_ways.setdefault(nid, []).append(idx)
+    seen: set[int] = set()
+    components: list[list[OsmWay]] = []
+    for idx in range(len(ways)):
+        if idx in seen:
+            continue
+        q: deque[int] = deque([idx])
+        seen.add(idx)
+        comp: list[OsmWay] = []
+        while q:
+            cur = q.popleft()
+            comp.append(ways[cur])
+            for nid in ways[cur].node_ids:
+                for nb in node_to_ways.get(nid, []):
+                    if nb not in seen:
+                        seen.add(nb)
+                        q.append(nb)
+        components.append(comp)
+    return components
+
+
+def _component_centroid(comp: list[OsmWay]) -> tuple[float, float]:
+    pts = [pt for w in comp for pt in w.coords]
+    return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+
+
 @dataclass
 class BresciaOsmIndex:
-    """In-memory index of named OSM drivable ways for Comune di Brescia."""
+    """In-memory index of named OSM drivable ways strictly inside Comune di Brescia."""
 
     ways_by_norm_name: dict[str, list[OsmWay]] = field(default_factory=dict)
     _nominatim_cache: dict[str, Optional[tuple[float, float]]] = field(default_factory=dict)
     _last_nominatim_ts: float = 0.0
     allow_network_geocode: bool = True
+    boundary: Optional[BresciaBoundary] = None
     cache_hits: int = 0
     overpass_ways_loaded: int = 0
     nominatim_ways_loaded: int = 0
@@ -746,9 +1051,12 @@ class BresciaOsmIndex:
 
     @classmethod
     def from_ways(
-        cls, ways: list[OsmWay], allow_network_geocode: bool = True
+        cls,
+        ways: list[OsmWay],
+        allow_network_geocode: bool = True,
+        boundary: Optional[BresciaBoundary] = None,
     ) -> "BresciaOsmIndex":
-        idx = cls(allow_network_geocode=allow_network_geocode)
+        idx = cls(allow_network_geocode=allow_network_geocode, boundary=boundary)
         idx.add_ways(ways)
         return idx
 
@@ -758,6 +1066,8 @@ class BresciaOsmIndex:
         }
         for w in ways:
             if not w.name or not w.is_drivable or w.way_id in seen_ids:
+                continue
+            if self.boundary is not None and not self.boundary.contains_way(w.coords):
                 continue
             norm = normalize_street_name(w.name)
             if norm:
@@ -771,6 +1081,9 @@ class BresciaOsmIndex:
             raw = json.loads(path.read_text(encoding="utf-8"))
         except Exception as exc:
             logger.warning("Failed reading OSM cache %s: %s", path, exc)
+            return 0
+        if raw.get("schema_version") != 2 or raw.get("scope") != "comune_di_brescia_admin8":
+            logger.info("Ignoring unscoped/outdated OSM cache %s", path)
             return 0
         loaded: list[OsmWay] = []
         for item in raw.get("ways", []):
@@ -816,17 +1129,25 @@ class BresciaOsmIndex:
                         "coords": [[round(lat, 6), round(lon, 6)] for lat, lon in w.coords],
                     }
                 )
-        payload = {"schema_version": 1, "ways": all_ways}
+        payload = {
+            "schema_version": 2,
+            "scope": "comune_di_brescia_admin8",
+            "ways": all_ways,
+        }
         path.write_text(
             json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
 
     @classmethod
     def load_streets_from_overpass(
-        cls, street_names: list[str], cache_path: Optional[Path] = None
+        cls,
+        street_names: list[str],
+        cache_path: Optional[Path] = None,
+        boundary_path: Optional[Path] = None,
     ) -> "BresciaOsmIndex":
-        """Query Overpass efficiently only for the specific street names referenced by ordinances."""
-        idx = cls(allow_network_geocode=True)
+        """Query Overpass strictly inside Comune di Brescia (admin_level=8)."""
+        boundary = BresciaBoundary.load_or_fetch(boundary_path, allow_network=True)
+        idx = cls(allow_network_geocode=True, boundary=boundary)
         if cache_path is not None:
             idx.load_cache(cache_path)
 
@@ -846,14 +1167,13 @@ class BresciaOsmIndex:
         if not terms:
             return idx
 
-        min_lat, min_lon, max_lat, max_lon = BRESCIA_BBOX
         for start in range(0, len(terms), 10):
             batch = terms[start : start + 10]
             regex_alt = "|".join(batch)
             query = (
                 f'[out:json][timeout:25];'
-                f'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"]["name"~"{regex_alt}",i]'
-                f'({min_lat},{min_lon},{max_lat},{max_lon});'
+                f'area["boundary"="administrative"]["admin_level"="8"]["name"="Brescia"]->.brescia;'
+                f'way(area.brescia)["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"]["name"~"{regex_alt}",i];'
                 f'out body geom;'
             )
             data = _query_overpass_with_mirrors(query)
@@ -862,7 +1182,7 @@ class BresciaOsmIndex:
                 idx.add_ways(ways)
                 idx.overpass_ways_loaded += len(ways)
                 logger.info(
-                    "Loaded %d OSM ways for batch of %d street terms",
+                    "Loaded %d Comune di Brescia OSM ways for batch of %d street terms",
                     len(ways),
                     len(batch),
                 )
@@ -874,93 +1194,115 @@ class BresciaOsmIndex:
 
     @classmethod
     def load_from_overpass(cls) -> "BresciaOsmIndex":
-        min_lat, min_lon, max_lat, max_lon = BRESCIA_BBOX
+        boundary = BresciaBoundary.load_or_fetch(None, allow_network=True)
         query = (
             f'[out:json][timeout:45];'
-            f'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"]["name"]'
-            f'({min_lat},{min_lon},{max_lat},{max_lon});'
+            f'area["boundary"="administrative"]["admin_level"="8"]["name"="Brescia"]->.brescia;'
+            f'way(area.brescia)["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"]["name"];'
             f'out body geom;'
         )
         data = _query_overpass_with_mirrors(query)
         if not data:
             raise RuntimeError("Overpass API failed on all endpoints")
-        return cls.from_ways(_parse_overpass_elements(data), allow_network_geocode=True)
+        return cls.from_ways(
+            _parse_overpass_elements(data), allow_network_geocode=True, boundary=boundary
+        )
 
-    def _find_single_street_ways(self, street_name: str) -> tuple[Optional[str], list[OsmWay]]:
+    def _find_single_street_ways_checked(
+        self, street_name: str
+    ) -> tuple[Optional[str], list[OsmWay], str]:
         norm = normalize_street_name(street_name)
         if not norm:
-            return None, []
+            return None, [], ""
         if norm in self.ways_by_norm_name:
             ways = self.ways_by_norm_name[norm]
-            return ways[0].name, ways
+            return ways[0].name, ways, ""
 
-        norm_stripped = normalize_street_name(_strip_district_suffix(street_name))
-        if norm_stripped and norm_stripped in self.ways_by_norm_name:
-            ways = self.ways_by_norm_name[norm_stripped]
-            return ways[0].name, ways
+        q_prefix, q_core, q_initials = _parse_street_parts(norm)
+        if not q_core:
+            return None, [], ""
 
-        query_variants = [norm]
-        if norm_stripped and norm_stripped != norm:
-            query_variants.append(norm_stripped)
+        scored: list[tuple[float, str, list[OsmWay]]] = []
 
-        best_key = ""
-        best_score = 0.0
-
-        for q_norm in query_variants:
-            q_prefix, q_core, q_initials = _parse_street_parts(q_norm)
-            if not q_core:
+        for key, ways in self.ways_by_norm_name.items():
+            k_prefix, k_core, _ = _parse_street_parts(key)
+            if not k_core:
                 continue
-            q_core_sorted = " ".join(sorted(q_core))
 
-            for key in self.ways_by_norm_name:
-                k_prefix, k_core, _ = _parse_street_parts(key)
-                if not k_core:
+            score = 0.0
+            if q_core == k_core:
+                score = 0.98 if _prefixes_compatible(q_prefix, k_prefix) else 0.90
+            elif q_core < k_core and _prefixes_compatible(q_prefix, k_prefix):
+                extra_tokens = k_core - q_core
+                # NEVER match bare "Via Quinta" to "Via Quinta Villaggio ..." or "Via ... Quartiere ..."
+                if extra_tokens & {"villaggio", "quartiere"}:
                     continue
-
-                score = 0.0
-                if q_core == k_core:
-                    score = 0.98 if _prefixes_compatible(q_prefix, k_prefix) else 0.90
-                elif q_core <= k_core and _prefixes_compatible(q_prefix, k_prefix):
-                    extra_tokens = k_core - q_core
-                    score = 0.85 - 0.02 * len(extra_tokens)
-                    if q_initials and any(
-                        ext[0] in q_initials for ext in extra_tokens if ext
+                score = 0.85 - 0.02 * len(extra_tokens)
+                if q_initials and any(ext[0] in q_initials for ext in extra_tokens if ext):
+                    score += 0.08
+            elif len(q_core) == len(k_core) and _prefixes_compatible(q_prefix, k_prefix):
+                q_rem = sorted(q_core - k_core)
+                k_rem = sorted(k_core - q_core)
+                if len(q_rem) == 1 and len(k_rem) == 1:
+                    qt, kt = q_rem[0], k_rem[0]
+                    if (
+                        qt not in _DISTRICT_NO_TYPO
+                        and kt not in _DISTRICT_NO_TYPO
+                        and len(qt) >= 6
+                        and len(kt) >= 6
                     ):
-                        score += 0.08
-                else:
-                    if _prefixes_compatible(q_prefix, k_prefix):
-                        k_core_sorted = " ".join(sorted(k_core))
-                        ratio = difflib.SequenceMatcher(
-                            None, q_core_sorted, k_core_sorted
-                        ).ratio()
-                        if ratio >= 0.86:
-                            score = 0.80 * ratio
-                    if score == 0.0:
-                        q_all = {t for t in q_norm.split() if len(t) > 1}
-                        k_all = {t for t in key.split() if len(t) > 1}
-                        if q_all and k_all:
-                            overlap = len(q_all & k_all) / max(len(q_all), len(k_all))
-                            if overlap >= 0.60 and _prefixes_compatible(q_prefix, k_prefix):
-                                score = overlap
+                        ratio = difflib.SequenceMatcher(None, qt, kt).ratio()
+                        if ratio >= 0.87:
+                            score = 0.82 * ratio
+                elif len(q_rem) == 2 and len(k_rem) == 2:
+                    if not ((set(q_rem) | set(k_rem)) & _DISTRICT_NO_TYPO) and all(
+                        len(x) >= 6 for x in q_rem + k_rem
+                    ):
+                        r_direct = min(
+                            difflib.SequenceMatcher(None, q_rem[0], k_rem[0]).ratio(),
+                            difflib.SequenceMatcher(None, q_rem[1], k_rem[1]).ratio(),
+                        )
+                        r_swap = min(
+                            difflib.SequenceMatcher(None, q_rem[0], k_rem[1]).ratio(),
+                            difflib.SequenceMatcher(None, q_rem[1], k_rem[0]).ratio(),
+                        )
+                        best_r = max(r_direct, r_swap)
+                        if best_r >= 0.87:
+                            score = 0.82 * best_r
 
-                if score > best_score and score >= 0.60:
-                    best_score = score
-                    best_key = key
+            if score >= 0.70:
+                scored.append((score, key, ways))
 
-        if best_key:
-            ways = self.ways_by_norm_name[best_key]
-            return ways[0].name, ways
-        return None, []
+        if not scored:
+            return None, [], ""
 
-    def find_street_ways(self, street_name: str) -> tuple[Optional[str], list[OsmWay]]:
-        canon, ways = self._find_single_street_ways(street_name)
-        if canon and ways:
-            return canon, ways
+        scored.sort(key=lambda item: item[0], reverse=True)
+        if len(scored) >= 2 and (scored[0][0] - scored[1][0]) < 0.06:
+            names = [item[2][0].name for item in scored[:4]]
+            return (
+                None,
+                [],
+                f"Strada ambigua su OpenStreetMap Brescia: '{street_name}' corrisponde a più vie ({', '.join(names)})",
+            )
+
+        best_ways = scored[0][2]
+        return best_ways[0].name, best_ways, ""
+
+    def find_street_ways_checked(
+        self, street_name: str
+    ) -> tuple[Optional[str], list[OsmWay], str]:
+        canon, ways, err = self._find_single_street_ways_checked(street_name)
+        if err or (canon and ways):
+            return canon, ways, err
         if "/" in (street_name or ""):
             primary = street_name.split("/", 1)[0].strip()
             if len(primary) >= 4:
-                return self._find_single_street_ways(primary)
-        return None, []
+                return self._find_single_street_ways_checked(primary)
+        return None, [], ""
+
+    def find_street_ways(self, street_name: str) -> tuple[Optional[str], list[OsmWay]]:
+        canon, ways, _ = self.find_street_ways_checked(street_name)
+        return canon, ways
 
     def _nominatim_get_json(self, params: dict[str, str]) -> Any:
         elapsed = time.time() - self._last_nominatim_ts
@@ -978,7 +1320,7 @@ class BresciaOsmIndex:
             return json.loads(r.read().decode("utf-8"))
 
     def fetch_street_from_nominatim(self, street_name: str) -> list[OsmWay]:
-        """Fallback lookup via Nominatim GeoJSON way geometry when Overpass misses or fails."""
+        """Fallback lookup via Nominatim GeoJSON way geometry strictly inside Comune di Brescia."""
         if not self.allow_network_geocode:
             return []
         clean_orig = " ".join((street_name or "").strip().split())
@@ -992,8 +1334,7 @@ class BresciaOsmIndex:
         self._nominatim_street_attempted.add(attempt_key)
 
         q1 = _expand_abbreviations_for_query(clean_orig)
-        q2_base = _expand_abbreviations_for_query(_strip_district_suffix(clean_orig))
-        q2 = re.sub(r"\b[A-Za-z]\.\s+", "", q2_base).strip()
+        q2 = re.sub(r"\b[A-Za-z]\.\s+", "", q1).strip()
         candidates: list[str] = []
         seen_q: set[str] = set()
         for q_cand in (q1, q2, clean_orig):
@@ -1031,15 +1372,14 @@ class BresciaOsmIndex:
                 cls_name = (item.get("category") or item.get("class") or "").lower()
                 if cls_name != "highway":
                     continue
+                address = item.get("address") or {}
+                if not _is_in_comune_di_brescia(address):
+                    continue
                 highway = (item.get("type") or "").lower()
                 extratags = item.get("extratags") or {}
                 oneway = extratags.get("oneway")
                 junction = extratags.get("junction")
-                name = (
-                    item.get("name")
-                    or (item.get("address") or {}).get("road")
-                    or ""
-                ).strip()
+                name = (item.get("name") or address.get("road") or "").strip()
                 if not name:
                     continue
 
@@ -1071,6 +1411,8 @@ class BresciaOsmIndex:
                     lat0, lon0 = coords[0]
                     if not (min_lat <= lat0 <= max_lat and min_lon <= lon0 <= max_lon):
                         continue
+                    if self.boundary is not None and not self.boundary.contains_way(coords):
+                        continue
                     way_id = (
                         base_id if part_idx == 0 else (base_id * 100 + part_idx)
                     )
@@ -1094,7 +1436,7 @@ class BresciaOsmIndex:
                 added = self.total_ways - before
                 self.nominatim_ways_loaded += added or len(found)
                 logger.info(
-                    "Loaded %d OSM ways from Nominatim fallback for %s",
+                    "Loaded %d Comune di Brescia OSM ways from Nominatim fallback for %s",
                     len(found),
                     q_text,
                 )
@@ -1112,16 +1454,27 @@ class BresciaOsmIndex:
         params = {
             "q": f"{query_text}, Brescia, Italia",
             "format": "jsonv2",
-            "limit": "1",
+            "addressdetails": "1",
+            "limit": "5",
             "viewbox": f"{min_lon},{max_lat},{max_lon},{min_lat}",
             "bounded": "1",
         }
         try:
             results = self._nominatim_get_json(params)
-            if results:
-                pt = (float(results[0]["lat"]), float(results[0]["lon"]))
-                self._nominatim_cache[query_text] = pt
-                return pt
+            if isinstance(results, list):
+                for item in results:
+                    if not isinstance(item, dict):
+                        continue
+                    if not _is_in_comune_di_brescia(item.get("address") or {}):
+                        continue
+                    lat_v, lon_v = float(item["lat"]), float(item["lon"])
+                    if self.boundary is not None and not self.boundary.contains_point(
+                        lat_v, lon_v
+                    ):
+                        continue
+                    pt = (lat_v, lon_v)
+                    self._nominatim_cache[query_text] = pt
+                    return pt
         except Exception as exc:  # pragma: no cover - network path
             logger.debug("Nominatim lookup failed for %s: %s", query_text, exc)
         self._nominatim_cache[query_text] = None
@@ -1138,7 +1491,7 @@ class BresciaOsmIndex:
         # 1. Check if landmark mentions a civic number
         m_civ = _CIVIC_RE.search(lm_clean) or _TRAILING_CIVIC_RE.fullmatch(lm_clean)
         if m_civ:
-            civic = m_civ.group(1).replace(" ", "")
+            civic = re.sub(r"\s+", "", m_civ.group(1))
             pt = self._geocode_nominatim(f"{street_name} {civic}")
             if pt is not None:
                 return None, pt
@@ -1175,7 +1528,7 @@ class BresciaOsmIndex:
             if best_nid is not None:
                 return best_nid, best_pt
 
-        # 3. Last resort: Nominatim lookup of landmark in Brescia
+        # 3. Last resort: Nominatim lookup of landmark strictly inside Brescia
         pt = self._geocode_nominatim(lm_clean)
         return None, pt
 
@@ -1183,18 +1536,75 @@ class BresciaOsmIndex:
         self, measure: RoadMeasure
     ) -> tuple[list[ResolvedSegment], float, str]:
         """Snap a RoadMeasure to Brescia OSM street geometry."""
-        canonical_name, ways = self.find_street_ways(measure.street_name)
+        canonical_name, ways, ambig_err = self.find_street_ways_checked(measure.street_name)
+        if ambig_err:
+            return [], 0.0, ambig_err
         if (not ways or not canonical_name) and self.allow_network_geocode:
             self.fetch_street_from_nominatim(measure.street_name)
-            canonical_name, ways = self.find_street_ways(measure.street_name)
+            canonical_name, ways, ambig_err = self.find_street_ways_checked(measure.street_name)
+            if ambig_err:
+                return [], 0.0, ambig_err
 
         if not ways or not canonical_name:
             return [], 0.0, f"Strada non trovata su OpenStreetMap Brescia: {measure.street_name}"
 
-        has_oneway = all(w.is_oneway for w in ways)
+        has_landmarks = bool(measure.from_landmark or measure.to_landmark)
+        components = _connected_way_components(ways)
+        if not has_landmarks and len(components) >= 2:
+            centroids = [_component_centroid(c) for c in components]
+            max_span = max(
+                haversine_meters(centroids[i][0], centroids[i][1], centroids[j][0], centroids[j][1])
+                for i in range(len(centroids))
+                for j in range(i + 1, len(centroids))
+            )
+            if max_span > 2500.0:
+                return (
+                    [],
+                    0.45,
+                    f"Strada con più tratti disgiunti a Brescia senza estremi chiari: {canonical_name}",
+                )
+
+        n1: Optional[int] = None
+        p1: Optional[tuple[float, float]] = None
+        n2: Optional[int] = None
+        p2: Optional[tuple[float, float]] = None
+        p_single: Optional[tuple[float, float]] = None
+
+        if measure.from_landmark and measure.to_landmark:
+            n1, p1 = self._resolve_landmark_node_or_point(
+                canonical_name, ways, measure.from_landmark
+            )
+            n2, p2 = self._resolve_landmark_node_or_point(
+                canonical_name, ways, measure.to_landmark
+            )
+        elif measure.from_landmark or measure.to_landmark:
+            single_lm = measure.from_landmark or measure.to_landmark or ""
+            _, p_single = self._resolve_landmark_node_or_point(canonical_name, ways, single_lm)
+
+        active_ways = ways
+        if len(components) >= 2:
+            ref_pts = [pt for pt in (p1, p2, p_single) if pt is not None]
+            if ref_pts:
+                ref_lat = sum(pt[0] for pt in ref_pts) / len(ref_pts)
+                ref_lon = sum(pt[1] for pt in ref_pts) / len(ref_pts)
+                best_comp = None
+                best_dist = 300.0
+                for comp in components:
+                    d_min = min(
+                        haversine_meters(ref_lat, ref_lon, pt[0], pt[1])
+                        for w in comp
+                        for pt in w.coords
+                    )
+                    if d_min < best_dist:
+                        best_dist = d_min
+                        best_comp = comp
+                if best_comp is not None:
+                    active_ways = best_comp
+
+        has_oneway = all(w.is_oneway for w in active_ways)
         direction: DirectionType = "ONE_DIRECTION" if has_oneway else measure.direction_hint
 
-        chain = _stitch_ways_longest_chain(ways)
+        chain = _stitch_ways_longest_chain(active_ways)
         full_coords = _chain_coords(chain)
         if len(full_coords) < 2:
             return [], 0.0, f"Geometria OSM insufficiente per {canonical_name}"
@@ -1204,16 +1614,9 @@ class BresciaOsmIndex:
         geo_confidence = 0.0
         note = ""
 
-        has_landmarks = bool(measure.from_landmark or measure.to_landmark)
         if measure.from_landmark and measure.to_landmark:
-            n1, p1 = self._resolve_landmark_node_or_point(
-                canonical_name, ways, measure.from_landmark
-            )
-            n2, p2 = self._resolve_landmark_node_or_point(
-                canonical_name, ways, measure.to_landmark
-            )
             if n1 is not None and n2 is not None and n1 != n2:
-                graph_pts = _find_path_between_nodes(ways, n1, n2)
+                graph_pts = _find_path_between_nodes(active_ways, n1, n2)
                 if graph_pts and len(graph_pts) >= 2:
                     coords_to_use = graph_pts
                     geo_confidence = 0.95
@@ -1232,8 +1635,6 @@ class BresciaOsmIndex:
                     geo_confidence = 0.85
 
         elif measure.from_landmark or measure.to_landmark:
-            single_lm = measure.from_landmark or measure.to_landmark or ""
-            _, p_single = self._resolve_landmark_node_or_point(canonical_name, ways, single_lm)
             if p_single is not None:
                 center_d, _ = project_point_onto_polyline(p_single, full_coords)
                 coords_to_use = ensure_min_length(full_coords, center_d, min_len=60.0)
@@ -1274,6 +1675,9 @@ class BresciaOsmIndex:
         for chunk in chunks:
             clen = polyline_length_meters(chunk)
             if clen < MIN_POLYLINE_METERS:
+                continue
+            if self.boundary is not None and not self.boundary.contains_way(chunk):
+                logger.warning("Dropping out-of-boundary segment for %s", canonical_name)
                 continue
             resolved.append(
                 ResolvedSegment(
