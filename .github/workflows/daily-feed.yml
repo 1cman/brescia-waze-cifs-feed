@@ -1,0 +1,122 @@
+name: Daily Brescia Waze CIFS Feed
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      probe_only:
+        description: "Esegui solo ispezione live dell'Albo Pretorio (senza pubblicare feed)"
+        type: boolean
+        required: false
+        default: false
+      max_acts:
+        description: "Numero massimo di atti candidati da esaminare"
+        type: string
+        required: false
+        default: "40"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-sync:
+    runs-on: ubuntu-latest
+    outputs:
+      probe_only: ${{ inputs.probe_only == true }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install system tools (xmllint, tesseract, poppler, openssl)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxml2-utils poppler-utils tesseract-ocr tesseract-ocr-ita openssl
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Download official Waze CIFS v2 XSD
+        run: |
+          mkdir -p schemas
+          curl -fsSL https://www.gstatic.com/road-incidents/cifsv2.xsd -o schemas/cifsv2.xsd
+          cat schemas/cifsv2.xsd
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Probe live Comune di Brescia Albo Pretorio
+        if: inputs.probe_only == true
+        run: |
+          python -m brescia_waze.cli probe --output docs/probe_report.json
+
+      - name: Upload probe diagnostic artifact
+        if: inputs.probe_only == true && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: brescia-albo-probe-report
+          path: docs/probe_report.json
+
+      - name: Run daily Albo Pretorio sync -> Waze CIFS
+        if: inputs.probe_only != true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -m brescia_waze.cli sync \
+            --max-pages 3 \
+            --max-acts "${{ inputs.max_acts || '40' }}" \
+            --docs-dir docs \
+            --state-dir state \
+            --xsd schemas/cifsv2.xsd \
+            --base-pages-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+
+      - name: Validate CIFS XML against official cifsv2.xsd
+        if: inputs.probe_only != true
+        run: |
+          xmllint --noout --schema schemas/cifsv2.xsd docs/waze-cifs-closures.xml docs/waze-cifs-incidents.xml docs/waze-cifs-all.xml
+          python -m brescia_waze.cli validate --docs-dir docs --xsd schemas/cifsv2.xsd
+
+      - name: Commit updated state and feeds
+        if: inputs.probe_only != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/ docs/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: aggiorna feed Waze CIFS Brescia [skip ci]"
+            git push
+          else
+            echo "No changes to commit."
+          fi
+
+      - name: Upload GitHub Pages artifact
+        if: inputs.probe_only != true
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy-pages:
+    needs: build-and-sync
+    if: needs.build-and-sync.outputs.probe_only != 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

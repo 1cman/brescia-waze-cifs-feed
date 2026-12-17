@@ -1,0 +1,41 @@
+"""Central configuration constants for Brescia Albo Pretorio -> Waze CIFS v2."""
+
+from pathlib import Path
+
+ALBO_BASE_URL = "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio"
+ALBO_FALLBACK_URLS = [
+    "https://albopretorio.comune.brescia.it/web/trasparenza/papca-p",
+    "https://albopretorio.comune.brescia.it/",
+]
+PORTLET_ID = "jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet"
+
+# Brescia municipality approximate bounding box (min_lat, min_lon, max_lat, max_lon)
+BRESCIA_BBOX = (45.475, 10.145, 45.605, 10.310)
+BRESCIA_CENTER = (45.5416, 10.2118)
+
+TIMEZONE_NAME = "Europe/Rome"
+
+MIN_POLYLINE_METERS = 30.0
+MAX_POLYLINE_METERS = 20000.0
+DEFAULT_EXPAND_MIN_METERS = 55.0
+MAX_DESCRIPTION_LEN = 40
+MAX_TIME_RANGES = 150
+MIN_CONFIDENCE = 0.75
+DEFAULT_ENDTIME_DAYS = 14
+EXPIRED_RETENTION_HOURS = 24
+
+CIFS_XSD_URL = "https://www.gstatic.com/road-incidents/cifsv2.xsd"
+
+USER_AGENT = (
+    "Mozilla/5.0 (compatible; BresciaWazeCIFSFeed/1.0; "
+    "+https://github.com/1cman/brescia-waze-cifs-feed)"
+)
+OVERPASS_ENDPOINTS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+]
+NOMINATIM_ENDPOINT = "https://nominatim.openstreetmap.org/search"
+
+DEFAULT_DOCS_DIR = Path("docs")
+DEFAULT_STATE_DIR = Path("state")
+DEFAULT_SCHEMA_PATH = Path("schemas/cifsv2.xsd")
