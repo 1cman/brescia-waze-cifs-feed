@@ -1,0 +1,19 @@
+2026-12-17 13:56:18,033 INFO brescia_waze.pipeline: Fetched 32 traffic candidate ordinances (32 not yet processed)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/brescia-waze-cifs-feed/brescia-waze-cifs-feed/src/brescia_waze/cli.py", line 146, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/brescia-waze-cifs-feed/brescia-waze-cifs-feed/src/brescia_waze/cli.py", line 142, in main
+    return int(args.func(args))
+               ^^^^^^^^^^^^^^^
+  File "/home/runner/work/brescia-waze-cifs-feed/brescia-waze-cifs-feed/src/brescia_waze/cli.py", line 55, in _cmd_sync
+    stats = run_sync(
+            ^^^^^^^^^
+  File "/home/runner/work/brescia-waze-cifs-feed/brescia-waze-cifs-feed/src/brescia_waze/pipeline.py", line 71, in run_sync
+    osm_index = BresciaOsmIndex.load_from_overpass()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/brescia-waze-cifs-feed/brescia-waze-cifs-feed/src/brescia_waze/geo/osm_snapper.py", line 528, in load_from_overpass
+    raise RuntimeError(f"Overpass API failed: {last_err}")
+RuntimeError: Overpass API failed: Expecting value: line 1 column 1 (char 0)
