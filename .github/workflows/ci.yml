@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install system tools (xmllint, tesseract, poppler)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxml2-utils poppler-utils tesseract-ocr tesseract-ocr-ita
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Download official Waze CIFS v2 XSD
+        run: |
+          mkdir -p schemas
+          curl -fsSL https://www.gstatic.com/road-incidents/cifsv2.xsd -o schemas/cifsv2.xsd
+          head -n 60 schemas/cifsv2.xsd
+
+      - name: Run pytest suite
+        run: pytest -v
+
+      - name: Validate generated feeds in docs/ if present
+        run: |
+          if ls docs/waze-cifs-*.xml >/dev/null 2>&1; then
+            xmllint --noout --schema schemas/cifsv2.xsd docs/waze-cifs-*.xml
+            python -m brescia_waze.cli validate --docs-dir docs --xsd schemas/cifsv2.xsd
+          fi
