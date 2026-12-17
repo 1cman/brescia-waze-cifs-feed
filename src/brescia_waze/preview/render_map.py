@@ -26,21 +26,30 @@ def render_preview_html(
     closures_count = sum(1 for e in events if e.type == "ROAD_CLOSED")
     incidents_count = sum(1 for e in events if e.type != "ROAD_CLOSED")
     updated_at = html.escape(str(status.get("timestamp", "N/D")))
-    gemini_model = str(status.get("gemini_model") or "gemini-3.5-flash-lite")
-    gemini_succeeded = int(status.get("gemini_calls_succeeded") or 0)
-    gemini_failed = int(status.get("gemini_calls_failed") or 0)
-    gemini_last_error = status.get("gemini_last_error")
-    if status.get("gemini_enabled"):
-        if gemini_succeeded > 0:
-            gemini_status = f"Attiva ({gemini_model}: {gemini_succeeded} atti analizzati)"
-        elif gemini_failed > 0:
-            gemini_status = (
-                f"Errore Gemini ({gemini_last_error or 'N/D'}) — usato fallback deterministico"
-            )
+    analyzer_engine = str(status.get("analyzer_engine") or "")
+    if analyzer_engine == "antigravity-agent":
+        model_label = str(status.get("analyzer_model") or "Antigravity Agent")
+        newly_analyzed = int(status.get("newly_analyzed") or 0)
+        if newly_analyzed > 0:
+            gemini_status = f"Attiva ({model_label}: {newly_analyzed} nuovi atti analizzati)"
         else:
-            gemini_status = f"Attiva ({gemini_model})"
+            gemini_status = f"Attiva ({model_label}: nessun nuovo atto)"
     else:
-        gemini_status = "Fallback deterministico (imposta GEMINI_API_KEY nei GitHub Secrets)"
+        gemini_model = str(status.get("gemini_model") or "gemini-3.5-flash-lite")
+        gemini_succeeded = int(status.get("gemini_calls_succeeded") or 0)
+        gemini_failed = int(status.get("gemini_calls_failed") or 0)
+        gemini_last_error = status.get("gemini_last_error")
+        if status.get("gemini_enabled"):
+            if gemini_succeeded > 0:
+                gemini_status = f"Attiva ({gemini_model}: {gemini_succeeded} atti analizzati)"
+            elif gemini_failed > 0:
+                gemini_status = (
+                    f"Errore Gemini ({gemini_last_error or 'N/D'}) — usato fallback deterministico"
+                )
+            else:
+                gemini_status = f"Attiva ({gemini_model})"
+        else:
+            gemini_status = "Fallback deterministico (imposta GEMINI_API_KEY nei GitHub Secrets)"
     osm_streets = int(status.get("osm_streets_indexed") or 0)
     osm_ways = int(status.get("osm_ways_loaded") or 0)
 
