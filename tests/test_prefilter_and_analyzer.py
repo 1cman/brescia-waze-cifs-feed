@@ -150,6 +150,96 @@ class TestPrefilterAndAnalyzer(unittest.TestCase):
         self.assertEqual(out.measures[0].street_name, "Via Solferino")
         self.assertEqual(out.measures[1].street_name, "Via Romanino")
 
+    def test_gemini_json_schema_has_no_unsupported_keywords(self) -> None:
+        from brescia_waze.parser.ordinance_analyzer import _build_gemini_json_schema
+
+        schema = _build_gemini_json_schema()
+
+        def _walk(node: object) -> None:
+            if isinstance(node, dict):
+                for bad in ("default", "$defs", "$ref", "title", "additionalProperties"):
+                    self.assertNotIn(bad, node, f"Unexpected key {bad!r} in schema")
+                for v in node.values():
+                    _walk(v)
+            elif isinstance(node, list):
+                for item in node:
+                    _walk(item)
+
+        _walk(schema)
+
+    def test_gemini_fallback_from_schema_error_and_telemetry(self) -> None:
+        payload = {
+            "relevant": True,
+            "reason": "Chiusura via Panoramica",
+            "measures": [
+                {
+                    "street_name": "Via Panoramica",
+                    "from_landmark": None,
+                    "to_landmark": None,
+                    "measure_type": "ROAD_CLOSED",
+                    "subtype": "ROAD_CLOSED_CONSTRUCTION",
+                    "direction_hint": "BOTH_DIRECTIONS",
+                    "direction_description": None,
+                    "start_datetime": "2026-12-21T08:00:00+01:00",
+                    "end_datetime": "2026-12-21T18:00:00+01:00",
+                    "schedules": [],
+                    "short_description": "Lavori - Ord. 9383/2026",
+                    "confidence": 0.9,
+                    "action_type": "NEW",
+                    "referenced_act_number": None,
+                    "notes": "",
+                }
+            ],
+        }
+        mock_ok = MagicMock()
+        mock_ok.parsed = None
+        mock_ok.text = f"```json\n{json.dumps(payload)}\n```"
+
+        mock_client = MagicMock()
+        mock_client.models.generate_content.side_effect = [
+            ValueError("400 INVALID_ARGUMENT: unknown field response_json_schema"),
+            mock_ok,
+        ]
+        ord_obj = RawOrdinance(
+            source_id="2866069",
+            act_number="9383",
+            act_year=2026,
+            title="Via Panoramica",
+            raw_text="Divieto di transito in Via Panoramica il 21 dicembre 2026.",
+        )
+        telemetry: dict = {"calls_succeeded": 0, "calls_failed": 0}
+        with patch("brescia_waze.parser.ordinance_analyzer.genai") as mock_genai, patch(
+            "brescia_waze.parser.ordinance_analyzer.types"
+        ) as mock_types:
+            mock_genai.Client.return_value = mock_client
+            mock_types.GenerateContentConfig.side_effect = lambda **kw: kw
+            out = analyze_ordinance(ord_obj, api_key="AIzaDummyKey", telemetry=telemetry)
+
+        self.assertTrue(out.relevant)
+        self.assertEqual(out.measures[0].street_name, "Via Panoramica")
+        self.assertEqual(telemetry["calls_succeeded"], 1)
+        self.assertEqual(telemetry["model_used"], "gemini-3.5-flash-lite")
+        first_call_kwargs = mock_client.models.generate_content.call_args_list[0].kwargs
+        self.assertEqual(first_call_kwargs["model"], "gemini-3.5-flash-lite")
+        self.assertNotIn("temperature", first_call_kwargs["config"])
+
+    def test_heuristic_parses_italian_month_names(self) -> None:
+        ord_obj = RawOrdinance(
+            source_id="2861825",
+            act_number="9290",
+            act_year=2026,
+            title="ORDINANZA VIA DELLA MUSIA",
+            raw_text=(
+                "ORDINA il divieto di transito in Via della Musia dal 15 al 18 dicembre 2026 "
+                "dalle ore 8,00 alle ore 17,30."
+            ),
+        )
+        res = analyze_ordinance_heuristic(ord_obj)
+        self.assertTrue(res.relevant)
+        self.assertEqual(res.measures[0].start_datetime, "2026-12-15T08:00:00+01:00")
+        self.assertEqual(res.measures[0].end_datetime, "2026-12-18T17:30:00+01:00")
+        self.assertEqual(len(res.measures[0].schedules), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

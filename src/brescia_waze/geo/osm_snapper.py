@@ -4,8 +4,11 @@ from __future__ import annotations
 
 from collections import deque
 from dataclasses import dataclass, field
+import difflib
+import json
 import logging
 import math
+from pathlib import Path
 import re
 import time
 from typing import Any, Optional
@@ -316,27 +319,9 @@ def _normalize_way_direction(way: OsmWay) -> OsmWay:
     return way
 
 
-def _stitch_ways_longest_chain(ways: list[OsmWay]) -> list[OsmWay]:
-    """Order connected ways along a single street into a continuous path."""
-    if not ways:
-        return []
-    norm_ways = [_normalize_way_direction(w) for w in ways]
-    if len(norm_ways) == 1:
-        return norm_ways
-
-    # Build node -> ways adjacency
-    node_to_ways: dict[int, list[int]] = {}
-    for idx, w in enumerate(norm_ways):
-        for nid in w.node_ids:
-            node_to_ways.setdefault(nid, []).append(idx)
-
-    # Greedy stitch from endpoint with degree 1 (or longest way)
-    start_idx = 0
-    for idx, w in enumerate(norm_ways):
-        if len(node_to_ways.get(w.node_ids[0], [])) == 1:
-            start_idx = idx
-            break
-
+def _stitch_single_chain(
+    norm_ways: list[OsmWay], start_idx: int, node_to_ways: dict[int, list[int]]
+) -> tuple[list[OsmWay], set[int]]:
     used = {start_idx}
     chain: list[OsmWay] = [norm_ways[start_idx]]
     extended = True
@@ -399,7 +384,57 @@ def _stitch_ways_longest_chain(ways: list[OsmWay]) -> list[OsmWay]:
                 extended = True
                 break
 
-    return chain
+    return chain, used
+
+
+def _stitch_ways_longest_chain(ways: list[OsmWay]) -> list[OsmWay]:
+    """Order connected ways along a single street into the longest continuous path."""
+    if not ways:
+        return []
+    norm_ways = [_normalize_way_direction(w) for w in ways]
+    if len(norm_ways) == 1:
+        return norm_ways
+
+    node_to_ways: dict[int, list[int]] = {}
+    for idx, w in enumerate(norm_ways):
+        for nid in w.node_ids:
+            node_to_ways.setdefault(nid, []).append(idx)
+
+    endpoint_starts = [
+        idx
+        for idx, w in enumerate(norm_ways)
+        if len(node_to_ways.get(w.node_ids[0], [])) == 1
+        or len(node_to_ways.get(w.node_ids[-1], [])) == 1
+    ]
+    candidate_starts = endpoint_starts if endpoint_starts else list(range(len(norm_ways)))
+    if len(norm_ways) <= 40:
+        for idx in range(len(norm_ways)):
+            if idx not in candidate_starts:
+                candidate_starts.append(idx)
+
+    best_chain: list[OsmWay] = [norm_ways[0]]
+    best_len = -1.0
+    covered_anywhere: set[int] = set()
+
+    for start_idx in candidate_starts:
+        chain, used = _stitch_single_chain(norm_ways, start_idx, node_to_ways)
+        covered_anywhere |= used
+        clen = polyline_length_meters(_chain_coords(chain))
+        if clen > best_len:
+            best_len = clen
+            best_chain = chain
+
+    # Ensure isolated components are also checked if candidate_starts only had endpoints of one component
+    for idx in range(len(norm_ways)):
+        if idx not in covered_anywhere:
+            chain, used = _stitch_single_chain(norm_ways, idx, node_to_ways)
+            covered_anywhere |= used
+            clen = polyline_length_meters(_chain_coords(chain))
+            if clen > best_len:
+                best_len = clen
+                best_chain = chain
+
+    return best_chain
 
 
 def _chain_coords(chain: list[OsmWay]) -> list[tuple[float, float]]:
@@ -463,16 +498,16 @@ def _find_path_between_nodes(
 
 
 _STREET_PREFIXES_FOR_SEARCH = (
-    "via ",
-    "viale ",
-    "v.le ",
-    "corso ",
-    "c.so ",
+    "piazzale ",
     "piazza ",
     "p.zza ",
     "p.za ",
-    "piazzale ",
     "p.le ",
+    "viale ",
+    "v.le ",
+    "via ",
+    "corso ",
+    "c.so ",
     "largo ",
     "l.go ",
     "vicolo ",
@@ -481,23 +516,206 @@ _STREET_PREFIXES_FOR_SEARCH = (
     "galleria ",
 )
 
+_DISTRICT_SUFFIX_RE = re.compile(
+    r"\s+(?:vill\.?|villaggio|fraz\.?|frazione|loc\.?|localit[aà]|q\.?re|quartiere)\b.*$",
+    re.IGNORECASE,
+)
 
-def _extract_core_street_term(name: str) -> Optional[str]:
-    """Extract the distinctive core street name (dropping Via/Viale and initials) for Overpass regex."""
+_WAY_PREFIXES = frozenset(
+    {
+        "via",
+        "viale",
+        "corso",
+        "piazza",
+        "piazzale",
+        "largo",
+        "vicolo",
+        "strada",
+        "tangenziale",
+        "galleria",
+    }
+)
+
+_ITALIAN_STOPWORDS = frozenset(
+    {
+        "di",
+        "del",
+        "della",
+        "dello",
+        "dei",
+        "degli",
+        "delle",
+        "dell",
+        "da",
+        "dal",
+        "dalla",
+        "dallo",
+        "dai",
+        "dagli",
+        "dalle",
+        "dall",
+        "al",
+        "alla",
+        "allo",
+        "ai",
+        "agli",
+        "alle",
+        "all",
+        "in",
+        "nel",
+        "nella",
+        "nello",
+        "nei",
+        "negli",
+        "nelle",
+        "nell",
+        "su",
+        "sul",
+        "sulla",
+        "sullo",
+        "sui",
+        "sugli",
+        "sulle",
+        "sull",
+        "per",
+        "con",
+        "a",
+        "e",
+        "ed",
+        "o",
+        "d",
+        "l",
+        "il",
+        "lo",
+        "la",
+        "i",
+        "gli",
+        "le",
+        "san",
+        "santa",
+        "santo",
+        "santi",
+        "sant",
+        "ss",
+        "fratelli",
+        "f",
+        "lli",
+        "nuova",
+        "vecchia",
+        "nord",
+        "sud",
+        "est",
+        "ovest",
+    }
+)
+
+_QUERY_TOKEN_EXPANSIONS = {
+    **_PREFIX_EXPANSIONS,
+    "vill.": "Villaggio",
+    "vill": "Villaggio",
+    "fraz.": "Frazione",
+    "fraz": "Frazione",
+    "loc.": "Località",
+    "q.re": "Quartiere",
+}
+
+
+def _strip_district_suffix(name: str) -> str:
+    """Remove trailing neighborhood/district qualifiers like 'Vill. Badia' or 'Fraz. Caionvico'."""
+    cleaned = " ".join((name or "").strip().split())
+    if not cleaned:
+        return ""
+    stripped = _DISTRICT_SUFFIX_RE.sub("", cleaned).strip(" .,:;")
+    return stripped or cleaned
+
+
+def _extract_overpass_keyword(name: str) -> Optional[str]:
+    """Extract a single Overpass-safe regex keyword (no backslashes or spaces)."""
     s = " ".join((name or "").strip().split())
     if not s or _CIVIC_RE.search(s) or _TRAILING_CIVIC_RE.fullmatch(s):
         return None
+    if "/" in s:
+        s = s.split("/", 1)[0].strip()
+    s = _strip_district_suffix(s)
     low = s.lower()
     for pref in _STREET_PREFIXES_FOR_SEARCH:
         if low.startswith(pref):
             s = s[len(pref) :].strip()
             break
-    # Drop leading initials like "G. " or "S. " so "Via G. Matteotti" matches "Via Giacomo Matteotti"
+    # Drop leading initials like "G. " or "S. " so "Via G. Matteotti" -> "Matteotti"
     s = re.sub(r"^(?:[A-Za-z]\.\s+)+", "", s).strip()
-    # Keep longest meaningful word or phrase >= 3 chars
-    if len(s) < 3:
+    raw_tokens = re.findall(r"[A-Za-zÀ-Úà-ú0-9]+", s)
+    candidates = [
+        tok for tok in raw_tokens if len(tok) >= 2 and tok.lower() not in _ITALIAN_STOPWORDS
+    ]
+    if not candidates:
+        candidates = [tok for tok in raw_tokens if len(tok) >= 2]
+    chosen: Optional[str] = None
+    long_tokens = [tok for tok in candidates if len(tok) >= 4]
+    if long_tokens:
+        chosen = max(long_tokens, key=len)
+    else:
+        med_tokens = [tok for tok in candidates if len(tok) >= 3]
+        if med_tokens:
+            chosen = max(med_tokens, key=len)
+    if not chosen:
         return None
-    return s
+    safe = "".join(ch if (ch.isascii() and ch.isalnum()) else "." for ch in chosen)
+    return safe if len(safe) >= 3 else None
+
+
+# Preserve legacy symbol name used in unit tests
+_extract_core_street_term = _extract_overpass_keyword
+
+
+def _coord_to_node_id(lat: float, lon: float) -> int:
+    """Create a deterministic synthetic OSM node ID from rounded coordinates for GeoJSON stitching."""
+    return int(round(lat * 1_000_000)) * 1_000_000_000 + int(round(lon * 1_000_000))
+
+
+def _expand_abbreviations_for_query(street: str) -> str:
+    tokens = []
+    for raw_tok in (street or "").split():
+        low = raw_tok.lower().strip(",;:")
+        repl = _QUERY_TOKEN_EXPANSIONS.get(low)
+        if repl:
+            tokens.append(repl.capitalize() if repl.islower() else repl)
+        else:
+            tokens.append(raw_tok)
+    return " ".join(tokens).strip()
+
+
+def _parse_street_parts(norm_str: str) -> tuple[str, set[str], set[str]]:
+    tokens = norm_str.split()
+    if not tokens:
+        return "", set(), set()
+    if tokens[0] in _WAY_PREFIXES:
+        prefix = tokens[0]
+        rest = tokens[1:]
+    else:
+        prefix = ""
+        rest = tokens
+    initials = {t for t in rest if len(t) == 1 and t.isalpha()}
+    core_tokens = {t for t in rest if len(t) > 1 and t not in _ITALIAN_STOPWORDS}
+    if not core_tokens:
+        core_tokens = {t for t in rest if len(t) > 1}
+    return prefix, core_tokens, initials
+
+
+def _prefixes_compatible(p1: str, p2: str) -> bool:
+    if not p1 or not p2 or p1 == p2:
+        return True
+    if {p1, p2} <= {"piazza", "piazzale"}:
+        return True
+    return False
+
+
+def _starts_with_street_prefix(text: str) -> bool:
+    norm = normalize_street_name(text)
+    if not norm:
+        return False
+    first = norm.split()[0]
+    return first in _WAY_PREFIXES
 
 
 @dataclass
@@ -508,6 +726,23 @@ class BresciaOsmIndex:
     _nominatim_cache: dict[str, Optional[tuple[float, float]]] = field(default_factory=dict)
     _last_nominatim_ts: float = 0.0
     allow_network_geocode: bool = True
+    cache_hits: int = 0
+    overpass_ways_loaded: int = 0
+    nominatim_ways_loaded: int = 0
+    network_errors: list[str] = field(default_factory=list)
+    _nominatim_street_attempted: set[str] = field(default_factory=set)
+
+    @property
+    def had_network_errors(self) -> bool:
+        return bool(self.network_errors)
+
+    @property
+    def total_ways(self) -> int:
+        return sum(len(v) for v in self.ways_by_norm_name.values())
+
+    def _record_network_error(self, message: str) -> None:
+        if len(self.network_errors) < 5:
+            self.network_errors.append(message[:180])
 
     @classmethod
     def from_ways(
@@ -529,26 +764,91 @@ class BresciaOsmIndex:
                 self.ways_by_norm_name.setdefault(norm, []).append(_normalize_way_direction(w))
                 seen_ids.add(w.way_id)
 
+    def load_cache(self, path: Optional[Path]) -> int:
+        if not path or not path.exists():
+            return 0
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            logger.warning("Failed reading OSM cache %s: %s", path, exc)
+            return 0
+        loaded: list[OsmWay] = []
+        for item in raw.get("ways", []):
+            try:
+                loaded.append(
+                    OsmWay(
+                        way_id=int(item["way_id"]),
+                        name=str(item["name"]),
+                        highway=str(item.get("highway", "")),
+                        node_ids=[int(n) for n in item["node_ids"]],
+                        coords=[(float(pt[0]), float(pt[1])) for pt in item["coords"]],
+                        oneway=item.get("oneway"),
+                        junction=item.get("junction"),
+                    )
+                )
+            except Exception:
+                continue
+        before = self.total_ways
+        self.add_ways(loaded)
+        added = self.total_ways - before
+        self.cache_hits += added
+        return added
+
+    def save_cache(self, path: Optional[Path]) -> None:
+        if not path:
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        all_ways: list[dict[str, Any]] = []
+        seen: set[int] = set()
+        for key in sorted(self.ways_by_norm_name.keys()):
+            for w in self.ways_by_norm_name[key]:
+                if w.way_id in seen:
+                    continue
+                seen.add(w.way_id)
+                all_ways.append(
+                    {
+                        "way_id": w.way_id,
+                        "name": w.name,
+                        "highway": w.highway,
+                        "oneway": w.oneway,
+                        "junction": w.junction,
+                        "node_ids": w.node_ids,
+                        "coords": [[round(lat, 6), round(lon, 6)] for lat, lon in w.coords],
+                    }
+                )
+        payload = {"schema_version": 1, "ways": all_ways}
+        path.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
     @classmethod
-    def load_streets_from_overpass(cls, street_names: list[str]) -> "BresciaOsmIndex":
+    def load_streets_from_overpass(
+        cls, street_names: list[str], cache_path: Optional[Path] = None
+    ) -> "BresciaOsmIndex":
         """Query Overpass efficiently only for the specific street names referenced by ordinances."""
         idx = cls(allow_network_geocode=True)
+        if cache_path is not None:
+            idx.load_cache(cache_path)
+
         terms: list[str] = []
         seen_terms: set[str] = set()
         for raw in street_names:
-            term = _extract_core_street_term(raw)
+            canon, existing_ways = idx.find_street_ways(raw)
+            if canon and existing_ways:
+                continue
+            term = _extract_overpass_keyword(raw)
             if term:
                 t_low = term.lower()
                 if t_low not in seen_terms:
                     seen_terms.add(t_low)
-                    terms.append(re.escape(term))
+                    terms.append(term)
 
         if not terms:
             return idx
 
         min_lat, min_lon, max_lat, max_lon = BRESCIA_BBOX
-        for start in range(0, len(terms), 12):
-            batch = terms[start : start + 12]
+        for start in range(0, len(terms), 10):
+            batch = terms[start : start + 10]
             regex_alt = "|".join(batch)
             query = (
                 f'[out:json][timeout:25];'
@@ -560,10 +860,15 @@ class BresciaOsmIndex:
             if data:
                 ways = _parse_overpass_elements(data)
                 idx.add_ways(ways)
+                idx.overpass_ways_loaded += len(ways)
                 logger.info(
                     "Loaded %d OSM ways for batch of %d street terms",
                     len(ways),
                     len(batch),
+                )
+            else:
+                idx._record_network_error(
+                    f"Overpass unavailable for batch ({', '.join(batch[:3])})"
                 )
         return idx
 
@@ -572,7 +877,7 @@ class BresciaOsmIndex:
         min_lat, min_lon, max_lat, max_lon = BRESCIA_BBOX
         query = (
             f'[out:json][timeout:45];'
-            f'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"]["name"]'
+            f'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"]["name"]'
             f'({min_lat},{min_lon},{max_lat},{max_lon});'
             f'out body geom;'
         )
@@ -581,7 +886,7 @@ class BresciaOsmIndex:
             raise RuntimeError("Overpass API failed on all endpoints")
         return cls.from_ways(_parse_overpass_elements(data), allow_network_geocode=True)
 
-    def find_street_ways(self, street_name: str) -> tuple[Optional[str], list[OsmWay]]:
+    def _find_single_street_ways(self, street_name: str) -> tuple[Optional[str], list[OsmWay]]:
         norm = normalize_street_name(street_name)
         if not norm:
             return None, []
@@ -589,33 +894,219 @@ class BresciaOsmIndex:
             ways = self.ways_by_norm_name[norm]
             return ways[0].name, ways
 
-        # Fuzzy fallback: suffix or token match (e.g. "Via G. Matteotti" vs "Via Giacomo Matteotti")
-        norm_tokens = {t for t in norm.split() if len(t) > 1}
+        norm_stripped = normalize_street_name(_strip_district_suffix(street_name))
+        if norm_stripped and norm_stripped in self.ways_by_norm_name:
+            ways = self.ways_by_norm_name[norm_stripped]
+            return ways[0].name, ways
+
+        query_variants = [norm]
+        if norm_stripped and norm_stripped != norm:
+            query_variants.append(norm_stripped)
+
         best_key = ""
         best_score = 0.0
-        for key, ways in self.ways_by_norm_name.items():
-            key_tokens = {t for t in key.split() if len(t) > 1}
-            if not key_tokens or not norm_tokens:
+
+        for q_norm in query_variants:
+            q_prefix, q_core, q_initials = _parse_street_parts(q_norm)
+            if not q_core:
                 continue
-            overlap = len(norm_tokens & key_tokens) / max(len(norm_tokens), len(key_tokens))
-            if overlap > best_score and overlap >= 0.60:
-                best_score = overlap
-                best_key = key
+            q_core_sorted = " ".join(sorted(q_core))
+
+            for key in self.ways_by_norm_name:
+                k_prefix, k_core, _ = _parse_street_parts(key)
+                if not k_core:
+                    continue
+
+                score = 0.0
+                if q_core == k_core:
+                    score = 0.98 if _prefixes_compatible(q_prefix, k_prefix) else 0.90
+                elif q_core <= k_core and _prefixes_compatible(q_prefix, k_prefix):
+                    extra_tokens = k_core - q_core
+                    score = 0.85 - 0.02 * len(extra_tokens)
+                    if q_initials and any(
+                        ext[0] in q_initials for ext in extra_tokens if ext
+                    ):
+                        score += 0.08
+                else:
+                    if _prefixes_compatible(q_prefix, k_prefix):
+                        k_core_sorted = " ".join(sorted(k_core))
+                        ratio = difflib.SequenceMatcher(
+                            None, q_core_sorted, k_core_sorted
+                        ).ratio()
+                        if ratio >= 0.86:
+                            score = 0.80 * ratio
+                    if score == 0.0:
+                        q_all = {t for t in q_norm.split() if len(t) > 1}
+                        k_all = {t for t in key.split() if len(t) > 1}
+                        if q_all and k_all:
+                            overlap = len(q_all & k_all) / max(len(q_all), len(k_all))
+                            if overlap >= 0.60 and _prefixes_compatible(q_prefix, k_prefix):
+                                score = overlap
+
+                if score > best_score and score >= 0.60:
+                    best_score = score
+                    best_key = key
+
         if best_key:
             ways = self.ways_by_norm_name[best_key]
             return ways[0].name, ways
         return None, []
+
+    def find_street_ways(self, street_name: str) -> tuple[Optional[str], list[OsmWay]]:
+        canon, ways = self._find_single_street_ways(street_name)
+        if canon and ways:
+            return canon, ways
+        if "/" in (street_name or ""):
+            primary = street_name.split("/", 1)[0].strip()
+            if len(primary) >= 4:
+                return self._find_single_street_ways(primary)
+        return None, []
+
+    def _nominatim_get_json(self, params: dict[str, str]) -> Any:
+        elapsed = time.time() - self._last_nominatim_ts
+        if elapsed < 1.1:
+            time.sleep(1.1 - elapsed)
+        self._last_nominatim_ts = time.time()
+
+        url = f"{NOMINATIM_ENDPOINT}?{urlencode(params)}"
+        if requests is not None:
+            resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=15)
+            resp.raise_for_status()
+            return resp.json()
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=15) as r:  # nosec B310
+            return json.loads(r.read().decode("utf-8"))
+
+    def fetch_street_from_nominatim(self, street_name: str) -> list[OsmWay]:
+        """Fallback lookup via Nominatim GeoJSON way geometry when Overpass misses or fails."""
+        if not self.allow_network_geocode:
+            return []
+        clean_orig = " ".join((street_name or "").strip().split())
+        if not clean_orig:
+            return []
+        if "/" in clean_orig:
+            clean_orig = clean_orig.split("/", 1)[0].strip()
+        attempt_key = normalize_street_name(clean_orig) or clean_orig.lower()
+        if attempt_key in self._nominatim_street_attempted:
+            return []
+        self._nominatim_street_attempted.add(attempt_key)
+
+        q1 = _expand_abbreviations_for_query(clean_orig)
+        q2_base = _expand_abbreviations_for_query(_strip_district_suffix(clean_orig))
+        q2 = re.sub(r"\b[A-Za-z]\.\s+", "", q2_base).strip()
+        candidates: list[str] = []
+        seen_q: set[str] = set()
+        for q_cand in (q1, q2, clean_orig):
+            if q_cand and q_cand.lower() not in seen_q:
+                seen_q.add(q_cand.lower())
+                candidates.append(q_cand)
+
+        min_lat, min_lon, max_lat, max_lon = BRESCIA_BBOX
+        for q_text in candidates[:3]:
+            params = {
+                "q": f"{q_text}, Brescia, Italia",
+                "format": "jsonv2",
+                "polygon_geojson": "1",
+                "addressdetails": "1",
+                "extratags": "1",
+                "dedupe": "0",
+                "limit": "25",
+                "viewbox": f"{min_lon},{max_lat},{max_lon},{min_lat}",
+                "bounded": "1",
+            }
+            try:
+                results = self._nominatim_get_json(params)
+            except Exception as exc:  # pragma: no cover - network path
+                logger.warning("Nominatim way lookup failed for %s: %s", q_text, exc)
+                self._record_network_error(f"Nominatim error for {q_text}: {exc}")
+                continue
+
+            if not isinstance(results, list):
+                continue
+
+            found: list[OsmWay] = []
+            for item in results:
+                if not isinstance(item, dict) or item.get("osm_type") != "way":
+                    continue
+                cls_name = (item.get("category") or item.get("class") or "").lower()
+                if cls_name != "highway":
+                    continue
+                highway = (item.get("type") or "").lower()
+                extratags = item.get("extratags") or {}
+                oneway = extratags.get("oneway")
+                junction = extratags.get("junction")
+                name = (
+                    item.get("name")
+                    or (item.get("address") or {}).get("road")
+                    or ""
+                ).strip()
+                if not name:
+                    continue
+
+                geojson = item.get("geojson") or {}
+                gtype = geojson.get("type")
+                gcoords = geojson.get("coordinates") or []
+                if gtype == "LineString":
+                    line_groups = [gcoords]
+                elif gtype == "MultiLineString":
+                    line_groups = list(gcoords)
+                else:
+                    continue
+
+                base_id = int(item.get("osm_id") or item.get("place_id") or 0)
+                for part_idx, line in enumerate(line_groups):
+                    coords: list[tuple[float, float]] = []
+                    for pt in line:
+                        if not isinstance(pt, (list, tuple)) or len(pt) < 2:
+                            continue
+                        # CRITICAL: GeoJSON coordinates are [lon, lat]; Waze/OsmWay use (lat, lon)
+                        lat_v, lon_v = float(pt[1]), float(pt[0])
+                        if not coords or (
+                            abs(coords[-1][0] - lat_v) > 1e-7
+                            or abs(coords[-1][1] - lon_v) > 1e-7
+                        ):
+                            coords.append((lat_v, lon_v))
+                    if len(coords) < 2:
+                        continue
+                    lat0, lon0 = coords[0]
+                    if not (min_lat <= lat0 <= max_lat and min_lon <= lon0 <= max_lon):
+                        continue
+                    way_id = (
+                        base_id if part_idx == 0 else (base_id * 100 + part_idx)
+                    )
+                    if way_id == 0:
+                        way_id = abs(hash((name, tuple(coords))))
+                    way = OsmWay(
+                        way_id=way_id,
+                        name=name,
+                        highway=highway,
+                        node_ids=[_coord_to_node_id(la, lo) for la, lo in coords],
+                        coords=coords,
+                        oneway=oneway,
+                        junction=junction,
+                    )
+                    if way.is_drivable:
+                        found.append(way)
+
+            if found:
+                before = self.total_ways
+                self.add_ways(found)
+                added = self.total_ways - before
+                self.nominatim_ways_loaded += added or len(found)
+                logger.info(
+                    "Loaded %d OSM ways from Nominatim fallback for %s",
+                    len(found),
+                    q_text,
+                )
+                return found
+
+        return []
 
     def _geocode_nominatim(self, query_text: str) -> Optional[tuple[float, float]]:
         if query_text in self._nominatim_cache:
             return self._nominatim_cache[query_text]
         if not self.allow_network_geocode:
             return None
-
-        elapsed = time.time() - self._last_nominatim_ts
-        if elapsed < 1.1:
-            time.sleep(1.1 - elapsed)
-        self._last_nominatim_ts = time.time()
 
         min_lat, min_lon, max_lat, max_lon = BRESCIA_BBOX
         params = {
@@ -626,17 +1117,7 @@ class BresciaOsmIndex:
             "bounded": "1",
         }
         try:
-            url = f"{NOMINATIM_ENDPOINT}?{urlencode(params)}"
-            if requests is not None:
-                resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=15)
-                resp.raise_for_status()
-                results = resp.json()
-            else:
-                import json
-
-                req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-                with urllib.request.urlopen(req, timeout=15) as r:  # nosec B310
-                    results = json.loads(r.read().decode("utf-8"))
+            results = self._nominatim_get_json(params)
             if results:
                 pt = (float(results[0]["lat"]), float(results[0]["lon"]))
                 self._nominatim_cache[query_text] = pt
@@ -664,6 +1145,10 @@ class BresciaOsmIndex:
 
         # 2. Check intersection with another street in OSM index
         _, lm_ways = self.find_street_ways(lm_clean)
+        if not lm_ways and self.allow_network_geocode and _starts_with_street_prefix(lm_clean):
+            self.fetch_street_from_nominatim(lm_clean)
+            _, lm_ways = self.find_street_ways(lm_clean)
+
         if lm_ways:
             street_nodes: dict[int, tuple[float, float]] = {}
             for w in street_ways:
@@ -699,6 +1184,10 @@ class BresciaOsmIndex:
     ) -> tuple[list[ResolvedSegment], float, str]:
         """Snap a RoadMeasure to Brescia OSM street geometry."""
         canonical_name, ways = self.find_street_ways(measure.street_name)
+        if (not ways or not canonical_name) and self.allow_network_geocode:
+            self.fetch_street_from_nominatim(measure.street_name)
+            canonical_name, ways = self.find_street_ways(measure.street_name)
+
         if not ways or not canonical_name:
             return [], 0.0, f"Strada non trovata su OpenStreetMap Brescia: {measure.street_name}"
 
@@ -759,7 +1248,7 @@ class BresciaOsmIndex:
                 return (
                     [],
                     0.50,
-                    f"Via {canonical_name} lunga ({full_len:.0f} m) senza estremi/civici chiari",
+                    f"{canonical_name} lunga ({full_len:.0f} m) senza estremi/civici chiari",
                 )
             else:
                 return (

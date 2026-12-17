@@ -6,7 +6,7 @@ Pipeline automatica gratuita (GitHub Actions + GitHub Pages + Gemini API) che og
 
 1. **Raccolta giornaliera (`06:00 UTC`, ~07:00/08:00 ora italiana)** da `https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio`.
 2. **Estrazione testo PDF / `.pdf.p7m`** con `pdfplumber`, `pypdf`, rimozione busta CAdES (`openssl cms`) e fallback OCR italiano (`tesseract-ocr-ita`).
-3. **Analisi semantica con Gemini API** (`gemini-2.5-flash` con Structured Outputs Pydantic) per separare chiusure totali (`ROAD_CLOSED`) da cantieri/restringimenti (`HAZARD`), suddividere ordinanze multi-strada in eventi distinti per singola via ed escludere i soli divieti di sosta.
+3. **Analisi semantica con Gemini API** (`gemini-3.5-flash-lite` con Structured Outputs Pydantic) per separare chiusure totali (`ROAD_CLOSED`) da cantieri/restringimenti (`HAZARD`), suddividere ordinanze multi-strada in eventi distinti per singola via ed escludere i soli divieti di sosta.
 4. **Snapping stradale su OpenStreetMap (Overpass + Nominatim)**: genera polilinee dense aderenti al grafo stradale veicolare di Brescia (30 m – 20 km), esclude aree pedonali/rotatorie e rispetta i sensi unici.
 5. **Gestione stato e validazione rigorosa**: congela `id` e `starttime` degli eventi già attivi, verifica il feed XML contro `https://www.gstatic.com/road-incidents/cifsv2.xsd` e pubblica su **GitHub Pages**.
 

@@ -124,6 +124,16 @@ class TestStateManager(unittest.TestCase):
             mgr.refresh_and_prune(now=datetime(2026, 12, 13, 12, 0, tzinfo=ROME))
             self.assertEqual(len(mgr.events), 0)
 
+    def test_retry_osm_allows_reprocessing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            mgr = StateManager(Path(tmp))
+            o1 = RawOrdinance(source_id="101", act_number="10", act_year=2026)
+            o2 = RawOrdinance(source_id="102", act_number="11", act_year=2026)
+            mgr.mark_act_processed(o1, status="retry_osm")
+            mgr.mark_act_processed(o2, status="review")
+            self.assertFalse(mgr.is_act_processed("101"))
+            self.assertTrue(mgr.is_act_processed("102"))
+
 
 if __name__ == "__main__":
     unittest.main()

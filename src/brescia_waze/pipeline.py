@@ -72,7 +72,17 @@ def run_sync(
         len(new_ordinances),
     )
 
-    analyzer = analyze_fn or (lambda ord_obj: analyze_ordinance(ord_obj))
+    gemini_telemetry: dict = {
+        "calls_succeeded": 0,
+        "calls_failed": 0,
+        "last_error": None,
+        "model_used": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+    }
+    analyzer = analyze_fn or (
+        lambda ord_obj: analyze_ordinance(
+            ord_obj, telemetry=gemini_telemetry, pace_seconds=0.35
+        )
+    )
     gemini_enabled = bool(os.getenv("GEMINI_API_KEY", "").strip())
 
     stats = {
@@ -117,8 +127,11 @@ def run_sync(
                     if m.to_landmark:
                         needed_streets.append(m.to_landmark)
 
+    osm_cache_path = state_dir / "osm_cache.json"
     osm_index: BresciaOsmIndex = osm_index_override or (
-        BresciaOsmIndex.load_streets_from_overpass(needed_streets)
+        BresciaOsmIndex.load_streets_from_overpass(
+            needed_streets, cache_path=osm_cache_path
+        )
         if needed_streets
         else BresciaOsmIndex()
     )
@@ -148,6 +161,7 @@ def run_sync(
 
         any_accepted = False
         any_review = False
+        review_reasons_for_act: list[str] = []
         for m_idx, measure in enumerate(analysis.measures, start=1):
             if measure.action_type in ("REVOCATION", "EXTENSION"):
                 res_evs = state_mgr.upsert_measure(
@@ -164,6 +178,7 @@ def run_sync(
                 reason_msg = snap_note or (
                     f"Confidenza insufficiente ({combined_conf:.2f} < {min_confidence:.2f})"
                 )
+                review_reasons_for_act.append(reason_msg)
                 review_items.append(
                     ReviewItem(
                         source_id=ord_obj.source_id,
@@ -185,11 +200,18 @@ def run_sync(
             if created:
                 any_accepted = True
 
-        status_label = (
-            "accepted"
-            if any_accepted and not any_review
-            else ("partial_review" if any_accepted else "review")
-        )
+        if any_accepted and not any_review:
+            status_label = "accepted"
+        elif any_accepted:
+            status_label = "partial_review"
+        elif (
+            review_reasons_for_act
+            and osm_index.had_network_errors
+            and all(r.startswith("Strada non trovata") for r in review_reasons_for_act)
+        ):
+            status_label = "retry_osm"
+        else:
+            status_label = "review"
         state_mgr.mark_act_processed(ord_obj, status=status_label)
 
     state_mgr.refresh_and_prune(now=now_dt)
@@ -208,6 +230,8 @@ def run_sync(
         )
 
     state_mgr.save()
+    if osm_index_override is None and osm_index.total_ways > 0:
+        osm_index.save_cache(osm_cache_path)
 
     review_path = docs_dir / "review_needed.json"
     review_payload = {
@@ -224,6 +248,16 @@ def run_sync(
     stats["closures_count"] = sum(1 for e in active_events if e.type == "ROAD_CLOSED")
     stats["incidents_count"] = sum(1 for e in active_events if e.type != "ROAD_CLOSED")
     stats["review_needed_count"] = len(review_items)
+    stats["gemini_model"] = gemini_telemetry["model_used"]
+    stats["gemini_calls_succeeded"] = gemini_telemetry["calls_succeeded"]
+    stats["gemini_calls_failed"] = gemini_telemetry["calls_failed"]
+    stats["gemini_last_error"] = gemini_telemetry["last_error"]
+    stats["osm_ways_loaded"] = osm_index.total_ways
+    stats["osm_streets_indexed"] = len(osm_index.ways_by_norm_name)
+    stats["osm_cache_hits"] = osm_index.cache_hits
+    stats["osm_overpass_ways"] = osm_index.overpass_ways_loaded
+    stats["osm_nominatim_ways"] = osm_index.nominatim_ways_loaded
+    stats["osm_errors"] = osm_index.network_errors[:5]
     stats["albo_probe_summary"] = [
         {
             "source_id": o.source_id,

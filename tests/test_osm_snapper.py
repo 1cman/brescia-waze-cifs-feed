@@ -218,6 +218,165 @@ class TestOsmSnapper(unittest.TestCase):
         self.assertEqual(canon, "Via Giacomo Matteotti")
         self.assertEqual(len(ways), 1)
 
+    def test_overpass_keyword_safe_for_real_brescia_streets(self) -> None:
+        from brescia_waze.geo.osm_snapper import _extract_overpass_keyword
+
+        real_streets = [
+            "Via Panoramica",
+            "Via Divisione Acqui",
+            "Via Quinta Vill. Badia",
+            "Via del Castello",
+            "Via G. Rovetta",
+            "Via Nullo",
+            "Via G. Zola",
+            "Via degli Stampatori",
+            "Via della Musia",
+            "Via Nikolajewka",
+            "Via Codignole",
+        ]
+        for st in real_streets:
+            kw = _extract_overpass_keyword(st)
+            self.assertIsNotNone(kw, f"Expected keyword for {st}")
+            assert kw is not None
+            self.assertNotIn("\\", kw)
+            self.assertNotIn(" ", kw)
+        self.assertEqual(_extract_overpass_keyword("Via Quinta Vill. Badia"), "Quinta")
+        self.assertEqual(_extract_overpass_keyword("Via Divisione Acqui"), "Divisione")
+
+    def test_fuzzy_brescia_abbreviations_district_and_typo(self) -> None:
+        ways = [
+            OsmWay(
+                way_id=2001,
+                name="Via Quinta",
+                highway="residential",
+                node_ids=[1, 2],
+                coords=[(45.5500, 10.1750), (45.5510, 10.1760)],
+            ),
+            OsmWay(
+                way_id=2002,
+                name="Via Francesco Nullo",
+                highway="residential",
+                node_ids=[3, 4],
+                coords=[(45.5520, 10.2200), (45.5530, 10.2210)],
+            ),
+            OsmWay(
+                way_id=2003,
+                name="Via Gerolamo Rovetta",
+                highway="residential",
+                node_ids=[5, 6],
+                coords=[(45.5410, 10.2220), (45.5418, 10.2230)],
+            ),
+            OsmWay(
+                way_id=2004,
+                name="Via Giuseppe Zola",
+                highway="residential",
+                node_ids=[7, 8],
+                coords=[(45.5420, 10.2240), (45.5428, 10.2250)],
+            ),
+            OsmWay(
+                way_id=2005,
+                name="Via Brigida Avogadro",
+                highway="residential",
+                node_ids=[9, 10],
+                coords=[(45.5430, 10.2260), (45.5438, 10.2270)],
+            ),
+        ]
+        idx = BresciaOsmIndex.from_ways(ways, allow_network_geocode=False)
+        self.assertEqual(idx.find_street_ways("Via Quinta Vill. Badia")[0], "Via Quinta")
+        self.assertEqual(idx.find_street_ways("Via Nullo")[0], "Via Francesco Nullo")
+        self.assertEqual(idx.find_street_ways("Via G. Rovetta")[0], "Via Gerolamo Rovetta")
+        self.assertEqual(idx.find_street_ways("Via G. Zola")[0], "Via Giuseppe Zola")
+        self.assertEqual(idx.find_street_ways("Via Brigida Avogardo")[0], "Via Brigida Avogadro")
+
+    def test_nominatim_geojson_fallback_resolves_when_overpass_empty(self) -> None:
+        from unittest.mock import patch
+
+        fake_nominatim = [
+            {
+                "osm_type": "way",
+                "osm_id": 91001,
+                "category": "highway",
+                "type": "residential",
+                "name": "Via Panoramica",
+                "extratags": {"oneway": "yes"},
+                "geojson": {
+                    "type": "LineString",
+                    "coordinates": [[10.221000, 45.545000], [10.222000, 45.546000]],
+                },
+            },
+            {
+                "osm_type": "way",
+                "osm_id": 91002,
+                "category": "highway",
+                "type": "residential",
+                "name": "Via Panoramica",
+                "extratags": {"oneway": "yes"},
+                "geojson": {
+                    "type": "MultiLineString",
+                    "coordinates": [
+                        [[10.222000, 45.546000], [10.223000, 45.547000]],
+                    ],
+                },
+            },
+            {
+                "osm_type": "way",
+                "osm_id": 91003,
+                "category": "highway",
+                "type": "pedestrian",
+                "name": "Via Panoramica",
+                "extratags": {},
+                "geojson": {
+                    "type": "LineString",
+                    "coordinates": [[10.224000, 45.548000], [10.225000, 45.549000]],
+                },
+            },
+        ]
+        idx = BresciaOsmIndex(allow_network_geocode=True)
+        measure = RoadMeasure(
+            street_name="Via Panoramica",
+            measure_type="ROAD_CLOSED",
+            subtype="ROAD_CLOSED_CONSTRUCTION",
+            direction_hint="BOTH_DIRECTIONS",
+            start_datetime="2026-12-21T08:00:00+01:00",
+            end_datetime="2026-12-21T18:00:00+01:00",
+            short_description="Lavori - Ord. 9383/2026",
+            confidence=0.90,
+        )
+        with patch.object(idx, "_nominatim_get_json", return_value=fake_nominatim):
+            segs, conf, _ = idx.resolve_measure(measure)
+
+        self.assertEqual(len(segs), 1)
+        self.assertGreaterEqual(conf, 0.75)
+        self.assertEqual(segs[0].direction, "ONE_DIRECTION")
+        # Pedestrian excluded and adjacent ways stitched (3 points: 45.545..45.547)
+        self.assertEqual(len(segs[0].coords), 3)
+        self.assertAlmostEqual(segs[0].coords[0][0], 45.545000, places=5)
+        self.assertAlmostEqual(segs[0].coords[0][1], 10.221000, places=5)
+        self.assertAlmostEqual(segs[0].coords[-1][0], 45.547000, places=5)
+        self.assertGreater(idx.nominatim_ways_loaded, 0)
+
+    def test_osm_cache_roundtrip_avoids_overpass(self) -> None:
+        from pathlib import Path
+        import tempfile
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_file = Path(tmp) / "osm_cache.json"
+            idx1 = build_sample_brescia_index()
+            idx1.save_cache(cache_file)
+
+            with patch(
+                "brescia_waze.geo.osm_snapper._query_overpass_with_mirrors"
+            ) as mock_overpass:
+                idx2 = BresciaOsmIndex.load_streets_from_overpass(
+                    ["Via Solferino"], cache_path=cache_file
+                )
+            mock_overpass.assert_not_called()
+            canon, ways = idx2.find_street_ways("Via Solferino")
+            self.assertEqual(canon, "Via Solferino")
+            self.assertEqual(len(ways), 1)
+            self.assertGreater(idx2.cache_hits, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

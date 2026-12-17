@@ -164,7 +164,10 @@ class StateManager:
         }
 
     def is_act_processed(self, source_id: str) -> bool:
-        return source_id in self.processed_acts
+        entry = self.processed_acts.get(source_id)
+        if not entry:
+            return False
+        return entry.get("status") != "retry_osm"
 
     def upsert_measure(
         self,
