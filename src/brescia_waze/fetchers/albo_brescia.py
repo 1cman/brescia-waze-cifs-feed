@@ -609,16 +609,21 @@ def probe_portal() -> dict[str, Any]:
                     else None
                 )
                 portlet_html = ""
+                allegati_table_html = ""
                 all_links = []
                 if d_soup is not None:
                     portlet = d_soup.find(id=re.compile(r"jcitygovalbopubblicazioni", re.I))
                     if portlet is not None:
                         portlet_html = str(portlet)[:5000]
+                        al_tbl = portlet.find(class_=re.compile(r"allegati-table|dettaglio-pratica-rght", re.I))
+                        if al_tbl is not None:
+                            allegati_table_html = str(al_tbl)
                         all_links = [
                             {
                                 "text": a.get_text(" ", strip=True)[:80],
-                                "href": a.get("href", "")[:250],
-                                "onclick": a.get("onclick", "")[:150],
+                                "href": a.get("href", ""),
+                                "onclick": a.get("onclick", ""),
+                                "attrs": {k: str(v)[:300] for k, v in a.attrs.items() if k.startswith("data-")},
                             }
                             for a in portlet.find_all(["a", "button"])
                         ][:25]
@@ -627,7 +632,7 @@ def probe_portal() -> dict[str, Any]:
                             {
                                 "text": a.get_text(" ", strip=True)[:80],
                                 "href": a.get("href", "")[:250],
-                                "onclick": a.get("onclick", "")[:150],
+                                "onclick": a.get("onclick", ""),
                             }
                             for a in d_soup.find_all(["a", "button"])
                             if any(
@@ -636,28 +641,6 @@ def probe_portal() -> dict[str, Any]:
                             )
                         ][:25]
 
-                # Also test direct downloadAllegato resource URL pattern
-                direct_test_url = (
-                    f"{ALBO_BASE_URL}?p_p_id={PORTLET_ID}&p_p_lifecycle=2"
-                    f"&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato"
-                    f"&p_p_cacheability=cacheLevelPage&_{PORTLET_ID}_downloadSigned=false"
-                    f"&_{PORTLET_ID}_id={target_row.source_id}"
-                    f"&_{PORTLET_ID}_action=mostraDettaglio"
-                )
-                dl_probe: dict[str, Any] = {}
-                try:
-                    if requests is not None:
-                        r_dl = client._session.get(direct_test_url, timeout=20)
-                        dl_probe = {
-                            "status": r_dl.status_code,
-                            "content_type": r_dl.headers.get("Content-Type", ""),
-                            "content_disposition": r_dl.headers.get("Content-Disposition", ""),
-                            "bytes": len(r_dl.content),
-                            "head_ascii": repr(r_dl.content[:64]),
-                        }
-                except Exception as exc_dl:
-                    dl_probe = {"error": str(exc_dl)}
-
                 sample_detail = {
                     "target_source_id": target_row.source_id,
                     "status": d_status,
@@ -665,9 +648,9 @@ def probe_portal() -> dict[str, Any]:
                     "html_bytes": len(d_raw),
                     "attachments": [att.model_dump() for att in atts],
                     "text_excerpt": extract_detail_fallback_text(d_html)[:1500],
+                    "allegati_table_html": allegati_table_html,
                     "portlet_links": all_links,
                     "portlet_html_head": portlet_html,
-                    "direct_download_probe": dl_probe,
                 }
 
             report = {
