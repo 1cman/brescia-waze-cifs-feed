@@ -1,0 +1,529 @@
+{
+  "ok": true,
+  "primary": {
+    "requested_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio",
+    "status": 200,
+    "final_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio",
+    "page_title": "Albo Pretorio",
+    "html_bytes": 114202,
+    "forms": [
+      {
+        "id": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_filterForm",
+        "method": "POST",
+        "action": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=eseguiOrdinamentoLista",
+        "fields": [
+          {
+            "tag": "input",
+            "type": "hidden",
+            "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_formDate",
+            "value": "1797515233027"
+          },
+          {
+            "tag": "input",
+            "type": "hidden",
+            "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_simpleSearchEnable",
+            "value": "true"
+          },
+          {
+            "tag": "input",
+            "type": "hidden",
+            "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_mostraSoloLista",
+            "value": "true"
+          },
+          {
+            "tag": "input",
+            "type": "hidden",
+            "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_searchTag",
+            "value": ""
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_oggetto",
+            "value": ""
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_mittente",
+            "value": ""
+          },
+          {
+            "tag": "input",
+            "type": "number",
+            "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_annoRegistrazioneDa",
+            "value": ""
+          },
+          {
+            "tag": "input",
+            "type": "number",
+            "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_numeroRegistrazioneDa",
+            "value": ""
+          },
+          {
+            "tag": "input",
+            "type": "date",
+            "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_dataPubblicazioneDa",
+            "value": ""
+          },
+          {
+            "tag": "input",
+            "type": "date",
+            "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_dataPubblicazioneA",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "id": "form_page_size",
+        "method": "POST",
+        "action": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=eseguiPaginazione",
+        "fields": [
+          {
+            "tag": "input",
+            "type": "hidden",
+            "name": "hidden_page_size",
+            "value": ""
+          },
+          {
+            "tag": "input",
+            "type": "hidden",
+            "name": "hidden_page_to",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "id": "hrefFm",
+        "method": "POST",
+        "action": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio",
+        "fields": []
+      }
+    ],
+    "table_headers": [
+      [
+        "Anno e Numero Registro",
+        "Tipo Atto",
+        "Oggetto",
+        "Periodo Pubblicazione da - a",
+        ""
+      ]
+    ],
+    "table_row_count": 20,
+    "parsed_count": 20,
+    "pagination_links": [
+      "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2868011",
+      "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2867703",
+      "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866951",
+      "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866855",
+      "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866217",
+      "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866209",
+      "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866192",
+      "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866190",
+      "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866069",
+      "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866067"
+    ],
+    "sample_rows": [
+      {
+        "source_id": "2868011",
+        "act_number": "050743",
+        "act_year": 2026,
+        "act_date": "16/12/2026",
+        "pub_start": "17/12/2026",
+        "pub_end": "16/01/2027",
+        "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+        "title": "REVOCA ORDINANZA PROT. N.0507433/2026 DEL 16/12/2026. ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDI-MENTI VIABILISTICI IN VIALE PIAVE, NELL’AMBITO DELL’EVENTO “RESTA NEL TUO QUARTIERE – VIALE PIA-VE” DEI GIORNI 18.12.2026, 16.01.2027, 20.02.2027, 13.03.2027, 17.04.2027.",
+        "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2868011",
+        "attachments": [],
+        "raw_text": ""
+      },
+      {
+        "source_id": "2867703",
+        "act_number": "265",
+        "act_year": 2026,
+        "act_date": "17/12/2026",
+        "pub_start": "17/12/2026",
+        "pub_end": "02/01/2027",
+        "category": "DOCUMENTI ALTRI ENTI",
+        "title": "PROCURA DELLA REPUBBLICA DI BRESCIA - BANDO D'ASTA - N 265/2026 MOD.42",
+        "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2867703",
+        "attachments": [],
+        "raw_text": ""
+      },
+      {
+        "source_id": "2866951",
+        "act_number": "2026",
+        "act_year": 2026,
+        "act_date": "17/12/2026",
+        "pub_start": "17/12/2026",
+        "pub_end": "16/01/2027",
+        "category": "ALTRI DOCUMENTI / AVVISI",
+        "title": "ESITO BANDO DI GARA PER L’ALIENAZIONE MEDIANTE ASTA PUBBLICA DELL’IMMOBILE DI PROPRIETÀ COMUNALE SITO A BRESCIA IN VIA CAPRIOLO, 11.",
+        "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866951",
+        "attachments": [],
+        "raw_text": ""
+      },
+      {
+        "source_id": "2866855",
+        "act_number": "2026",
+        "act_year": 2026,
+        "act_date": "17/12/2026",
+        "pub_start": "17/12/2026",
+        "pub_end": "01/01/2027",
+        "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
+        "title": "PRESTITO DI 3 OPERE PER LA MOSTRA “CHIN CASTELLO (1890-1966). UN ARTISTA PILOTA” IN PROGRAMMA ALLA WOLFSONIANA GENOVA NERVI DAL 19 DICEMBRE 2026 AL 2 MAGGIO 2027.",
+        "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866855",
+        "attachments": [],
+        "raw_text": ""
+      },
+      {
+        "source_id": "2866217",
+        "act_number": "2644",
+        "act_year": 2026,
+        "act_date": "16/12/2026",
+        "pub_start": "16/12/2026",
+        "pub_end": "31/12/2026",
+        "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
+        "title": "AFFIDAMENTO DIRETTO DEL SERVIZIO DI INGEGNERIA E ARCHITETTURA DISPOSTO CON D.D. N. 2644 DEL 16.10.2026 NELL’AMBITO DELL’INTERVENTO DI ADEGUAMENTO FUNZIONALE E AMPLIAMENTO DEL CAMPO DA BOCCE DI VIA DELLA ZIZIOLA – BRESCIA - CUP C83I26000130004 - CIG BD33A2BBE5. APPROVAZIONE DELLA MODIFICA CONTRATTUALE AI SENSI DELL’ART. 120 COMMA 9 D.LGS. 36/2023 ED INTEGRAZIONE DELL’IMPEGNO DI SPESA ALL’OPERATORE ECONOMICO PROGETTOB20 SRL SOCIETÀ BENEFIT.",
+        "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866217",
+        "attachments": [],
+        "raw_text": ""
+      },
+      {
+        "source_id": "2866209",
+        "act_number": "2026",
+        "act_year": 2026,
+        "act_date": "16/12/2026",
+        "pub_start": "16/12/2026",
+        "pub_end": "31/12/2026",
+        "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
+        "title": "IMPEGNO DI SPESA A FAVORE DI BRESCIA INFRASTRUTTURE S.R.L. PER CONTRIBUTO CONTO IMPIANTI PER INVESTIMENTI METROPOLITANA DI BRESCIA - ANNO 2026.",
+        "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866209",
+        "attachments": [],
+        "raw_text": ""
+      },
+      {
+        "source_id": "2866192",
+        "act_number": "2026",
+        "act_year": 2026,
+        "act_date": "16/12/2026",
+        "pub_start": "16/12/2026",
+        "pub_end": "31/12/2026",
+        "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
+        "title": "RIMBORSO SPESE ALLA SOCIETA' CENTRO SPORTIVO SAN FILIPPO SPA PER I LOCALI DI VIA BAZOLI DESTINATI AD UFFICI PER IL SETTORE DIRITTO ALLO STUDIO, RAPPORTI CON UNIVERSITA', SPORT, POLITICHE GIOVANILI, SOSTENIBILITA' SOCIALE E PARI OPPORTUNITA' FINO A SETTEMBRE 2026 PER LE SPESE COMUNI E FINO A OTTOBRE 2026 PER LE UTENZE E INTEGRAZIONE IMPEGNO DI SPESA ANNO 2026.",
+        "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866192",
+        "attachments": [],
+        "raw_text": ""
+      },
+      {
+        "source_id": "2866190",
+        "act_number": "12",
+        "act_year": 2026,
+        "act_date": "16/12/2026",
+        "pub_start": "16/12/2026",
+        "pub_end": "31/12/2026",
+        "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
+        "title": "INTERVENTO DI MANUTENZIONE STRAORDINARIA DELLA COPERTURA DELL’EDIFICIO ADIBITO A DEPOSITO SITUATO IN VIA ROSE N. 12, BRESCIA - CUP C82H25000710004 – CIG BE347C55A1. PROCEDURA NEGOZIATA AI SENSI DELL’ART. 50 COMMA 1, LETTERA C) DEL D.LGS. N. 36/2023 E SS.MM.II.",
+        "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866190",
+        "attachments": [],
+        "raw_text": ""
+      },
+      {
+        "source_id": "2866069",
+        "act_number": "2026",
+        "act_year": 2026,
+        "act_date": "16/12/2026",
+        "pub_start": "16/12/2026",
+        "pub_end": "15/01/2027",
+        "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+        "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA PANORAMICA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 21 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 1 GIORNO, NELLA FASCIA ORARIA DALLE ORE 8,00 ALLE ORE 18,00 (N. ELIXFORMS 2334)",
+        "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866069",
+        "attachments": [],
+        "raw_text": ""
+      },
+      {
+        "source_id": "2866067",
+        "act_number": "2026",
+        "act_year": 2026,
+        "act_date": "16/12/2026",
+        "pub_start": "16/12/2026",
+        "pub_end": "16/12/2027",
+        "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+        "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA PASTRENGO - PROVVEDIMENTI LIMITATIVI ALLA SOSTA DALLE ORE 8,00 DEL 21 DICEMBRE 2026 AL 20 DICEMBRE 2027, PER LA DURATA DI 365 GIORNI (N. ELIXFORMS 2321)",
+        "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866067",
+        "attachments": [],
+        "raw_text": ""
+      }
+    ],
+    "sample_detail": {
+      "status": 200,
+      "url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2868011",
+      "attachments": [],
+      "text_excerpt": "Sign In"
+    }
+  },
+  "attempts": [
+    {
+      "requested_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio",
+      "status": 200,
+      "final_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio",
+      "page_title": "Albo Pretorio",
+      "html_bytes": 114202,
+      "forms": [
+        {
+          "id": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_filterForm",
+          "method": "POST",
+          "action": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=eseguiOrdinamentoLista",
+          "fields": [
+            {
+              "tag": "input",
+              "type": "hidden",
+              "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_formDate",
+              "value": "1797515233027"
+            },
+            {
+              "tag": "input",
+              "type": "hidden",
+              "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_simpleSearchEnable",
+              "value": "true"
+            },
+            {
+              "tag": "input",
+              "type": "hidden",
+              "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_mostraSoloLista",
+              "value": "true"
+            },
+            {
+              "tag": "input",
+              "type": "hidden",
+              "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_searchTag",
+              "value": ""
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_oggetto",
+              "value": ""
+            },
+            {
+              "tag": "input",
+              "type": "text",
+              "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_mittente",
+              "value": ""
+            },
+            {
+              "tag": "input",
+              "type": "number",
+              "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_annoRegistrazioneDa",
+              "value": ""
+            },
+            {
+              "tag": "input",
+              "type": "number",
+              "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_numeroRegistrazioneDa",
+              "value": ""
+            },
+            {
+              "tag": "input",
+              "type": "date",
+              "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_dataPubblicazioneDa",
+              "value": ""
+            },
+            {
+              "tag": "input",
+              "type": "date",
+              "name": "_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_dataPubblicazioneA",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": "form_page_size",
+          "method": "POST",
+          "action": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=eseguiPaginazione",
+          "fields": [
+            {
+              "tag": "input",
+              "type": "hidden",
+              "name": "hidden_page_size",
+              "value": ""
+            },
+            {
+              "tag": "input",
+              "type": "hidden",
+              "name": "hidden_page_to",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "id": "hrefFm",
+          "method": "POST",
+          "action": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio",
+          "fields": []
+        }
+      ],
+      "table_headers": [
+        [
+          "Anno e Numero Registro",
+          "Tipo Atto",
+          "Oggetto",
+          "Periodo Pubblicazione da - a",
+          ""
+        ]
+      ],
+      "table_row_count": 20,
+      "parsed_count": 20,
+      "pagination_links": [
+        "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2868011",
+        "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2867703",
+        "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866951",
+        "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866855",
+        "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866217",
+        "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866209",
+        "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866192",
+        "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866190",
+        "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866069",
+        "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866067"
+      ],
+      "sample_rows": [
+        {
+          "source_id": "2868011",
+          "act_number": "050743",
+          "act_year": 2026,
+          "act_date": "16/12/2026",
+          "pub_start": "17/12/2026",
+          "pub_end": "16/01/2027",
+          "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+          "title": "REVOCA ORDINANZA PROT. N.0507433/2026 DEL 16/12/2026. ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDI-MENTI VIABILISTICI IN VIALE PIAVE, NELL’AMBITO DELL’EVENTO “RESTA NEL TUO QUARTIERE – VIALE PIA-VE” DEI GIORNI 18.12.2026, 16.01.2027, 20.02.2027, 13.03.2027, 17.04.2027.",
+          "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2868011",
+          "attachments": [],
+          "raw_text": ""
+        },
+        {
+          "source_id": "2867703",
+          "act_number": "265",
+          "act_year": 2026,
+          "act_date": "17/12/2026",
+          "pub_start": "17/12/2026",
+          "pub_end": "02/01/2027",
+          "category": "DOCUMENTI ALTRI ENTI",
+          "title": "PROCURA DELLA REPUBBLICA DI BRESCIA - BANDO D'ASTA - N 265/2026 MOD.42",
+          "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2867703",
+          "attachments": [],
+          "raw_text": ""
+        },
+        {
+          "source_id": "2866951",
+          "act_number": "2026",
+          "act_year": 2026,
+          "act_date": "17/12/2026",
+          "pub_start": "17/12/2026",
+          "pub_end": "16/01/2027",
+          "category": "ALTRI DOCUMENTI / AVVISI",
+          "title": "ESITO BANDO DI GARA PER L’ALIENAZIONE MEDIANTE ASTA PUBBLICA DELL’IMMOBILE DI PROPRIETÀ COMUNALE SITO A BRESCIA IN VIA CAPRIOLO, 11.",
+          "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866951",
+          "attachments": [],
+          "raw_text": ""
+        },
+        {
+          "source_id": "2866855",
+          "act_number": "2026",
+          "act_year": 2026,
+          "act_date": "17/12/2026",
+          "pub_start": "17/12/2026",
+          "pub_end": "01/01/2027",
+          "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
+          "title": "PRESTITO DI 3 OPERE PER LA MOSTRA “CHIN CASTELLO (1890-1966). UN ARTISTA PILOTA” IN PROGRAMMA ALLA WOLFSONIANA GENOVA NERVI DAL 19 DICEMBRE 2026 AL 2 MAGGIO 2027.",
+          "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866855",
+          "attachments": [],
+          "raw_text": ""
+        },
+        {
+          "source_id": "2866217",
+          "act_number": "2644",
+          "act_year": 2026,
+          "act_date": "16/12/2026",
+          "pub_start": "16/12/2026",
+          "pub_end": "31/12/2026",
+          "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
+          "title": "AFFIDAMENTO DIRETTO DEL SERVIZIO DI INGEGNERIA E ARCHITETTURA DISPOSTO CON D.D. N. 2644 DEL 16.10.2026 NELL’AMBITO DELL’INTERVENTO DI ADEGUAMENTO FUNZIONALE E AMPLIAMENTO DEL CAMPO DA BOCCE DI VIA DELLA ZIZIOLA – BRESCIA - CUP C83I26000130004 - CIG BD33A2BBE5. APPROVAZIONE DELLA MODIFICA CONTRATTUALE AI SENSI DELL’ART. 120 COMMA 9 D.LGS. 36/2023 ED INTEGRAZIONE DELL’IMPEGNO DI SPESA ALL’OPERATORE ECONOMICO PROGETTOB20 SRL SOCIETÀ BENEFIT.",
+          "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866217",
+          "attachments": [],
+          "raw_text": ""
+        },
+        {
+          "source_id": "2866209",
+          "act_number": "2026",
+          "act_year": 2026,
+          "act_date": "16/12/2026",
+          "pub_start": "16/12/2026",
+          "pub_end": "31/12/2026",
+          "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
+          "title": "IMPEGNO DI SPESA A FAVORE DI BRESCIA INFRASTRUTTURE S.R.L. PER CONTRIBUTO CONTO IMPIANTI PER INVESTIMENTI METROPOLITANA DI BRESCIA - ANNO 2026.",
+          "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866209",
+          "attachments": [],
+          "raw_text": ""
+        },
+        {
+          "source_id": "2866192",
+          "act_number": "2026",
+          "act_year": 2026,
+          "act_date": "16/12/2026",
+          "pub_start": "16/12/2026",
+          "pub_end": "31/12/2026",
+          "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
+          "title": "RIMBORSO SPESE ALLA SOCIETA' CENTRO SPORTIVO SAN FILIPPO SPA PER I LOCALI DI VIA BAZOLI DESTINATI AD UFFICI PER IL SETTORE DIRITTO ALLO STUDIO, RAPPORTI CON UNIVERSITA', SPORT, POLITICHE GIOVANILI, SOSTENIBILITA' SOCIALE E PARI OPPORTUNITA' FINO A SETTEMBRE 2026 PER LE SPESE COMUNI E FINO A OTTOBRE 2026 PER LE UTENZE E INTEGRAZIONE IMPEGNO DI SPESA ANNO 2026.",
+          "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866192",
+          "attachments": [],
+          "raw_text": ""
+        },
+        {
+          "source_id": "2866190",
+          "act_number": "12",
+          "act_year": 2026,
+          "act_date": "16/12/2026",
+          "pub_start": "16/12/2026",
+          "pub_end": "31/12/2026",
+          "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
+          "title": "INTERVENTO DI MANUTENZIONE STRAORDINARIA DELLA COPERTURA DELL’EDIFICIO ADIBITO A DEPOSITO SITUATO IN VIA ROSE N. 12, BRESCIA - CUP C82H25000710004 – CIG BE347C55A1. PROCEDURA NEGOZIATA AI SENSI DELL’ART. 50 COMMA 1, LETTERA C) DEL D.LGS. N. 36/2023 E SS.MM.II.",
+          "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866190",
+          "attachments": [],
+          "raw_text": ""
+        },
+        {
+          "source_id": "2866069",
+          "act_number": "2026",
+          "act_year": 2026,
+          "act_date": "16/12/2026",
+          "pub_start": "16/12/2026",
+          "pub_end": "15/01/2027",
+          "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+          "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA PANORAMICA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 21 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 1 GIORNO, NELLA FASCIA ORARIA DALLE ORE 8,00 ALLE ORE 18,00 (N. ELIXFORMS 2334)",
+          "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866069",
+          "attachments": [],
+          "raw_text": ""
+        },
+        {
+          "source_id": "2866067",
+          "act_number": "2026",
+          "act_year": 2026,
+          "act_date": "16/12/2026",
+          "pub_start": "16/12/2026",
+          "pub_end": "16/12/2027",
+          "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+          "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA PASTRENGO - PROVVEDIMENTI LIMITATIVI ALLA SOSTA DALLE ORE 8,00 DEL 21 DICEMBRE 2026 AL 20 DICEMBRE 2027, PER LA DURATA DI 365 GIORNI (N. ELIXFORMS 2321)",
+          "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866067",
+          "attachments": [],
+          "raw_text": ""
+        }
+      ],
+      "sample_detail": {
+        "status": 200,
+        "url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2868011",
+        "attachments": [],
+        "text_excerpt": "Sign In"
+      }
+    }
+  ]
+}
