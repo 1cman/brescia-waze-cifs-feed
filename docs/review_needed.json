@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T14:58:55+01:00",
+  "updated_at": "2026-12-17T15:14:21+01:00",
   "count": 11,
   "items": [
     {
@@ -8,10 +8,10 @@
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA PANORAMICA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 21 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 1 GIORNO, NELLA FASCIA ORARIA DALLE ORE 8,00 ALLE ORE 18,00 (N. ELIXFORMS 2334)",
       "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866069",
       "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6378931&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "reason": "Via Via Panoramica lunga (2551 m) senza estremi/civici chiari",
+      "reason": "Strada non trovata su OpenStreetMap Brescia: Via Panoramica",
       "extracted_street": "Via Panoramica",
-      "confidence": 0.5,
-      "created_at": "2026-12-17T14:58:55+01:00"
+      "confidence": 0.0,
+      "created_at": "2026-12-17T15:14:21+01:00"
     },
     {
       "source_id": "2865814",
@@ -19,10 +19,10 @@
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA DIVISIONE ACQUI - PROVVEDIMENTI LIMITATIVI AL TRAFFICO E ALLA SOSTA DALLE ORE 8,00 DEL 21 DICEMBRE 2026 AL 28 LUGLIO 2027, PER LA DURATA PRESUNTA DI 220 GIORNI (N. ELIXFORMS 2318)",
       "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2865814",
       "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6378385&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "reason": "Confidenza insufficiente (0.55 < 0.75)",
+      "reason": "Strada non trovata su OpenStreetMap Brescia: Via Divisione Acqui",
       "extracted_street": "Via Divisione Acqui",
-      "confidence": 0.55,
-      "created_at": "2026-12-17T14:58:55+01:00"
+      "confidence": 0.0,
+      "created_at": "2026-12-17T15:14:21+01:00"
     },
     {
       "source_id": "2865183",
@@ -33,7 +33,7 @@
       "reason": "Strada non trovata su OpenStreetMap Brescia: Via Quinta Vill. Badia",
       "extracted_street": "Via Quinta Vill. Badia",
       "confidence": 0.0,
-      "created_at": "2026-12-17T14:58:55+01:00"
+      "created_at": "2026-12-17T15:14:21+01:00"
     },
     {
       "source_id": "2863942",
@@ -41,10 +41,10 @@
       "title": "ORDINANZA DI TEMPORANEI PROVVEDIMENTI VIABILISTICI IN VIA DEL CASTELLO, NELL’AM-BITO DELLA MANIFESTAZIONE “NATALE DEFENDER” DEL 20.12 2026;",
       "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2863942",
       "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6373568&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "reason": "Impossibile individuare il tratto 'Via Brigida Avogardo' -> 'Piazza Arnaldo' su Via del Castello",
+      "reason": "Strada non trovata su OpenStreetMap Brescia: Via del Castello",
       "extracted_street": "Via del Castello",
-      "confidence": 0.45,
-      "created_at": "2026-12-17T14:58:55+01:00"
+      "confidence": 0.0,
+      "created_at": "2026-12-17T15:14:21+01:00"
     },
     {
       "source_id": "2863813",
@@ -52,10 +52,10 @@
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA G. ROVETTA/VIA ORIANI - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 21 DICEMBRE 2026, PER LA DURATA DI 01 GIORNO, NELLA FASCIA ORARIA DALLE ORE 9,00 ALLE ORE 18,00 (N. ELIXFORMS 2284)",
       "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2863813",
       "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6373225&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "reason": "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)",
+      "reason": "Strada non trovata su OpenStreetMap Brescia: Via G. Rovetta",
       "extracted_street": "Via G. Rovetta",
-      "confidence": 0.55,
-      "created_at": "2026-12-17T14:58:55+01:00"
+      "confidence": 0.0,
+      "created_at": "2026-12-17T15:14:21+01:00"
     },
     {
       "source_id": "2863533",
@@ -66,7 +66,7 @@
       "reason": "Strada non trovata su OpenStreetMap Brescia: Via Nullo",
       "extracted_street": "Via Nullo",
       "confidence": 0.0,
-      "created_at": "2026-12-17T14:58:55+01:00"
+      "created_at": "2026-12-17T15:14:21+01:00"
     },
     {
       "source_id": "2863095",
@@ -74,10 +74,10 @@
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA G. ZOLA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 17 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 5 ORE, NELLA FASCIA ORARIA DALLE ORE 8,00 ALLE ORE 13,00 (N. ELIXFORMS 2316)",
       "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2863095",
       "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6371162&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "reason": "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)",
+      "reason": "Strada non trovata su OpenStreetMap Brescia: Via G. Zola",
       "extracted_street": "Via G. Zola",
-      "confidence": 0.55,
-      "created_at": "2026-12-17T14:58:55+01:00"
+      "confidence": 0.0,
+      "created_at": "2026-12-17T15:14:21+01:00"
     },
     {
       "source_id": "2861910",
@@ -85,10 +85,10 @@
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA DEGLI STAMPATORI - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DALLE ORE 8,00 DEL 15 DICEMBRE 2026 AL 24 DICEMBRE, PER LA DURATA DI 9 GIORNI COD. GW : 26-1930-001-261124 (N. ELIXFORMS 2314)",
       "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2861910",
       "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6368179&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "reason": "Impossibile individuare il tratto 'Strada e' -> 'Via l' su Via degli Stampatori",
+      "reason": "Strada non trovata su OpenStreetMap Brescia: Via degli Stampatori",
       "extracted_street": "Via degli Stampatori",
-      "confidence": 0.45,
-      "created_at": "2026-12-17T14:58:55+01:00"
+      "confidence": 0.0,
+      "created_at": "2026-12-17T15:14:21+01:00"
     },
     {
       "source_id": "2861825",
@@ -96,10 +96,10 @@
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA DELLA MUSIA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DAL 15 AL 18 DICEMBRE 2026, PER LA DURATA DI 4 GIORNI, NELLA FASCIA ORARIA DALLE ORE 8,00 ALLE ORE 17,30 CODICE G.W.: 26-1969-001-261204 (N. ELIXFORMS 2312)",
       "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2861825",
       "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6368004&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "reason": "Impossibile individuare il tratto 'Strada da' -> 'Via L.Einaudi' su Via della Musia",
+      "reason": "Strada non trovata su OpenStreetMap Brescia: Via della Musia",
       "extracted_street": "Via della Musia",
-      "confidence": 0.45,
-      "created_at": "2026-12-17T14:58:55+01:00"
+      "confidence": 0.0,
+      "created_at": "2026-12-17T15:14:21+01:00"
     },
     {
       "source_id": "2861401",
@@ -107,10 +107,10 @@
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA NIKOLAJEWKA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DALLE ORE 8,00 DEL 15 DICEMBRE 2026 AL 25 DICEMBRE 2026, PER LA DURATA DI 10 GIORNI (LAVORI IN CORSO IN URGENZA) CODICE G.W.: 26-1975-001-261209 (N. ELIXFORMS 2330)",
       "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2861401",
       "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6366837&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "reason": "Impossibile individuare il tratto 'Strada e' -> 'Via L. Einaudi' su Via Nikolajewka",
+      "reason": "Strada non trovata su OpenStreetMap Brescia: Via Nikolajewka",
       "extracted_street": "Via Nikolajewka",
-      "confidence": 0.45,
-      "created_at": "2026-12-17T14:58:55+01:00"
+      "confidence": 0.0,
+      "created_at": "2026-12-17T15:14:21+01:00"
     },
     {
       "source_id": "2861394",
@@ -118,10 +118,10 @@
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA CODIGNOLE - PROVVEDIMENTI LIMITATIVI AL TRAFFICO E ALLA SOSTA DEL 15 DICEMBRE 2026, PER UNA DURATA PRESUNTA DI 4 ORE, NELLA FASCIA ORARIA DALLE ORE 9.00 ALLE ORE 13.00 (N. ELIXFORMS 2311)",
       "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2861394",
       "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6366830&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "reason": "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)",
+      "reason": "Strada non trovata su OpenStreetMap Brescia: Via Codignole",
       "extracted_street": "Via Codignole",
-      "confidence": 0.55,
-      "created_at": "2026-12-17T14:58:55+01:00"
+      "confidence": 0.0,
+      "created_at": "2026-12-17T15:14:21+01:00"
     }
   ]
 }

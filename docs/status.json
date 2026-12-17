@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-17T14:58:55+01:00",
-  "gemini_enabled": false,
+  "timestamp": "2026-12-17T15:14:21+01:00",
+  "gemini_enabled": true,
   "fetched_candidates": 32,
   "newly_analyzed": 32,
   "relevant_acts": 11,
