@@ -81,6 +81,17 @@ def run_sync(
         "relevant_acts": 0,
         "accepted_events": 0,
         "review_needed_count": 0,
+        "albo_probe_summary": [
+            {
+                "source_id": o.source_id,
+                "act": f"{o.act_number}/{o.act_year}",
+                "category": o.category,
+                "title": o.title[:120],
+                "attachments_count": len(o.attachments),
+                "pdf_chars": len(o.raw_text),
+            }
+            for o in ordinances[:5]
+        ],
     }
 
     for ord_obj in new_ordinances:
@@ -200,6 +211,17 @@ def run_sync(
     stats["closures_count"] = sum(1 for e in active_events if e.type == "ROAD_CLOSED")
     stats["incidents_count"] = sum(1 for e in active_events if e.type != "ROAD_CLOSED")
     stats["review_needed_count"] = len(review_items)
+    stats["albo_probe_summary"] = [
+        {
+            "source_id": o.source_id,
+            "act": f"{o.act_number}/{o.act_year}",
+            "category": o.category,
+            "title": o.title[:120],
+            "attachments_count": len(o.attachments),
+            "pdf_chars": len(o.raw_text),
+        }
+        for o in ordinances[:5]
+    ]
 
     status_path = docs_dir / "status.json"
     status_path.write_text(
