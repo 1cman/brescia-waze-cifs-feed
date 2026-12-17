@@ -61,6 +61,21 @@ class TestCifsBuilderAndValidator(unittest.TestCase):
         self.assertEqual(validate_cifs_xml_semantic(xml_out), [])
         self.assertEqual(validate_cifs_json_semantic(json_out), [])
 
+    def test_populated_xml_validates_against_official_cifsv2_xsd(self) -> None:
+        from brescia_waze.cifs.validator import validate_xml_against_xsd
+
+        xsd_path = Path(__file__).resolve().parent.parent / "schemas" / "cifsv2.xsd"
+        if not xsd_path.exists():
+            self.skipTest("schemas/cifsv2.xsd not present")
+        events = self._sample_events()
+        events[0].schedule = {"monday": ["08:30-12:30", "14:00-17:30"], "tuesday": ["08:30-17:30"]}
+        xml_out = events_to_cifs_xml(events)
+        with tempfile.TemporaryDirectory() as tmp:
+            xml_path = Path(tmp) / "sample-cifs.xml"
+            xml_path.write_text(xml_out, encoding="utf-8")
+            errs = validate_xml_against_xsd(xml_path, xsd_path)
+            self.assertEqual(errs, [], f"XSD validation errors: {errs}")
+
     def test_empty_feed_is_valid(self) -> None:
         xml_out = events_to_cifs_xml([])
         json_out = events_to_cifs_json([])

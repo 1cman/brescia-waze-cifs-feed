@@ -500,7 +500,13 @@ def extract_detail_fallback_text(html: str) -> str:
         soup = BeautifulSoup(html, "lxml" if _has_lxml() else "html.parser")
         for tag in soup(["script", "style", "noscript"]):
             tag.decompose()
-        main = soup.find(id=re.compile("main|content|portlet", re.I)) or soup.body or soup
+        main = (
+            soup.find(id=re.compile(r"jcitygovalbopubblicazioni", re.I))
+            or soup.find(class_=re.compile(r"jcitygov|albo|dettaglio", re.I))
+            or soup.find("main")
+            or soup.body
+            or soup
+        )
         return "\n".join(line.strip() for line in main.get_text("\n").splitlines() if line.strip())
     parser = _SimpleHTMLParser()
     parser.feed(html)
@@ -571,6 +577,8 @@ def probe_portal() -> dict[str, Any]:
             forms = _inspect_forms(html, final_url)
             table_headers = []
             row_count = 0
+            first_row_html = ""
+            pagination_html = ""
             if soup is not None:
                 for tbl in soup.find_all("table"):
                     ths = [th.get_text(" ", strip=True) for th in tbl.find_all("th")]
@@ -578,28 +586,89 @@ def probe_portal() -> dict[str, Any]:
                     if ths or trs:
                         table_headers.append(ths)
                         row_count += len(trs)
+                        if trs and not first_row_html:
+                            first_row_html = str(trs[0])[:2500]
+                pag = soup.find(class_=re.compile(r"pagin|lfr-pagination|page-iterator", re.I))
+                if pag is not None:
+                    pagination_html = str(pag)[:2500]
 
             parsed_rows = parse_list_html(html, final_url)
             pagination = extract_pagination_urls(html, final_url)
             sample_detail: dict[str, Any] = {}
-            if parsed_rows:
-                first_row = parsed_rows[0]
-                if "downloadallegato" not in first_row.detail_url.lower():
-                    d_status, d_url, d_raw = client.get(first_row.detail_url)
-                    d_html = d_raw.decode("utf-8", errors="replace")
-                    atts = parse_detail_html(d_html, d_url)
-                    sample_detail = {
-                        "status": d_status,
-                        "url": d_url,
-                        "attachments": [att.model_dump() for att in atts],
-                        "text_excerpt": extract_detail_fallback_text(d_html)[:600],
-                    }
-                else:
-                    sample_detail = {
-                        "direct_download": True,
-                        "url": first_row.detail_url,
-                        "attachments": [att.model_dump() for att in first_row.attachments],
-                    }
+            target_row = next(
+                (r for r in parsed_rows if "ORDINANZ" in r.category.upper()),
+                parsed_rows[0] if parsed_rows else None,
+            )
+            if target_row is not None:
+                d_status, d_url, d_raw = client.get(target_row.detail_url)
+                d_html = d_raw.decode("utf-8", errors="replace")
+                atts = parse_detail_html(d_html, d_url)
+                d_soup = (
+                    BeautifulSoup(d_html, "lxml" if _has_lxml() else "html.parser")
+                    if BeautifulSoup is not None
+                    else None
+                )
+                portlet_html = ""
+                all_links = []
+                if d_soup is not None:
+                    portlet = d_soup.find(id=re.compile(r"jcitygovalbopubblicazioni", re.I))
+                    if portlet is not None:
+                        portlet_html = str(portlet)[:5000]
+                        all_links = [
+                            {
+                                "text": a.get_text(" ", strip=True)[:80],
+                                "href": a.get("href", "")[:250],
+                                "onclick": a.get("onclick", "")[:150],
+                            }
+                            for a in portlet.find_all(["a", "button"])
+                        ][:25]
+                    else:
+                        all_links = [
+                            {
+                                "text": a.get_text(" ", strip=True)[:80],
+                                "href": a.get("href", "")[:250],
+                                "onclick": a.get("onclick", "")[:150],
+                            }
+                            for a in d_soup.find_all(["a", "button"])
+                            if any(
+                                k in (a.get("href", "") + a.get("onclick", "") + a.get_text()).lower()
+                                for k in ("allegat", "download", "pdf", "p7m", "papca", "stampa", "scarica")
+                            )
+                        ][:25]
+
+                # Also test direct downloadAllegato resource URL pattern
+                direct_test_url = (
+                    f"{ALBO_BASE_URL}?p_p_id={PORTLET_ID}&p_p_lifecycle=2"
+                    f"&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato"
+                    f"&p_p_cacheability=cacheLevelPage&_{PORTLET_ID}_downloadSigned=false"
+                    f"&_{PORTLET_ID}_id={target_row.source_id}"
+                    f"&_{PORTLET_ID}_action=mostraDettaglio"
+                )
+                dl_probe: dict[str, Any] = {}
+                try:
+                    if requests is not None:
+                        r_dl = client._session.get(direct_test_url, timeout=20)
+                        dl_probe = {
+                            "status": r_dl.status_code,
+                            "content_type": r_dl.headers.get("Content-Type", ""),
+                            "content_disposition": r_dl.headers.get("Content-Disposition", ""),
+                            "bytes": len(r_dl.content),
+                            "head_ascii": repr(r_dl.content[:64]),
+                        }
+                except Exception as exc_dl:
+                    dl_probe = {"error": str(exc_dl)}
+
+                sample_detail = {
+                    "target_source_id": target_row.source_id,
+                    "status": d_status,
+                    "url": d_url,
+                    "html_bytes": len(d_raw),
+                    "attachments": [att.model_dump() for att in atts],
+                    "text_excerpt": extract_detail_fallback_text(d_html)[:1500],
+                    "portlet_links": all_links,
+                    "portlet_html_head": portlet_html,
+                    "direct_download_probe": dl_probe,
+                }
 
             report = {
                 "requested_url": url,
@@ -610,6 +679,8 @@ def probe_portal() -> dict[str, Any]:
                 "forms": forms,
                 "table_headers": table_headers,
                 "table_row_count": row_count,
+                "first_row_html": first_row_html,
+                "pagination_html": pagination_html,
                 "parsed_count": len(parsed_rows),
                 "pagination_links": pagination[:10],
                 "sample_rows": [r.model_dump() for r in parsed_rows[:10]],

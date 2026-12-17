@@ -61,8 +61,8 @@ def validate_cifs_xml_semantic(xml_text: str) -> list[str]:
 
     for inc in root.findall("incident"):
         eid = inc.attrib.get("id", "").strip()
-        if not eid:
-            errors.append("Incident missing non-empty 'id' attribute")
+        if len(eid) < 3:
+            errors.append(f"Incident id '{eid}' must be at least 3 characters")
         elif eid in seen_ids:
             errors.append(f"Duplicate incident id '{eid}'")
         else:
@@ -80,36 +80,35 @@ def validate_cifs_xml_semantic(xml_text: str) -> list[str]:
                 f"[{eid}] description length {len(desc)} exceeds {MAX_DESCRIPTION_LEN} chars"
             )
 
+        # CIFS v2 places street/polyline/direction directly under <incident> (location is deprecated)
         loc = inc.find("location")
-        if loc is None:
-            errors.append(f"[{eid}] Missing <location> element")
-        else:
-            street = (loc.findtext("street") or "").strip()
-            if not street:
-                errors.append(f"[{eid}] Missing <street>")
+        street = ((inc.findtext("street") or (loc.findtext("street") if loc is not None else "")) or "").strip()
+        direction = ((inc.findtext("direction") or (loc.findtext("direction") if loc is not None else "")) or "").strip()
+        poly_str = ((inc.findtext("polyline") or (loc.findtext("polyline") if loc is not None else "")) or "").strip()
 
-            direction = (loc.findtext("direction") or "").strip()
-            if direction not in _ALLOWED_DIRECTIONS:
-                errors.append(f"[{eid}] Invalid <direction> '{direction}'")
+        if len(street) < 2:
+            errors.append(f"[{eid}] Missing or too short <street>")
 
-            poly_str = (loc.findtext("polyline") or "").strip()
-            try:
-                coords = parse_polyline_coords(poly_str)
-                for lat, lon in coords:
-                    if not (min_lat - 0.05 <= lat <= max_lat + 0.05 and min_lon - 0.05 <= lon <= max_lon + 0.05):
-                        errors.append(f"[{eid}] Coordinate ({lat}, {lon}) outside Brescia bbox")
-                        break
-                length_m = polyline_length_meters(coords)
-                if length_m < MIN_POLYLINE_METERS:
-                    errors.append(
-                        f"[{eid}] Polyline length {length_m:.1f}m < {MIN_POLYLINE_METERS}m minimum"
-                    )
-                if length_m > MAX_POLYLINE_METERS:
-                    errors.append(
-                        f"[{eid}] Polyline length {length_m:.1f}m > {MAX_POLYLINE_METERS}m maximum"
-                    )
-            except ValueError as exc:
-                errors.append(f"[{eid}] {exc}")
+        if direction not in _ALLOWED_DIRECTIONS:
+            errors.append(f"[{eid}] Invalid <direction> '{direction}'")
+
+        try:
+            coords = parse_polyline_coords(poly_str)
+            for lat, lon in coords:
+                if not (min_lat - 0.05 <= lat <= max_lat + 0.05 and min_lon - 0.05 <= lon <= max_lon + 0.05):
+                    errors.append(f"[{eid}] Coordinate ({lat}, {lon}) outside Brescia bbox")
+                    break
+            length_m = polyline_length_meters(coords)
+            if length_m < MIN_POLYLINE_METERS:
+                errors.append(
+                    f"[{eid}] Polyline length {length_m:.1f}m < {MIN_POLYLINE_METERS}m minimum"
+                )
+            if length_m > MAX_POLYLINE_METERS:
+                errors.append(
+                    f"[{eid}] Polyline length {length_m:.1f}m > {MAX_POLYLINE_METERS}m maximum"
+                )
+        except ValueError as exc:
+            errors.append(f"[{eid}] {exc}")
 
         start_str = (inc.findtext("starttime") or "").strip()
         end_str = (inc.findtext("endtime") or "").strip()
@@ -134,7 +133,10 @@ def validate_cifs_xml_semantic(xml_text: str) -> list[str]:
         if sched_el is not None and start_dt and end_dt:
             sched_dict: dict[str, list[str]] = {}
             for child in sched_el:
-                sched_dict.setdefault(child.tag, []).append((child.text or "").strip())
+                raw_txt = (child.text or "").strip()
+                if raw_txt:
+                    parts = [p.strip() for p in raw_txt.split(",") if p.strip()]
+                    sched_dict.setdefault(child.tag, []).extend(parts)
             rng_count = count_schedule_time_ranges(start_dt, end_dt, sched_dict)
             if rng_count > MAX_TIME_RANGES:
                 errors.append(
