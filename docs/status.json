@@ -1,1 +1,53 @@
-{"timestamp":"","accepted_events":0,"closures_count":0,"incidents_count":0,"review_needed_count":0,"newly_analyzed":0,"gemini_enabled":false}
+{
+  "timestamp": "2026-12-17T14:58:55+01:00",
+  "gemini_enabled": false,
+  "fetched_candidates": 32,
+  "newly_analyzed": 32,
+  "relevant_acts": 11,
+  "accepted_events": 0,
+  "review_needed_count": 11,
+  "closures_count": 0,
+  "incidents_count": 0,
+  "albo_probe_summary": [
+    {
+      "source_id": "2868011",
+      "act": "507433/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "REVOCA ORDINANZA PROT. N.0507433/2026 DEL 16/12/2026. ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI T",
+      "attachments_count": 1,
+      "pdf_chars": 4024
+    },
+    {
+      "source_id": "2866069",
+      "act": "9383/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA PANORAMICA - PROVVEDIMENTI LIMITATIVI AL TRAFF",
+      "attachments_count": 1,
+      "pdf_chars": 5982
+    },
+    {
+      "source_id": "2866065",
+      "act": "9381/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA F.LLI UGONI - PROVVEDIMENTI LIMITATIVI ALLA SO",
+      "attachments_count": 1,
+      "pdf_chars": 6121
+    },
+    {
+      "source_id": "2866032",
+      "act": "9379/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "[Annullato] RIF.0488280/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVE-DIMENT",
+      "attachments_count": 1,
+      "pdf_chars": 3768
+    },
+    {
+      "source_id": "2865814",
+      "act": "9371/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA DIVISIONE ACQUI - PROVVEDIMENTI LIMITATIVI AL ",
+      "attachments_count": 1,
+      "pdf_chars": 7307
+    }
+  ]
+}
