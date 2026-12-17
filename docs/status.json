@@ -1,24 +1,25 @@
 {
-  "timestamp": "2026-12-17T15:35:13+01:00",
+  "timestamp": "2026-12-17T16:11:16+01:00",
   "gemini_enabled": true,
   "fetched_candidates": 31,
   "newly_analyzed": 31,
   "relevant_acts": 17,
-  "accepted_events": 23,
-  "review_needed_count": 12,
-  "closures_count": 17,
+  "accepted_events": 26,
+  "review_needed_count": 13,
+  "closures_count": 20,
   "incidents_count": 6,
   "gemini_model": "gemini-3.5-flash-lite",
   "gemini_calls_succeeded": 31,
   "gemini_calls_failed": 0,
   "gemini_last_error": null,
-  "osm_ways_loaded": 763,
-  "osm_streets_indexed": 84,
+  "osm_ways_loaded": 613,
+  "osm_streets_indexed": 101,
+  "osm_boundary_loaded": true,
   "osm_cache_hits": 0,
-  "osm_overpass_ways": 688,
-  "osm_nominatim_ways": 117,
+  "osm_overpass_ways": 587,
+  "osm_nominatim_ways": 63,
   "osm_errors": [
-    "Overpass unavailable for batch (Panoramica, altezza, Ugoni)"
+    "Overpass unavailable for batch (Venezia, Bornata, Eufemia)"
   ],
   "albo_probe_summary": [
     {

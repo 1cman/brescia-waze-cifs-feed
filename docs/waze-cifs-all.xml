@@ -1,11 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<incidents timestamp="2026-12-17T15:39:23+01:00">
-  <incident id="BS-2026-9260-04">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+<incidents timestamp="2026-12-17T16:16:47+01:00">
+  <incident id="BS-2026-9249-01">
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
+    <type>HAZARD</type>
+    <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
+    <description>Lavori - Ord. 9249/2026</description>
+    <street>Via Senatore Diogene Valotti</street>
+    <polyline>45.569175 10.233362 45.568982 10.233253 45.568920 10.233244 45.568882 10.233149 45.568829 10.233121 45.568783 10.233096 45.568701 10.233053</polyline>
+    <direction>BOTH_DIRECTIONS</direction>
+    <starttime>2026-12-15T12:00:00+01:00</starttime>
+    <endtime>2026-12-29T12:00:00+01:00</endtime>
+  </incident>
+  <incident id="BS-2026-9260-02">
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
-    <description>Chiusura per sfilata - Ord. 9260/2026</description>
+    <description>Chiusura sfilata - Ord. 9260/2026</description>
+    <street>Piazzale Arnaldo</street>
+    <polyline>45.536259 10.232036 45.536266 10.231924 45.536283 10.231603 45.536296 10.231407 45.536310 10.231329 45.536321 10.231201 45.536321 10.231096 45.536315 10.231000 45.536238 10.230970 45.536157 10.230983 45.536130 10.231280 45.536130 10.231314 45.536134 10.231379 45.536129 10.231539 45.536118 10.231868 45.536116 10.231912 45.536104 10.232102</polyline>
+    <direction>ONE_DIRECTION</direction>
+    <starttime>2026-12-20T15:00:00+01:00</starttime>
+    <endtime>2026-12-20T19:00:00+01:00</endtime>
+  </incident>
+  <incident id="BS-2026-9260-03">
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
+    <type>ROAD_CLOSED</type>
+    <subtype>ROAD_CLOSED_EVENT</subtype>
+    <description>Chiusura sfilata - Ord. 9260/2026</description>
+    <street>Via Trieste</street>
+    <polyline>45.537753 10.222353 45.537745 10.222407 45.537707 10.222655 45.537588 10.223471 45.537444 10.224538 45.537383 10.224975 45.537338 10.225490 45.537335 10.225525 45.537210 10.227185 45.537166 10.227633 45.537143 10.227887 45.537127 10.228072 45.537057 10.228571 45.536999 10.228989 45.536990 10.229060</polyline>
+    <direction>BOTH_DIRECTIONS</direction>
+    <starttime>2026-12-20T15:00:00+01:00</starttime>
+    <endtime>2026-12-20T19:00:00+01:00</endtime>
+  </incident>
+  <incident id="BS-2026-9260-04">
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
+    <type>ROAD_CLOSED</type>
+    <subtype>ROAD_CLOSED_EVENT</subtype>
+    <description>Chiusura sfilata - Ord. 9260/2026</description>
     <street>Piazza Tebaldo Brusato</street>
     <polyline>45.537063 10.229598 45.537752 10.229653 45.537765 10.229654 45.538502 10.229717 45.538539 10.229203 45.538531 10.229147 45.538509 10.229146 45.538229 10.229140 45.537860 10.229109 45.537838 10.229107 45.537532 10.229090 45.537360 10.229081 45.537164 10.229070 45.537130 10.229068 45.537028 10.229062 45.536990 10.229060 45.536980 10.229118 45.536899 10.229444 45.536856 10.229571</polyline>
     <direction>BOTH_DIRECTIONS</direction>
@@ -13,11 +49,11 @@
     <endtime>2026-12-20T19:00:00+01:00</endtime>
   </incident>
   <incident id="BS-2026-9260-05">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
-    <description>Chiusura per sfilata - Ord. 9260/2026</description>
+    <description>Chiusura sfilata - Ord. 9260/2026</description>
     <street>Vicolo Settentrionale</street>
     <polyline>45.538531 10.229147 45.538619 10.229112 45.538748 10.229105 45.539064 10.229151 45.539155 10.229172</polyline>
     <direction>BOTH_DIRECTIONS</direction>
@@ -25,11 +61,11 @@
     <endtime>2026-12-20T19:00:00+01:00</endtime>
   </incident>
   <incident id="BS-2026-9260-06">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
-    <description>Chiusura per sfilata - Ord. 9260/2026</description>
+    <description>Chiusura sfilata - Ord. 9260/2026</description>
     <street>Via dei Musei</street>
     <polyline>45.538827 10.230923 45.538947 10.230178 45.539020 10.229807 45.539155 10.229172 45.539325 10.228274 45.539378 10.227997 45.539412 10.227769 45.539428 10.227615 45.539438 10.227086 45.539465 10.226558 45.539471 10.226323 45.539457 10.226098 45.539455 10.225790 45.539456 10.225768 45.539459 10.225692 45.539461 10.225646 45.539462 10.225596 45.539503 10.225197 45.539536 10.224877 45.539553 10.224715 45.539628 10.223966</polyline>
     <direction>BOTH_DIRECTIONS</direction>
@@ -37,37 +73,25 @@
     <endtime>2026-12-20T19:00:00+01:00</endtime>
   </incident>
   <incident id="BS-2026-9260-07">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
-    <description>Chiusura per sfilata - Ord. 9260/2026</description>
+    <description>Chiusura sfilata - Ord. 9260/2026</description>
     <street>Piazza Martiri di Belfiore</street>
     <polyline>45.539776 10.222926 45.539371 10.222805 45.539260 10.222770 45.539090 10.222718 45.538790 10.222626</polyline>
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-20T15:00:00+01:00</starttime>
     <endtime>2026-12-20T19:00:00+01:00</endtime>
   </incident>
-  <incident id="BS-2026-9260-08">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
-    <type>ROAD_CLOSED</type>
-    <subtype>ROAD_CLOSED_EVENT</subtype>
-    <description>Chiusura per sfilata - Ord. 9260/2026</description>
-    <street>Via Giuseppe Mazzini</street>
-    <polyline>45.483042 10.176976 45.482569 10.176859 45.482532 10.176847 45.481646 10.176581 45.480365 10.176166 45.480341 10.176159 45.479642 10.175973 45.479046 10.175809 45.478878 10.176956 45.478881 10.177035 45.478915 10.177066 45.480035 10.177324 45.480126 10.177346 45.480164 10.177304 45.480365 10.176166</polyline>
-    <direction>BOTH_DIRECTIONS</direction>
-    <starttime>2026-12-20T15:00:00+01:00</starttime>
-    <endtime>2026-12-20T19:00:00+01:00</endtime>
-  </incident>
   <incident id="BS-2026-9290-01">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>HAZARD</type>
     <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
-    <description>Lavori e senso unico - Ord. 9290/2026</description>
+    <description>Lavori scavo - Ord. 9290/2026</description>
     <street>Via della Musia</street>
-    <polyline>45.523696 10.290363 45.523759 10.290248 45.523986 10.290504 45.524068 10.290415</polyline>
+    <polyline>45.521234 10.291263 45.521757 10.291457</polyline>
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-15T08:00:00+01:00</starttime>
     <endtime>2026-12-18T17:30:00+01:00</endtime>
@@ -79,47 +103,20 @@
     </schedule>
   </incident>
   <incident id="BS-2026-9293-01">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>HAZARD</type>
     <subtype>HAZARD_ON_ROAD_LANE_CLOSED</subtype>
-    <description>Lavori gas - Ord. 9293/2026</description>
+    <description>Lavori - Ord. 9293/2026</description>
     <street>Via degli Stampatori</street>
     <polyline>45.555405 10.197293 45.555354 10.197292 45.555249 10.197289 45.555232 10.197288 45.555196 10.197287 45.555149 10.197285 45.555018 10.197280 45.554958 10.197278 45.554946 10.197276 45.554913 10.197269</polyline>
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-15T08:00:00+01:00</starttime>
     <endtime>2026-12-24T23:59:59+01:00</endtime>
   </incident>
-  <incident id="BS-2026-9323-01">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
-    <type>HAZARD</type>
-    <subtype>HAZARD_ON_ROAD_LANE_CLOSED</subtype>
-    <description>Lavori e senso un. alt. - Ord. 9323/2026</description>
-    <street>Via Francesco Nullo</street>
-    <polyline>45.544308 10.199523 45.544273 10.199509 45.544255 10.199501 45.543556 10.199201 45.542708 10.198837</polyline>
-    <direction>BOTH_DIRECTIONS</direction>
-    <starttime>2026-12-17T08:00:00+01:00</starttime>
-    <endtime>2027-01-31T23:59:59+01:00</endtime>
-  </incident>
-  <incident id="BS-2026-9324-01">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
-    <type>HAZARD</type>
-    <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
-    <description>Lavori - Ord. 9324/2026</description>
-    <street>Via Gerolamo Rovetta</street>
-    <polyline>45.538537 10.234644 45.538901 10.233863</polyline>
-    <direction>BOTH_DIRECTIONS</direction>
-    <starttime>2026-12-21T09:00:00+01:00</starttime>
-    <endtime>2026-12-21T18:00:00+01:00</endtime>
-    <schedule>
-      <monday>09:00-18:00</monday>
-    </schedule>
-  </incident>
   <incident id="BS-2026-9327-01">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
     <description>Chiusura evento - Ord. 9327/2026</description>
@@ -130,8 +127,8 @@
     <endtime>2026-12-20T15:30:00+01:00</endtime>
   </incident>
   <incident id="BS-2026-9327-03">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
     <description>Chiusura evento - Ord. 9327/2026</description>
@@ -142,8 +139,8 @@
     <endtime>2026-12-20T15:30:00+01:00</endtime>
   </incident>
   <incident id="BS-2026-9327-04">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
     <description>Chiusura evento - Ord. 9327/2026</description>
@@ -154,8 +151,8 @@
     <endtime>2026-12-20T15:30:00+01:00</endtime>
   </incident>
   <incident id="BS-2026-9327-05">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
     <description>Chiusura evento - Ord. 9327/2026</description>
@@ -166,8 +163,8 @@
     <endtime>2026-12-20T15:30:00+01:00</endtime>
   </incident>
   <incident id="BS-2026-9327-06">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
     <description>Chiusura evento - Ord. 9327/2026</description>
@@ -178,8 +175,8 @@
     <endtime>2026-12-20T15:30:00+01:00</endtime>
   </incident>
   <incident id="BS-2026-9327-07">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
     <description>Chiusura evento - Ord. 9327/2026</description>
@@ -189,21 +186,9 @@
     <starttime>2026-12-20T14:30:00+01:00</starttime>
     <endtime>2026-12-20T15:30:00+01:00</endtime>
   </incident>
-  <incident id="BS-2026-9327-08">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
-    <type>ROAD_CLOSED</type>
-    <subtype>ROAD_CLOSED_EVENT</subtype>
-    <description>Chiusura evento - Ord. 9327/2026</description>
-    <street>Via Giuseppe Mazzini</street>
-    <polyline>45.483042 10.176976 45.482569 10.176859 45.482532 10.176847 45.481646 10.176581 45.480365 10.176166 45.480341 10.176159 45.479642 10.175973 45.479046 10.175809 45.478878 10.176956 45.478881 10.177035 45.478915 10.177066 45.480035 10.177324 45.480126 10.177346 45.480164 10.177304 45.480365 10.176166</polyline>
-    <direction>BOTH_DIRECTIONS</direction>
-    <starttime>2026-12-20T14:30:00+01:00</starttime>
-    <endtime>2026-12-20T15:30:00+01:00</endtime>
-  </incident>
   <incident id="BS-2026-9327-09">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
     <description>Chiusura evento - Ord. 9327/2026</description>
@@ -214,8 +199,8 @@
     <endtime>2026-12-20T15:30:00+01:00</endtime>
   </incident>
   <incident id="BS-2026-9327-10">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
     <description>Chiusura evento - Ord. 9327/2026</description>
@@ -226,25 +211,25 @@
     <endtime>2026-12-20T15:30:00+01:00</endtime>
   </incident>
   <incident id="BS-2026-9327-12">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
     <description>Chiusura evento - Ord. 9327/2026</description>
     <street>Viale della Bornata</street>
-    <polyline>45.524226 10.266668 45.524283 10.266626 45.524374 10.266555 45.524442 10.266482 45.524460 10.266458 45.524488 10.266442 45.524514 10.266424 45.524569 10.266372 45.524722 10.266160 45.524864 10.265936 45.524938 10.265806 45.525177 10.265414 45.525295 10.265151 45.525397 10.264915 45.525418 10.264895 45.525816 10.263998 45.525940 10.263714 45.525999 10.263569 45.526097 10.263362 45.526169 10.263194 45.526422 10.262611 45.526451 10.262557 45.526790 10.261873 45.526948 10.261525</polyline>
+    <polyline>45.526858 10.261461 45.526700 10.261798 45.526409 10.262411 45.526037 10.263267 45.525922 10.263551 45.525450 10.264605 45.525271 10.264920 45.525067 10.265243 45.524820 10.265562 45.524706 10.265667 45.524552 10.265721</polyline>
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-20T14:30:00+01:00</starttime>
     <endtime>2026-12-20T15:30:00+01:00</endtime>
   </incident>
   <incident id="BS-2026-9342-01">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_CONSTRUCTION</subtype>
-    <description>Lavori - Ord. 9342/2026</description>
+    <description>Chiusura ciclopedonale - Ord. 9342/2026</description>
     <street>Via del Santellone</street>
-    <polyline>45.551640 10.166421 45.551548 10.166783 45.551314 10.166713 45.551284 10.166705</polyline>
+    <polyline>45.553410 10.161583 45.552864 10.162749 45.552643 10.163251 45.552236 10.164155 45.552174 10.164321 45.551548 10.166783 45.551314 10.166713 45.550881 10.166601 45.550459 10.166470 45.550329 10.166433 45.550050 10.166353 45.549992 10.166337 45.549000 10.166054 45.548809 10.166000 45.548686 10.165949 45.548620 10.165903 45.548560 10.165868 45.548002 10.165710 45.547881 10.165672 45.547691 10.165623 45.547562 10.165544 45.547489 10.165480 45.547444 10.165425</polyline>
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-21T00:00:00+01:00</starttime>
     <endtime>2026-12-31T23:59:59+01:00</endtime>
@@ -255,46 +240,100 @@
       <thursday>00:00-23:59</thursday>
     </schedule>
   </incident>
+  <incident id="BS-2026-9342-02">
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
+    <type>ROAD_CLOSED</type>
+    <subtype>ROAD_CLOSED_CONSTRUCTION</subtype>
+    <description>Chiusura ciclopedonale - Ord. 9342/2026</description>
+    <street>Via del Carretto</street>
+    <polyline>45.564407 10.182947 45.564435 10.182798 45.564481 10.182677 45.564525 10.182493 45.564526 10.182466 45.564526 10.182372 45.564463 10.182101 45.564428 10.182006 45.564409 10.181955 45.564336 10.181806 45.564203 10.181536 45.564128 10.181373 45.564112 10.181326 45.564099 10.181261 45.564096 10.181152 45.564147 10.180615 45.564155 10.180333 45.564130 10.180200 45.564116 10.180164 45.564095 10.180112 45.564036 10.179988 45.563970 10.179899 45.563686 10.179520 45.563581 10.179379 45.563365 10.179027 45.563267 10.178851 45.563177 10.178740 45.563123 10.178682 45.563095 10.178651 45.562706 10.178382 45.562623 10.178339 45.562339 10.178193 45.561760 10.177935 45.561674 10.177897 45.561645 10.177883 45.561614 10.177874 45.561567 10.177888 45.561447 10.177824 45.561171 10.177656 45.561122 10.177618 45.561077 10.177512 45.561062 10.177419 45.561053 10.177372 45.561028 10.177336 45.560943 10.177266 45.560888 10.177215 45.560845 10.177181 45.560688 10.177104 45.560629 10.177076</polyline>
+    <direction>BOTH_DIRECTIONS</direction>
+    <starttime>2026-12-21T00:00:00+01:00</starttime>
+    <endtime>2026-12-31T23:59:59+01:00</endtime>
+    <schedule>
+      <monday>00:00-23:59</monday>
+      <tuesday>00:00-23:59</tuesday>
+      <wednesday>00:00-23:59</wednesday>
+      <thursday>00:00-23:59</thursday>
+    </schedule>
+  </incident>
+  <incident id="BS-2026-9354-01">
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
+    <type>ROAD_CLOSED</type>
+    <subtype>ROAD_CLOSED_CONSTRUCTION</subtype>
+    <description>Lavori - Ord. 9354/2026</description>
+    <street>Via della Chiesa</street>
+    <polyline>45.560738 10.197143 45.560219 10.196874 45.559647 10.196584</polyline>
+    <direction>ONE_DIRECTION</direction>
+    <starttime>2026-12-16T10:00:00+01:00</starttime>
+    <endtime>2026-12-31T23:59:59+01:00</endtime>
+  </incident>
   <incident id="BS-2026-9365-01">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_CONSTRUCTION</subtype>
     <description>Lavori fognatura - Ord. 9365/2026</description>
-    <street>Via Quinta Villaggio la Famiglia</street>
-    <polyline>45.543337 10.173650 45.543370 10.173585 45.543653 10.173025</polyline>
+    <street>Via Quinta Villaggio Badia</street>
+    <polyline>45.550197 10.161110 45.550155 10.161432 45.550101 10.161868</polyline>
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-21T09:00:00+01:00</starttime>
     <endtime>2026-12-21T17:00:00+01:00</endtime>
     <schedule>
-      <monday>09:00-17:00</monday>
+      <sunday>09:00-17:00</sunday>
     </schedule>
   </incident>
+  <incident id="BS-2026-9371-01">
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
+    <type>ROAD_CLOSED</type>
+    <subtype>ROAD_CLOSED_CONSTRUCTION</subtype>
+    <description>Chiusura controstrada - Ord. 9371/2026</description>
+    <street>Via Divisione Acqui</street>
+    <polyline>45.537216 10.194609 45.537410 10.193697 45.537659 10.192525 45.537684 10.192413 45.537709 10.192362 45.537727 10.192332</polyline>
+    <direction>BOTH_DIRECTIONS</direction>
+    <starttime>2026-12-21T08:00:00+01:00</starttime>
+    <endtime>2027-07-28T23:59:59+02:00</endtime>
+  </incident>
   <incident id="BS-2026-9371-02">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>HAZARD</type>
     <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
-    <description>Lavori - Ord. 9371/2026</description>
+    <description>Lavori e de-pavimentazione - Ord. 9371/2</description>
     <street>Via Passo del Gavia</street>
     <polyline>45.537410 10.193697 45.537484 10.193727 45.537830 10.193865 45.538332 10.194069 45.538399 10.194095 45.538454 10.194118</polyline>
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-21T08:00:00+01:00</starttime>
     <endtime>2027-07-28T23:59:59+02:00</endtime>
   </incident>
-  <incident id="BS-2026-9381-01">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+  <incident id="BS-2026-9371-03">
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
+    <type>HAZARD</type>
+    <subtype>HAZARD_ON_ROAD_LANE_CLOSED</subtype>
+    <description>Senso unico - Ord. 9371/2026</description>
+    <street>Via Divisione Acqui</street>
+    <polyline>45.537727 10.192332 45.537709 10.192362 45.537684 10.192413 45.537659 10.192525 45.537410 10.193697 45.537216 10.194609</polyline>
+    <direction>ONE_DIRECTION</direction>
+    <starttime>2026-12-21T08:00:00+01:00</starttime>
+    <endtime>2027-07-28T23:59:59+02:00</endtime>
+  </incident>
+  <incident id="BS-2026-9383-01">
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>HAZARD</type>
     <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
-    <description>Interruzioni traffico - Ord. 9381/2026</description>
-    <street>Via Fratelli Ugoni</street>
-    <polyline>45.541279 10.210715 45.540932 10.210612 45.540751 10.210560</polyline>
-    <direction>ONE_DIRECTION</direction>
-    <starttime>2026-12-22T08:00:00+01:00</starttime>
-    <endtime>2026-12-22T17:00:00+01:00</endtime>
+    <description>Lavori - Ord. 9383/2026</description>
+    <street>Via Panoramica</street>
+    <polyline>45.541659 10.235092 45.541505 10.235411 45.541437 10.235523 45.541353 10.235634 45.541312 10.235675</polyline>
+    <direction>BOTH_DIRECTIONS</direction>
+    <starttime>2026-12-21T08:00:00+01:00</starttime>
+    <endtime>2026-12-21T18:00:00+01:00</endtime>
     <schedule>
-      <tuesday>08:00-17:00</tuesday>
+      <monday>08:00-18:00</monday>
     </schedule>
   </incident>
 </incidents>

@@ -1,13 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<incidents timestamp="2026-12-17T15:39:23+01:00">
-  <incident id="BS-2026-9290-01">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+<incidents timestamp="2026-12-17T16:16:47+01:00">
+  <incident id="BS-2026-9249-01">
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>HAZARD</type>
     <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
-    <description>Lavori e senso unico - Ord. 9290/2026</description>
+    <description>Lavori - Ord. 9249/2026</description>
+    <street>Via Senatore Diogene Valotti</street>
+    <polyline>45.569175 10.233362 45.568982 10.233253 45.568920 10.233244 45.568882 10.233149 45.568829 10.233121 45.568783 10.233096 45.568701 10.233053</polyline>
+    <direction>BOTH_DIRECTIONS</direction>
+    <starttime>2026-12-15T12:00:00+01:00</starttime>
+    <endtime>2026-12-29T12:00:00+01:00</endtime>
+  </incident>
+  <incident id="BS-2026-9290-01">
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
+    <type>HAZARD</type>
+    <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
+    <description>Lavori scavo - Ord. 9290/2026</description>
     <street>Via della Musia</street>
-    <polyline>45.523696 10.290363 45.523759 10.290248 45.523986 10.290504 45.524068 10.290415</polyline>
+    <polyline>45.521234 10.291263 45.521757 10.291457</polyline>
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-15T08:00:00+01:00</starttime>
     <endtime>2026-12-18T17:30:00+01:00</endtime>
@@ -19,69 +31,54 @@
     </schedule>
   </incident>
   <incident id="BS-2026-9293-01">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>HAZARD</type>
     <subtype>HAZARD_ON_ROAD_LANE_CLOSED</subtype>
-    <description>Lavori gas - Ord. 9293/2026</description>
+    <description>Lavori - Ord. 9293/2026</description>
     <street>Via degli Stampatori</street>
     <polyline>45.555405 10.197293 45.555354 10.197292 45.555249 10.197289 45.555232 10.197288 45.555196 10.197287 45.555149 10.197285 45.555018 10.197280 45.554958 10.197278 45.554946 10.197276 45.554913 10.197269</polyline>
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-15T08:00:00+01:00</starttime>
     <endtime>2026-12-24T23:59:59+01:00</endtime>
   </incident>
-  <incident id="BS-2026-9323-01">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
-    <type>HAZARD</type>
-    <subtype>HAZARD_ON_ROAD_LANE_CLOSED</subtype>
-    <description>Lavori e senso un. alt. - Ord. 9323/2026</description>
-    <street>Via Francesco Nullo</street>
-    <polyline>45.544308 10.199523 45.544273 10.199509 45.544255 10.199501 45.543556 10.199201 45.542708 10.198837</polyline>
-    <direction>BOTH_DIRECTIONS</direction>
-    <starttime>2026-12-17T08:00:00+01:00</starttime>
-    <endtime>2027-01-31T23:59:59+01:00</endtime>
-  </incident>
-  <incident id="BS-2026-9324-01">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
-    <type>HAZARD</type>
-    <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
-    <description>Lavori - Ord. 9324/2026</description>
-    <street>Via Gerolamo Rovetta</street>
-    <polyline>45.538537 10.234644 45.538901 10.233863</polyline>
-    <direction>BOTH_DIRECTIONS</direction>
-    <starttime>2026-12-21T09:00:00+01:00</starttime>
-    <endtime>2026-12-21T18:00:00+01:00</endtime>
-    <schedule>
-      <monday>09:00-18:00</monday>
-    </schedule>
-  </incident>
   <incident id="BS-2026-9371-02">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>HAZARD</type>
     <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
-    <description>Lavori - Ord. 9371/2026</description>
+    <description>Lavori e de-pavimentazione - Ord. 9371/2</description>
     <street>Via Passo del Gavia</street>
     <polyline>45.537410 10.193697 45.537484 10.193727 45.537830 10.193865 45.538332 10.194069 45.538399 10.194095 45.538454 10.194118</polyline>
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-21T08:00:00+01:00</starttime>
     <endtime>2027-07-28T23:59:59+02:00</endtime>
   </incident>
-  <incident id="BS-2026-9381-01">
-    <creationtime>2026-12-17T15:35:13+01:00</creationtime>
-    <updatetime>2026-12-17T15:35:13+01:00</updatetime>
+  <incident id="BS-2026-9371-03">
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
+    <type>HAZARD</type>
+    <subtype>HAZARD_ON_ROAD_LANE_CLOSED</subtype>
+    <description>Senso unico - Ord. 9371/2026</description>
+    <street>Via Divisione Acqui</street>
+    <polyline>45.537727 10.192332 45.537709 10.192362 45.537684 10.192413 45.537659 10.192525 45.537410 10.193697 45.537216 10.194609</polyline>
+    <direction>ONE_DIRECTION</direction>
+    <starttime>2026-12-21T08:00:00+01:00</starttime>
+    <endtime>2027-07-28T23:59:59+02:00</endtime>
+  </incident>
+  <incident id="BS-2026-9383-01">
+    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
+    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
     <type>HAZARD</type>
     <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
-    <description>Interruzioni traffico - Ord. 9381/2026</description>
-    <street>Via Fratelli Ugoni</street>
-    <polyline>45.541279 10.210715 45.540932 10.210612 45.540751 10.210560</polyline>
-    <direction>ONE_DIRECTION</direction>
-    <starttime>2026-12-22T08:00:00+01:00</starttime>
-    <endtime>2026-12-22T17:00:00+01:00</endtime>
+    <description>Lavori - Ord. 9383/2026</description>
+    <street>Via Panoramica</street>
+    <polyline>45.541659 10.235092 45.541505 10.235411 45.541437 10.235523 45.541353 10.235634 45.541312 10.235675</polyline>
+    <direction>BOTH_DIRECTIONS</direction>
+    <starttime>2026-12-21T08:00:00+01:00</starttime>
+    <endtime>2026-12-21T18:00:00+01:00</endtime>
     <schedule>
-      <tuesday>08:00-17:00</tuesday>
+      <monday>08:00-18:00</monday>
     </schedule>
   </incident>
 </incidents>

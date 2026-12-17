@@ -1,4 +1,253 @@
 {
   "schema_version": 1,
-  "acts": {}
+  "acts": {
+    "2868011": {
+      "act_number": "507433",
+      "act_year": 2026,
+      "title": "REVOCA ORDINANZA PROT. N.0507433/2026 DEL 16/12/2026. ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDI-MENTI VIABILISTICI IN VIALE PIAVE, NELL’AMBITO DELL’EVENTO “R",
+      "status": "ignored",
+      "note": "L'ordinanza dispone esclusivamente la revoca di un precedente provvedimento e l'istituzione di divieti di sosta con rimozione forzata, senza comportare chiusure o restrizioni della circolazione veicolare.",
+      "updated_at": "2026-12-17T16:16:14+01:00"
+    },
+    "2866069": {
+      "act_number": "9383",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA PANORAMICA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 21 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 1 GIORNO, NELLA FASCIA ORARI",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:15+01:00"
+    },
+    "2866065": {
+      "act_number": "9381",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA F.LLI UGONI - PROVVEDIMENTI LIMITATIVI ALLA SOSTA E AL TRAFFICO DEL 22 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 1 GIORNO NELLA",
+      "status": "ignored",
+      "note": "L'ordinanza prevede esclusivamente divieti di sosta con rimozione forzata e brevi interruzioni temporanee del transito gestite da movieri per operazioni di carico/scarico, senza chiusure stradali strutturali o restringimenti permanenti di corsia.",
+      "updated_at": "2026-12-17T16:16:15+01:00"
+    },
+    "2866032": {
+      "act_number": "9379",
+      "act_year": 2026,
+      "title": "[Annullato] RIF.0488280/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVE-DIMENTI VIABILISTICI IN VIALE PIAVE, NELL’AMBITO DELL’EVENTO “RESTA NEL TUO QUARTIERE ",
+      "status": "ignored",
+      "note": "L'ordinanza riguarda esclusivamente divieti di sosta con rimozione forzata, senza comportare chiusure totali, restringimenti di corsia o modifiche alla circolazione veicolare in movimento.",
+      "updated_at": "2026-12-17T16:16:15+01:00"
+    },
+    "2865814": {
+      "act_number": "9371",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA DIVISIONE ACQUI - PROVVEDIMENTI LIMITATIVI AL TRAFFICO E ALLA SOSTA DALLE ORE 8,00 DEL 21 DICEMBRE 2026 AL 28 LUGLIO 2027, PER",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:16+01:00"
+    },
+    "2865183": {
+      "act_number": "9365",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA QUINTA VILL. BADIA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 21 DICEMBRE 2026 PER LA DURATA DI 1 GIORNO, NELLA FASCIA ORARIA ",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:17+01:00"
+    },
+    "2864537": {
+      "act_number": "9354",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA DELLA CHIESA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DALLE ORE 10,00 DEL 16 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 15 GIORNI ",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:17+01:00"
+    },
+    "2864390": {
+      "act_number": "9342",
+      "act_year": 2026,
+      "title": "ORDINANZA DI DIVIETO D’ACCESSO E TRANSITO CARRAIO, PEDONALE E CICLABILE AL BOSCO DI S.ANNA E ALLA CICLOPEDONALE A FONDO STERRATO TRA VIA DEL SANTELLONE E VIA DEL CARRETTO.",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:17+01:00"
+    },
+    "2863942": {
+      "act_number": "9327",
+      "act_year": 2026,
+      "title": "ORDINANZA DI TEMPORANEI PROVVEDIMENTI VIABILISTICI IN VIA DEL CASTELLO, NELL’AM-BITO DELLA MANIFESTAZIONE “NATALE DEFENDER” DEL 20.12 2026;",
+      "status": "partial_review",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:21+01:00"
+    },
+    "2863940": {
+      "act_number": "9326",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA MILANO - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DAL 21 DICEMBRE 2026, PER LA DURATA DI 2 GIORNI, NELLA FASCIA ORARIA DALLE ORE 8",
+      "status": "ignored",
+      "note": "L'ordinanza dispone esclusivamente il divieto di sosta con rimozione forzata su ambo i lati in Via Frigerio per lavori di carico e scarico, senza comportare chiusure totali, sensi unici alternati o restringimenti della carreggiata per il transito veicolare.",
+      "updated_at": "2026-12-17T16:16:21+01:00"
+    },
+    "2863813": {
+      "act_number": "9324",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA G. ROVETTA/VIA ORIANI - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 21 DICEMBRE 2026, PER LA DURATA DI 01 GIORNO, NELLA FASCIA OR",
+      "status": "retry_osm",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:22+01:00"
+    },
+    "2863533": {
+      "act_number": "9323",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA NULLO - PROVVEDIMENTI LIMITATIVI AL TRAFFICO E ALLA SOSTA DALLE ORE 8,00 DEL 17 DICEMBRE 2026 AL 31 GENNAIO 2027, PER UNA DURA",
+      "status": "review",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:25+01:00"
+    },
+    "2863095": {
+      "act_number": "9318",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA G. ZOLA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 17 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 5 ORE, NELLA FASCIA ORARIA DALL",
+      "status": "retry_osm",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:27+01:00"
+    },
+    "2862787": {
+      "act_number": "9314",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI IN VIA X GIORNATE NELL’AMBITO DELL’EVENTO “MERCATO AGRICOLO DI CAMPAGNA AMICA” DEL 20.12.2026",
+      "status": "ignored",
+      "note": "L'ordinanza riguarda esclusivamente divieti di sosta, deroghe alla ZTL/aree pedonali e permessi di transito/sosta per organizzatori di un evento, senza comportare chiusure totali, restringimenti di carreggiata o modifiche strutturali della circolazione veicolare.",
+      "updated_at": "2026-12-17T16:16:27+01:00"
+    },
+    "2862055": {
+      "act_number": "9294",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA RUA SOVERA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 16 DICEMBRE 2026, PER LA DURATA DI 1 GIORNO NELLA FASCIA ORARIA DALLE OR",
+      "status": "retry_osm",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:28+01:00"
+    },
+    "2861910": {
+      "act_number": "9293",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA DEGLI STAMPATORI - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DALLE ORE 8,00 DEL 15 DICEMBRE 2026 AL 24 DICEMBRE, PER LA DURATA DI 9",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:30+01:00"
+    },
+    "2861829": {
+      "act_number": "9292",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE MOBILITÀ DI PROROGA AL 31.01.2027 DELLA VALIDITÀ DEI PERMESSI ZTL 2026 E DEL “BOLLINO/VETROFANIA” PER LA SOSTA.",
+      "status": "ignored",
+      "note": "L'ordinanza riguarda esclusivamente la proroga della validità dei permessi ZTL e dei bollini per la sosta, senza comportare alcuna modifica fisica o divieto di transito sulla sede stradale.",
+      "updated_at": "2026-12-17T16:16:30+01:00"
+    },
+    "2861825": {
+      "act_number": "9290",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA DELLA MUSIA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DAL 15 AL 18 DICEMBRE 2026, PER LA DURATA DI 4 GIORNI, NELLA FASCIA ORARIA ",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:31+01:00"
+    },
+    "2861751": {
+      "act_number": "9285",
+      "act_year": 2026,
+      "title": "UNITA' DI STAFF AL SINDACO. SETTORE POLIZIA LOCALE. PROTOCOLLO D’INTESA TRA IL COMUNE DI BRESCIA E L’ASSOCIAZIONE RADIAMATORI ITALIANI SEZIONE DI BRESCIA APS PER LO SVOLGIMENTO DI ATTIVITÀ DI PROTEZIO",
+      "status": "ignored",
+      "note": "L'atto amministrativo è una delibera di giunta concernente l'approvazione di un protocollo d'intesa tra il Comune di Brescia e l'Associazione Radioamatori Italiani per attività di protezione civile. Non contiene alcuna ordinanza o disposizione relativa a modifiche della circolazione stradale, chiusure, divieti o cantieri.",
+      "updated_at": "2026-12-17T16:16:31+01:00"
+    },
+    "2861560": {
+      "act_number": "9274",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA G. MARCONI - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DALLE ORE 9,00 DEL 15 DICEMBRE 2026 AL 17 DICEMBRE 2026, PER LA DURATA DI 3 ",
+      "status": "review",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:34+01:00"
+    },
+    "2861491": {
+      "act_number": "9272",
+      "act_year": 2026,
+      "title": "RIF.0503689/2026 -ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI IN VIA PAGANORA NELL’AMBITO DEL CONCERTO DI NATALE PRESSO IL TEATRO GRANDE DEL ",
+      "status": "ignored",
+      "note": "L'ordinanza riguarda esclusivamente divieti di sosta e deroghe alla sosta/transito per veicoli autorizzati in occasione di un evento, senza comportare chiusure totali, sensi unici o restringimenti di carreggiata per il traffico generale.",
+      "updated_at": "2026-12-17T16:16:34+01:00"
+    },
+    "2861401": {
+      "act_number": "9267",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA NIKOLAJEWKA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DALLE ORE 8,00 DEL 15 DICEMBRE 2026 AL 25 DICEMBRE 2026, PER LA DURATA DI 1",
+      "status": "review",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:45+01:00"
+    },
+    "2861394": {
+      "act_number": "9262",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA CODIGNOLE - PROVVEDIMENTI LIMITATIVI AL TRAFFICO E ALLA SOSTA DEL 15 DICEMBRE 2026, PER UNA DURATA PRESUNTA DI 4 ORE, NELLA FA",
+      "status": "review",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:46+01:00"
+    },
+    "2861353": {
+      "act_number": "9260",
+      "act_year": 2026,
+      "title": "RIF.0503404/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVE-DIMENTI VIABILISTICI IN CENTRO STORICO, NELL’AMBITO DELL’EVENTO “CARNEVALE BOLIVIANO” DEL 20.12.20",
+      "status": "partial_review",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:47+01:00"
+    },
+    "2860375": {
+      "act_number": "9252",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE MOBILITÀ PER L’ISTITUZIONE DI ATTRAVERSAMENTO CICLOPEDONALE RIALZATO IN VIA VALOTTI DIOGENE (COD. 8832) IN QUARTIERE ABBA GIUSEPPE CESARE VIA UNDICESIMA (CO",
+      "status": "ignored",
+      "note": "L'ordinanza istituisce un attraversamento pedonale rialzato (misure di traffic calming) e non comporta chiusure totali, parziali, sensi unici o restringimenti di carreggiata rilevanti per la circolazione veicolare secondo le regole Waze CIFS v2.",
+      "updated_at": "2026-12-17T16:16:47+01:00"
+    },
+    "2860368": {
+      "act_number": "9249",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SE ORE MOBILITÀ PER L’ISTITUZIONE DI ATTRAVERSAMENTO CICLOPEDONALE RIALZATO IN VIA VALOTTI DIOGENE (COD. 8832) IN CORRISPONDENZA DELL'INTERSEZIONE CON VIA FAMIGLIA ",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-17T16:16:47+01:00"
+    },
+    "2860364": {
+      "act_number": "9247",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE MOBILITÀ PER L'ISTITUZIONE DI NUOVAFERMATA DEL TRASPORTO PUBBLICO LOCALE IN VIA MILANO (COD. 4856) IN CORRISPONDENZA DEL CIVICO 87 E CONTESTUALE SOPPRESSION",
+      "status": "ignored",
+      "note": "L'ordinanza riguarda esclusivamente l'istituzione e lo spostamento di una fermata del trasporto pubblico locale (bus), senza comportare chiusure totali, divieti di transito, sensi unici o restringimenti di carreggiata per i veicoli.",
+      "updated_at": "2026-12-17T16:16:47+01:00"
+    },
+    "2860362": {
+      "act_number": "9246",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE MOBILITÀ PER LA REVOCADI N. 2 SPAZI PUBBLICI PER LA SOSTA DEI VEICOLI AL SERVIZIO DELLE PERSONE DISABILI IN VIA TOMMASEO NICOLÒ (COD. 8408) IN CORRISPONDENZ",
+      "status": "ignored",
+      "note": "L'ordinanza riguarda esclusivamente la revoca di stalli di sosta riservati a persone disabili, senza comportare chiusure stradali, sensi unici o restringimenti di carreggiata per la circolazione veicolare.",
+      "updated_at": "2026-12-17T16:16:47+01:00"
+    },
+    "2860360": {
+      "act_number": "9245",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE MOBILITÀ PER LA REVOCA DI N. 1 SPAZIO PUBBLICO PER LA SOSTA DEI VEICOLI AL SERVIZIO DELLE PERSONE DISABILI IN VIA PASSO DELLO SPLUGA (COD. 5776) IN CORRISPO",
+      "status": "ignored",
+      "note": "L'ordinanza riguarda esclusivamente la revoca di uno stallo di sosta riservato a persone disabili e non comporta modifiche alla circolazione veicolare, chiusure o restrizioni di carreggiata.",
+      "updated_at": "2026-12-17T16:16:47+01:00"
+    },
+    "2860358": {
+      "act_number": "9244",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE MOBILITÀ PER L'ISTITUZIONE DI N. 1 SPAZIO PUBBLICO PER LA SOSTA DEI VEICOLI AL SERVIZIO DELLE PERSONE DISABILI IN VIA ALEARDI ALEARDO (COD. 152) IN CORRISPO",
+      "status": "ignored",
+      "note": "L'ordinanza istituisce esclusivamente uno stallo di sosta riservato a persone disabili, senza comportare chiusure, divieti di transito, sensi unici o restringimenti di carreggiata per la circolazione veicolare.",
+      "updated_at": "2026-12-17T16:16:47+01:00"
+    },
+    "2860177": {
+      "act_number": "9243",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE MOBILITÀ PER L'ISTITUZIONE DI N. 1 SPAZIO PUBBLICO PER LA SOSTA DEI VEICOLI AL SERVIZIO DELLE PERSONE DISABILI IN VIA VIA CAMPO DI MARTE (COD. 1600) IN CORR",
+      "status": "ignored",
+      "note": "L'ordinanza riguarda esclusivamente l'istituzione di uno stallo di sosta riservato ai veicoli al servizio delle persone disabili, senza comportare chiusure, restringimenti o modifiche alla circolazione veicolare generale.",
+      "updated_at": "2026-12-17T16:16:47+01:00"
+    }
+  }
 }
