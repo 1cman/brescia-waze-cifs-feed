@@ -187,6 +187,37 @@ class TestOsmSnapper(unittest.TestCase):
         for ch in chunks:
             self.assertLessEqual(polyline_length_meters(ch), 19050.0)
 
+    def test_targeted_overpass_street_loading(self) -> None:
+        from unittest.mock import patch
+        from brescia_waze.geo.osm_snapper import _extract_core_street_term
+
+        self.assertEqual(_extract_core_street_term("Via G. Matteotti"), "Matteotti")
+        self.assertEqual(_extract_core_street_term("Viale Piave"), "Piave")
+        self.assertIsNone(_extract_core_street_term("civico 14"))
+
+        fake_overpass = {
+            "elements": [
+                {
+                    "type": "way",
+                    "id": 777,
+                    "nodes": [101, 102],
+                    "geometry": [
+                        {"lat": 45.534, "lon": 10.215},
+                        {"lat": 45.535, "lon": 10.216},
+                    ],
+                    "tags": {"name": "Via Giacomo Matteotti", "highway": "residential"},
+                }
+            ]
+        }
+        with patch(
+            "brescia_waze.geo.osm_snapper._query_overpass_with_mirrors",
+            return_value=fake_overpass,
+        ):
+            idx = BresciaOsmIndex.load_streets_from_overpass(["Via G. Matteotti", "civico 14"])
+        canon, ways = idx.find_street_ways("Via G. Matteotti")
+        self.assertEqual(canon, "Via Giacomo Matteotti")
+        self.assertEqual(len(ways), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

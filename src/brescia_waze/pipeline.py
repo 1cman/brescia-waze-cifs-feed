@@ -53,22 +53,24 @@ def run_sync(
     state_mgr = StateManager(state_dir)
     review_items: list[ReviewItem] = []
 
+    from brescia_waze.fetchers.albo_brescia import _HttpClient
+
+    http_client = _HttpClient()
+
     if ordinances_override is not None:
         ordinances = ordinances_override
     else:
-        ordinances = fetch_recent_ordinances(max_pages=max_pages, max_acts=max_acts)
+        ordinances = fetch_recent_ordinances(
+            max_pages=max_pages, max_acts=max_acts, client=http_client
+        )
 
-    # Filter acts not yet processed (unless raw_text / attachments changed or never processed)
+    # Filter acts not yet processed
     new_ordinances = [o for o in ordinances if not state_mgr.is_act_processed(o.source_id)]
     logger.info(
         "Fetched %d traffic candidate ordinances (%d not yet processed)",
         len(ordinances),
         len(new_ordinances),
     )
-
-    osm_index: Optional[BresciaOsmIndex] = osm_index_override
-    if new_ordinances and osm_index is None:
-        osm_index = BresciaOsmIndex.load_from_overpass()
 
     analyzer = analyze_fn or (lambda ord_obj: analyze_ordinance(ord_obj))
     gemini_enabled = bool(os.getenv("GEMINI_API_KEY", "").strip())
@@ -81,25 +83,18 @@ def run_sync(
         "relevant_acts": 0,
         "accepted_events": 0,
         "review_needed_count": 0,
-        "albo_probe_summary": [
-            {
-                "source_id": o.source_id,
-                "act": f"{o.act_number}/{o.act_year}",
-                "category": o.category,
-                "title": o.title[:120],
-                "attachments_count": len(o.attachments),
-                "pdf_chars": len(o.raw_text),
-            }
-            for o in ordinances[:5]
-        ],
     }
+
+    # Phase 1: Download PDFs and run semantic analysis first so we know exact streets to query
+    analyzed_items: list[tuple[RawOrdinance, Optional[str], OrdinanceAnalysis]] = []
+    needed_streets: list[str] = []
 
     for ord_obj in new_ordinances:
         pdf_url = ord_obj.attachments[0].url if ord_obj.attachments else None
         if ord_obj.attachments:
             for att in ord_obj.attachments:
                 try:
-                    raw_bytes = download_attachment_bytes(att.url)
+                    raw_bytes = download_attachment_bytes(att.url, client=http_client)
                     extracted = extract_text_from_pdf_bytes(raw_bytes)
                     if len(extracted.strip()) >= 80:
                         ord_obj.raw_text = f"{ord_obj.raw_text}\n\n{extracted}".strip()
@@ -111,6 +106,25 @@ def run_sync(
                     )
 
         analysis = analyzer(ord_obj)
+        analyzed_items.append((ord_obj, pdf_url, analysis))
+        if analysis.relevant:
+            for m in analysis.measures:
+                if m.action_type not in ("REVOCATION", "EXTENSION"):
+                    if m.street_name:
+                        needed_streets.append(m.street_name)
+                    if m.from_landmark:
+                        needed_streets.append(m.from_landmark)
+                    if m.to_landmark:
+                        needed_streets.append(m.to_landmark)
+
+    osm_index: BresciaOsmIndex = osm_index_override or (
+        BresciaOsmIndex.load_streets_from_overpass(needed_streets)
+        if needed_streets
+        else BresciaOsmIndex()
+    )
+
+    # Phase 2: Snap each measure to OSM road geometry and update persistent state
+    for ord_obj, pdf_url, analysis in analyzed_items:
         if not analysis.relevant:
             state_mgr.mark_act_processed(ord_obj, status="ignored", note=analysis.reason)
             continue

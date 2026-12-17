@@ -462,6 +462,44 @@ def _find_path_between_nodes(
     return None
 
 
+_STREET_PREFIXES_FOR_SEARCH = (
+    "via ",
+    "viale ",
+    "v.le ",
+    "corso ",
+    "c.so ",
+    "piazza ",
+    "p.zza ",
+    "p.za ",
+    "piazzale ",
+    "p.le ",
+    "largo ",
+    "l.go ",
+    "vicolo ",
+    "strada ",
+    "tangenziale ",
+    "galleria ",
+)
+
+
+def _extract_core_street_term(name: str) -> Optional[str]:
+    """Extract the distinctive core street name (dropping Via/Viale and initials) for Overpass regex."""
+    s = " ".join((name or "").strip().split())
+    if not s or _CIVIC_RE.search(s) or _TRAILING_CIVIC_RE.fullmatch(s):
+        return None
+    low = s.lower()
+    for pref in _STREET_PREFIXES_FOR_SEARCH:
+        if low.startswith(pref):
+            s = s[len(pref) :].strip()
+            break
+    # Drop leading initials like "G. " or "S. " so "Via G. Matteotti" matches "Via Giacomo Matteotti"
+    s = re.sub(r"^(?:[A-Za-z]\.\s+)+", "", s).strip()
+    # Keep longest meaningful word or phrase >= 3 chars
+    if len(s) < 3:
+        return None
+    return s
+
+
 @dataclass
 class BresciaOsmIndex:
     """In-memory index of named OSM drivable ways for Comune di Brescia."""
@@ -476,12 +514,57 @@ class BresciaOsmIndex:
         cls, ways: list[OsmWay], allow_network_geocode: bool = True
     ) -> "BresciaOsmIndex":
         idx = cls(allow_network_geocode=allow_network_geocode)
+        idx.add_ways(ways)
+        return idx
+
+    def add_ways(self, ways: list[OsmWay]) -> None:
+        seen_ids = {
+            w.way_id for lst in self.ways_by_norm_name.values() for w in lst
+        }
         for w in ways:
-            if not w.name or not w.is_drivable:
+            if not w.name or not w.is_drivable or w.way_id in seen_ids:
                 continue
             norm = normalize_street_name(w.name)
             if norm:
-                idx.ways_by_norm_name.setdefault(norm, []).append(_normalize_way_direction(w))
+                self.ways_by_norm_name.setdefault(norm, []).append(_normalize_way_direction(w))
+                seen_ids.add(w.way_id)
+
+    @classmethod
+    def load_streets_from_overpass(cls, street_names: list[str]) -> "BresciaOsmIndex":
+        """Query Overpass efficiently only for the specific street names referenced by ordinances."""
+        idx = cls(allow_network_geocode=True)
+        terms: list[str] = []
+        seen_terms: set[str] = set()
+        for raw in street_names:
+            term = _extract_core_street_term(raw)
+            if term:
+                t_low = term.lower()
+                if t_low not in seen_terms:
+                    seen_terms.add(t_low)
+                    terms.append(re.escape(term))
+
+        if not terms:
+            return idx
+
+        min_lat, min_lon, max_lat, max_lon = BRESCIA_BBOX
+        for start in range(0, len(terms), 12):
+            batch = terms[start : start + 12]
+            regex_alt = "|".join(batch)
+            query = (
+                f'[out:json][timeout:25];'
+                f'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"]["name"~"{regex_alt}",i]'
+                f'({min_lat},{min_lon},{max_lat},{max_lon});'
+                f'out body geom;'
+            )
+            data = _query_overpass_with_mirrors(query)
+            if data:
+                ways = _parse_overpass_elements(data)
+                idx.add_ways(ways)
+                logger.info(
+                    "Loaded %d OSM ways for batch of %d street terms",
+                    len(ways),
+                    len(batch),
+                )
         return idx
 
     @classmethod
@@ -489,43 +572,14 @@ class BresciaOsmIndex:
         min_lat, min_lon, max_lat, max_lon = BRESCIA_BBOX
         query = (
             f'[out:json][timeout:45];'
-            f'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"]["name"]'
+            f'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"]["name"]'
             f'({min_lat},{min_lon},{max_lat},{max_lon});'
             f'out body geom;'
         )
-        last_err: Optional[Exception] = None
-        for endpoint in OVERPASS_ENDPOINTS:
-            for attempt in range(2):
-                try:
-                    data = _post_form_json(endpoint, {"data": query}, timeout=50.0)
-                    ways: list[OsmWay] = []
-                    for el in data.get("elements", []):
-                        if el.get("type") != "way":
-                            continue
-                        tags = el.get("tags", {})
-                        geom = el.get("geometry", [])
-                        node_ids = el.get("nodes", [])
-                        if len(geom) < 2 or len(geom) != len(node_ids):
-                            continue
-                        coords = [(float(g["lat"]), float(g["lon"])) for g in geom]
-                        ways.append(
-                            OsmWay(
-                                way_id=int(el["id"]),
-                                name=tags.get("name", ""),
-                                highway=tags.get("highway", ""),
-                                node_ids=[int(n) for n in node_ids],
-                                coords=coords,
-                                oneway=tags.get("oneway"),
-                                junction=tags.get("junction"),
-                            )
-                        )
-                    if ways:
-                        logger.info("Loaded %d drivable OSM ways for Brescia from %s", len(ways), endpoint)
-                        return cls.from_ways(ways, allow_network_geocode=True)
-                except Exception as exc:  # pragma: no cover - network path
-                    last_err = exc
-                    time.sleep(1.5 * (attempt + 1))
-        raise RuntimeError(f"Overpass API failed: {last_err}")
+        data = _query_overpass_with_mirrors(query)
+        if not data:
+            raise RuntimeError("Overpass API failed on all endpoints")
+        return cls.from_ways(_parse_overpass_elements(data), allow_network_geocode=True)
 
     def find_street_ways(self, street_name: str) -> tuple[Optional[str], list[OsmWay]]:
         norm = normalize_street_name(street_name)
@@ -535,16 +589,16 @@ class BresciaOsmIndex:
             ways = self.ways_by_norm_name[norm]
             return ways[0].name, ways
 
-        # Fuzzy fallback: suffix or token match (e.g. "Via Solferino" vs "Solferino")
-        norm_tokens = set(norm.split())
+        # Fuzzy fallback: suffix or token match (e.g. "Via G. Matteotti" vs "Via Giacomo Matteotti")
+        norm_tokens = {t for t in norm.split() if len(t) > 1}
         best_key = ""
         best_score = 0.0
         for key, ways in self.ways_by_norm_name.items():
-            key_tokens = set(key.split())
-            if not key_tokens:
+            key_tokens = {t for t in key.split() if len(t) > 1}
+            if not key_tokens or not norm_tokens:
                 continue
             overlap = len(norm_tokens & key_tokens) / max(len(norm_tokens), len(key_tokens))
-            if overlap > best_score and overlap >= 0.65:
+            if overlap > best_score and overlap >= 0.60:
                 best_score = overlap
                 best_key = key
         if best_key:
@@ -749,21 +803,79 @@ class BresciaOsmIndex:
         return resolved, final_conf, note
 
 
-def _post_form_json(url: str, data: dict[str, str], timeout: float = 45.0) -> dict[str, Any]:
+def _parse_overpass_elements(data: dict[str, Any]) -> list[OsmWay]:
+    ways: list[OsmWay] = []
+    for el in data.get("elements", []):
+        if el.get("type") != "way":
+            continue
+        tags = el.get("tags", {})
+        geom = el.get("geometry", [])
+        node_ids = el.get("nodes", [])
+        if len(geom) < 2 or len(geom) != len(node_ids):
+            continue
+        coords = [(float(g["lat"]), float(g["lon"])) for g in geom]
+        ways.append(
+            OsmWay(
+                way_id=int(el["id"]),
+                name=tags.get("name", ""),
+                highway=tags.get("highway", ""),
+                node_ids=[int(n) for n in node_ids],
+                coords=coords,
+                oneway=tags.get("oneway"),
+                junction=tags.get("junction"),
+            )
+        )
+    return ways
+
+
+def _query_overpass_with_mirrors(query: str) -> Optional[dict[str, Any]]:
+    for endpoint in OVERPASS_ENDPOINTS:
+        for attempt in range(2):
+            try:
+                data = _post_form_json(endpoint, {"data": query}, timeout=30.0)
+                if isinstance(data, dict) and "elements" in data:
+                    return data
+            except Exception as exc:
+                logger.warning(
+                    "Overpass query failed on %s (attempt %d): %s",
+                    endpoint,
+                    attempt + 1,
+                    exc,
+                )
+                time.sleep(1.0 * (attempt + 1))
+    return None
+
+
+def _post_form_json(url: str, data: dict[str, str], timeout: float = 30.0) -> dict[str, Any]:
+    import json
+
     if requests is not None:
         resp = requests.post(
             url,
             data=data,
-            headers={"User-Agent": USER_AGENT},
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "application/json",
+            },
             timeout=timeout,
         )
         resp.raise_for_status()
-        return resp.json()
-    import json
+        body = (resp.text or "").strip()
+        if not body.startswith("{"):
+            raise ValueError(
+                f"Non-JSON response (HTTP {resp.status_code}, {len(body)} bytes): {body[:120]!r}"
+            )
+        return json.loads(body)
 
     encoded = urlencode(data).encode("utf-8")
     req = urllib.request.Request(
-        url, data=encoded, headers={"User-Agent": USER_AGENT}, method="POST"
+        url,
+        data=encoded,
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+        method="POST",
     )
     with urllib.request.urlopen(req, timeout=timeout) as r:  # nosec B310
-        return json.loads(r.read().decode("utf-8"))
+        body = r.read().decode("utf-8", errors="replace").strip()
+        if not body.startswith("{"):
+            raise ValueError(f"Non-JSON response ({len(body)} bytes): {body[:120]!r}")
+        return json.loads(body)
