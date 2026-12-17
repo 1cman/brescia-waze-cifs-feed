@@ -1,27 +1,46 @@
 {
-  "timestamp": "2026-12-17T16:23:36+01:00",
-  "gemini_enabled": true,
-  "fetched_candidates": 31,
-  "newly_analyzed": 5,
-  "relevant_acts": 5,
+  "timestamp": "2026-12-17T20:53:04+01:00",
+  "analyzer_engine": "antigravity-agent",
+  "analyzer_model": "Antigravity Agent (Flash)",
+  "dry_run": false,
+  "gemini_enabled": false,
+  "fetched_candidates": 23,
+  "newly_analyzed": 3,
+  "relevant_acts": 1,
   "accepted_events": 29,
-  "review_needed_count": 6,
+  "review_needed_count": 0,
   "closures_count": 22,
   "incidents_count": 7,
-  "gemini_model": "gemini-3.5-flash-lite",
-  "gemini_calls_succeeded": 5,
+  "gemini_model": "Antigravity Agent (Flash)",
+  "gemini_calls_succeeded": 0,
   "gemini_calls_failed": 0,
   "gemini_last_error": null,
-  "osm_ways_loaded": 619,
-  "osm_streets_indexed": 105,
+  "osm_ways_loaded": 628,
+  "osm_streets_indexed": 108,
   "osm_boundary_loaded": true,
-  "osm_cache_hits": 607,
+  "osm_cache_hits": 619,
   "osm_overpass_ways": 0,
-  "osm_nominatim_ways": 12,
+  "osm_nominatim_ways": 9,
   "osm_errors": [
-    "Overpass unavailable for batch (Avogardo, Rovetta, Fucini)"
+    "Overpass unavailable for batch (Sovera, Capriolo, Goffredo)"
   ],
   "albo_probe_summary": [
+    {
+      "source_id": "2869053",
+      "act": "9412/2026",
+      "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
+      "title": "REALIZZAZIONE DI SEGNALETICA ORIZZONTALE E VERTICALE NELL’AMBITO DEL PROGETTO DI VIABILITÀ RELATIVO ALL'AMPLIAMENTO DELL",
+      "attachments_count": 4,
+      "pdf_chars": 4805
+    },
+    {
+      "source_id": "2869003",
+      "act": "9401/2026",
+      "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
+      "title": "INDENNITÀ DI CIVICO RISTORO RELATIVA AD INTERFERENZE CON IL TRASPORTO PUBBLICO DEI LAVORI DI MANOMISSIONE DEL SUOLO PUBB",
+      "attachments_count": 4,
+      "pdf_chars": 3634
+    },
     {
       "source_id": "2868011",
       "act": "507433/2026",
@@ -45,22 +64,6 @@
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA F.LLI UGONI - PROVVEDIMENTI LIMITATIVI ALLA SO",
       "attachments_count": 1,
       "pdf_chars": 917
-    },
-    {
-      "source_id": "2866032",
-      "act": "9379/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "[Annullato] RIF.0488280/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVE-DIMENT",
-      "attachments_count": 1,
-      "pdf_chars": 870
-    },
-    {
-      "source_id": "2865814",
-      "act": "9371/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA DIVISIONE ACQUI - PROVVEDIMENTI LIMITATIVI AL ",
-      "attachments_count": 1,
-      "pdf_chars": 911
     }
   ]
 }

@@ -109,9 +109,9 @@
       "act_number": "9294",
       "act_year": 2026,
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA RUA SOVERA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 16 DICEMBRE 2026, PER LA DURATA DI 1 GIORNO NELLA FASCIA ORARIA DALLE OR",
-      "status": "retry_osm",
+      "status": "accepted",
       "note": "",
-      "updated_at": "2026-12-17T16:24:51+01:00"
+      "updated_at": "2026-12-17T20:53:54+01:00"
     },
     "2861910": {
       "act_number": "9293",
@@ -248,6 +248,22 @@
       "status": "partial_review",
       "note": "",
       "updated_at": "2026-12-17T16:24:52+01:00"
+    },
+    "2869053": {
+      "act_number": "9412",
+      "act_year": 2026,
+      "title": "REALIZZAZIONE DI SEGNALETICA ORIZZONTALE E VERTICALE NELL’AMBITO DEL PROGETTO DI VIABILITÀ RELATIVO ALL'AMPLIAMENTO DELLA ZONA A TRAFFICO LIMITATO DELLA RIQUALIFICAZIONE DI VIA SAN FAUSTINO DA PARTE D",
+      "status": "ignored",
+      "note": "Determinazione dirigenziale di impegno di spesa per segnaletica orizzontale e verticale nell'ambito del progetto ZTL in Via San Faustino e centro storico; non dispone chiusure o limitazioni temporanee alla circolazione veicolare.",
+      "updated_at": "2026-12-17T20:53:51+01:00"
+    },
+    "2869003": {
+      "act_number": "9401",
+      "act_year": 2026,
+      "title": "INDENNITÀ DI CIVICO RISTORO RELATIVA AD INTERFERENZE CON IL TRASPORTO PUBBLICO DEI LAVORI DI MANOMISSIONE DEL SUOLO PUBBLICO DA CORRISPONDERE A BRESCIA TRASPORTI S.P.A. QUANTIFICAZIONE PER IL PERIODO ",
+      "status": "ignored",
+      "note": "Determinazione dirigenziale contabile per quantificazione e impegno di spesa dell'indennità di civico ristoro a Brescia Trasporti S.p.A. per il 2026; non modifica la viabilità.",
+      "updated_at": "2026-12-17T20:53:51+01:00"
     }
   }
 }
