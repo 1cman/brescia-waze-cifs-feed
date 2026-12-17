@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from datetime import datetime
+import difflib
 import json
 import logging
 import os
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Any, Callable, Optional
 from zoneinfo import ZoneInfo
 
 from brescia_waze.cifs.builder import write_feed_files
@@ -17,6 +18,7 @@ from brescia_waze.config import (
     DEFAULT_DOCS_DIR,
     DEFAULT_SCHEMA_PATH,
     DEFAULT_STATE_DIR,
+    MAX_DESCRIPTION_LEN,
     MIN_CONFIDENCE,
     TIMEZONE_NAME,
 )
@@ -24,8 +26,15 @@ from brescia_waze.fetchers.albo_brescia import (
     download_attachment_bytes,
     fetch_recent_ordinances,
 )
-from brescia_waze.geo.osm_snapper import BresciaOsmIndex
-from brescia_waze.models import OrdinanceAnalysis, RawOrdinance, ReviewItem
+from brescia_waze.geo.osm_snapper import BresciaOsmIndex, normalize_street_name
+from brescia_waze.models import (
+    ActiveEventSummary,
+    OrdinanceAnalysis,
+    PendingBatch,
+    PendingOrdinanceItem,
+    RawOrdinance,
+    ReviewItem,
+)
 from brescia_waze.parser.ordinance_analyzer import analyze_ordinance
 from brescia_waze.parser.pdf_extractor import extract_text_from_pdf_bytes
 from brescia_waze.preview.render_map import render_preview_html
@@ -34,89 +43,174 @@ logger = logging.getLogger(__name__)
 ROME_TZ = ZoneInfo(TIMEZONE_NAME)
 
 
-def run_sync(
+def _download_and_extract_ordinance(
+    ord_obj: RawOrdinance, http_client: Any
+) -> Optional[str]:
+    """Download first readable PDF/.pdf.p7m attachment and append extracted text."""
+    pdf_url = ord_obj.attachments[0].url if ord_obj.attachments else None
+    if ord_obj.attachments:
+        for att in ord_obj.attachments:
+            try:
+                raw_bytes = download_attachment_bytes(att.url, client=http_client)
+                extracted = extract_text_from_pdf_bytes(raw_bytes)
+                if len(extracted.strip()) >= 80:
+                    ord_obj.raw_text = f"{ord_obj.raw_text}\n\n{extracted}".strip()
+                    pdf_url = att.url
+                    break
+            except Exception as exc:
+                logger.warning(
+                    "Failed downloading/parsing attachment %s: %s", att.url, exc
+                )
+    return pdf_url
+
+
+def _suggest_osm_streets(
+    osm_index: BresciaOsmIndex, street_name: str, limit: int = 5
+) -> list[str]:
+    """Return canonical OSM street names inside Brescia matching a query loosely."""
+    norm_q = normalize_street_name(street_name)
+    if not norm_q or not osm_index.ways_by_norm_name:
+        return []
+    keys = list(osm_index.ways_by_norm_name.keys())
+    matched_keys = difflib.get_close_matches(norm_q, keys, n=limit, cutoff=0.55)
+    q_tokens = {t for t in norm_q.split() if len(t) >= 4}
+    if len(matched_keys) < limit and q_tokens:
+        for k in keys:
+            if k in matched_keys:
+                continue
+            k_tokens = set(k.split())
+            if q_tokens & k_tokens:
+                matched_keys.append(k)
+                if len(matched_keys) >= limit:
+                    break
+    suggestions: list[str] = []
+    for k in matched_keys:
+        ways = osm_index.ways_by_norm_name.get(k) or []
+        if ways:
+            canon = ways[0].name
+            if canon not in suggestions:
+                suggestions.append(canon)
+    return suggestions[:limit]
+
+
+def fetch_pending_ordinances(
     *,
-    docs_dir: Path = DEFAULT_DOCS_DIR,
     state_dir: Path = DEFAULT_STATE_DIR,
-    xsd_path: Optional[Path] = DEFAULT_SCHEMA_PATH,
     max_pages: int = 3,
     max_acts: int = 40,
-    min_confidence: float = MIN_CONFIDENCE,
-    base_pages_url: str = "https://1cman.github.io/brescia-waze-cifs-feed",
     ordinances_override: Optional[list[RawOrdinance]] = None,
-    osm_index_override: Optional[BresciaOsmIndex] = None,
-    analyze_fn: Optional[Callable[[RawOrdinance], OrdinanceAnalysis]] = None,
     now: Optional[datetime] = None,
-) -> dict:
-    """Run one complete sync cycle: fetch -> parse -> analyze -> snap -> build -> validate -> render."""
+) -> PendingBatch:
+    """Fetch candidate ordinances, filter out processed acts, extract PDF text, and summarize active events."""
     now_dt = (now or datetime.now(ROME_TZ)).astimezone(ROME_TZ)
     state_mgr = StateManager(state_dir)
-    review_items: list[ReviewItem] = []
 
     from brescia_waze.fetchers.albo_brescia import _HttpClient
 
     http_client = _HttpClient()
 
     if ordinances_override is not None:
-        ordinances = ordinances_override
+        ordinances = [o.model_copy(deep=True) for o in ordinances_override]
     else:
         ordinances = fetch_recent_ordinances(
             max_pages=max_pages, max_acts=max_acts, client=http_client
         )
 
-    # Filter acts not yet processed
-    new_ordinances = [o for o in ordinances if not state_mgr.is_act_processed(o.source_id)]
+    new_ordinances = [
+        o for o in ordinances if not state_mgr.is_act_processed(o.source_id)
+    ]
     logger.info(
         "Fetched %d traffic candidate ordinances (%d not yet processed)",
         len(ordinances),
         len(new_ordinances),
     )
 
-    gemini_telemetry: dict = {
-        "calls_succeeded": 0,
-        "calls_failed": 0,
-        "last_error": None,
-        "model_used": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
-    }
-    analyzer = analyze_fn or (
-        lambda ord_obj: analyze_ordinance(
-            ord_obj, telemetry=gemini_telemetry, pace_seconds=0.35
+    pending_items: list[PendingOrdinanceItem] = []
+    for ord_obj in new_ordinances:
+        pdf_url = _download_and_extract_ordinance(ord_obj, http_client)
+        pending_items.append(PendingOrdinanceItem(ordinance=ord_obj, pdf_url=pdf_url))
+
+    # Refresh in-memory status against now_dt without writing to state_dir
+    state_mgr.refresh_and_prune(now=now_dt)
+    active_events = [
+        ActiveEventSummary(
+            id=ev.id,
+            source_id=ev.source_id,
+            act_number=ev.act_number,
+            street=ev.street,
+            type=ev.type,
+            starttime=ev.starttime,
+            endtime=ev.endtime,
+            status=ev.status,
+            description=ev.description,
         )
+        for ev in state_mgr.active_feed_events(now=now_dt)
+    ]
+
+    albo_probe_summary = [
+        {
+            "source_id": o.source_id,
+            "act": f"{o.act_number}/{o.act_year}",
+            "category": o.category,
+            "title": o.title[:120],
+            "attachments_count": len(o.attachments),
+            "pdf_chars": len(o.raw_text),
+        }
+        for o in ordinances[:5]
+    ]
+
+    return PendingBatch(
+        fetched_at=now_dt.isoformat(timespec="seconds"),
+        fetched_candidates=len(ordinances),
+        albo_probe_summary=albo_probe_summary,
+        pending_items=pending_items,
+        active_events=active_events,
     )
-    gemini_enabled = bool(os.getenv("GEMINI_API_KEY", "").strip())
 
-    stats = {
-        "timestamp": now_dt.isoformat(timespec="seconds"),
-        "gemini_enabled": gemini_enabled,
-        "fetched_candidates": len(ordinances),
-        "newly_analyzed": len(new_ordinances),
-        "relevant_acts": 0,
-        "accepted_events": 0,
-        "review_needed_count": 0,
-    }
 
-    # Phase 1: Download PDFs and run semantic analysis first so we know exact streets to query
+def apply_precomputed_analyses(
+    pending_batch: PendingBatch,
+    analyses_by_source_id: dict[str, OrdinanceAnalysis],
+    *,
+    docs_dir: Path = DEFAULT_DOCS_DIR,
+    state_dir: Path = DEFAULT_STATE_DIR,
+    xsd_path: Optional[Path] = DEFAULT_SCHEMA_PATH,
+    min_confidence: float = MIN_CONFIDENCE,
+    base_pages_url: str = "https://1cman.github.io/brescia-waze-cifs-feed",
+    osm_index_override: Optional[BresciaOsmIndex] = None,
+    dry_run: bool = False,
+    analyzer_engine: str = "antigravity-agent",
+    analyzer_model: str = "Antigravity Agent (Flash)",
+    gemini_telemetry: Optional[dict] = None,
+    gemini_enabled: bool = False,
+    now: Optional[datetime] = None,
+) -> dict:
+    """Snap precomputed semantic analyses to OSM geometry, update state, validate, and render feeds."""
+    missing_ids = [
+        item.ordinance.source_id
+        for item in pending_batch.pending_items
+        if item.ordinance.source_id not in analyses_by_source_id
+    ]
+    if missing_ids:
+        raise ValueError(
+            f"Missing analyses for pending source_id(s): {', '.join(missing_ids)}"
+        )
+
+    now_dt = (now or datetime.now(ROME_TZ)).astimezone(ROME_TZ)
+    state_mgr = StateManager(state_dir)
+    review_items: list[ReviewItem] = []
+    resolutions: list[dict] = []
+
     analyzed_items: list[tuple[RawOrdinance, Optional[str], OrdinanceAnalysis]] = []
     needed_streets: list[str] = []
 
-    for ord_obj in new_ordinances:
-        pdf_url = ord_obj.attachments[0].url if ord_obj.attachments else None
-        if ord_obj.attachments:
-            for att in ord_obj.attachments:
-                try:
-                    raw_bytes = download_attachment_bytes(att.url, client=http_client)
-                    extracted = extract_text_from_pdf_bytes(raw_bytes)
-                    if len(extracted.strip()) >= 80:
-                        ord_obj.raw_text = f"{ord_obj.raw_text}\n\n{extracted}".strip()
-                        pdf_url = att.url
-                        break
-                except Exception as exc:
-                    logger.warning(
-                        "Failed downloading/parsing attachment %s: %s", att.url, exc
-                    )
-
-        analysis = analyzer(ord_obj)
-        analyzed_items.append((ord_obj, pdf_url, analysis))
+    for item in pending_batch.pending_items:
+        ord_obj = item.ordinance
+        analysis = analyses_by_source_id[ord_obj.source_id].model_copy(deep=True)
+        for m in analysis.measures:
+            if len(m.short_description) > MAX_DESCRIPTION_LEN:
+                m.short_description = m.short_description[:MAX_DESCRIPTION_LEN].rstrip()
+        analyzed_items.append((ord_obj, item.pdf_url, analysis))
         if analysis.relevant:
             for m in analysis.measures:
                 if m.action_type not in ("REVOCATION", "EXTENSION"):
@@ -129,22 +223,38 @@ def run_sync(
 
     osm_cache_path = state_dir / "osm_cache.json"
     osm_boundary_path = state_dir / "brescia_boundary.json"
+    # Never write boundary cache to disk during dry-run
+    boundary_arg = (
+        osm_boundary_path if (not dry_run or osm_boundary_path.exists()) else None
+    )
     osm_index: BresciaOsmIndex = osm_index_override or (
         BresciaOsmIndex.load_streets_from_overpass(
-            needed_streets, cache_path=osm_cache_path, boundary_path=osm_boundary_path
+            needed_streets, cache_path=osm_cache_path, boundary_path=boundary_arg
         )
         if needed_streets
         else BresciaOsmIndex()
     )
 
-    # Phase 2: Snap each measure to OSM road geometry and update persistent state
+    relevant_acts = 0
     for ord_obj, pdf_url, analysis in analyzed_items:
         if not analysis.relevant:
             state_mgr.mark_act_processed(ord_obj, status="ignored", note=analysis.reason)
+            resolutions.append(
+                {
+                    "source_id": ord_obj.source_id,
+                    "act_number": f"{ord_obj.act_number}/{ord_obj.act_year}",
+                    "status": "ignored",
+                    "reason": analysis.reason,
+                }
+            )
             continue
 
-        stats["relevant_acts"] += 1
+        relevant_acts += 1
         if not analysis.measures:
+            reason_msg = (
+                analysis.reason
+                or "Ordinanza rilevante ma nessuna misura stradale estratta"
+            )
             review_items.append(
                 ReviewItem(
                     source_id=ord_obj.source_id,
@@ -152,12 +262,23 @@ def run_sync(
                     title=ord_obj.title,
                     detail_url=ord_obj.detail_url,
                     pdf_url=pdf_url,
-                    reason=analysis.reason or "Ordinanza rilevante ma nessuna misura stradale estratta",
+                    reason=reason_msg,
                     confidence=0.0,
                     created_at=now_dt.isoformat(timespec="seconds"),
                 )
             )
             state_mgr.mark_act_processed(ord_obj, status="review", note="no_measures")
+            resolutions.append(
+                {
+                    "source_id": ord_obj.source_id,
+                    "act_number": f"{ord_obj.act_number}/{ord_obj.act_year}",
+                    "status": "review",
+                    "confidence": 0.0,
+                    "reason": reason_msg,
+                    "matched_streets": [],
+                    "osm_suggestions": [],
+                }
+            )
             continue
 
         any_accepted = False
@@ -170,6 +291,21 @@ def run_sync(
                 )
                 if res_evs or measure.action_type == "REVOCATION":
                     any_accepted = True
+                    resolutions.append(
+                        {
+                            "source_id": ord_obj.source_id,
+                            "act_number": f"{ord_obj.act_number}/{ord_obj.act_year}",
+                            "measure_index": m_idx,
+                            "action_type": measure.action_type,
+                            "street_name": measure.street_name,
+                            "from_landmark": measure.from_landmark,
+                            "to_landmark": measure.to_landmark,
+                            "status": "accepted",
+                            "confidence": measure.confidence,
+                            "reason": f"{measure.action_type} su {measure.referenced_act_number or 'N/D'}",
+                            "matched_streets": sorted({e.street for e in res_evs}),
+                        }
+                    )
                     continue
 
             assert osm_index is not None
@@ -193,6 +329,24 @@ def run_sync(
                         created_at=now_dt.isoformat(timespec="seconds"),
                     )
                 )
+                resolutions.append(
+                    {
+                        "source_id": ord_obj.source_id,
+                        "act_number": f"{ord_obj.act_number}/{ord_obj.act_year}",
+                        "measure_index": m_idx,
+                        "action_type": measure.action_type,
+                        "street_name": measure.street_name,
+                        "from_landmark": measure.from_landmark,
+                        "to_landmark": measure.to_landmark,
+                        "status": "review",
+                        "confidence": combined_conf,
+                        "reason": reason_msg,
+                        "matched_streets": [],
+                        "osm_suggestions": _suggest_osm_streets(
+                            osm_index, measure.street_name
+                        ),
+                    }
+                )
                 continue
 
             created = state_mgr.upsert_measure(
@@ -200,6 +354,21 @@ def run_sync(
             )
             if created:
                 any_accepted = True
+            resolutions.append(
+                {
+                    "source_id": ord_obj.source_id,
+                    "act_number": f"{ord_obj.act_number}/{ord_obj.act_year}",
+                    "measure_index": m_idx,
+                    "action_type": measure.action_type,
+                    "street_name": measure.street_name,
+                    "from_landmark": measure.from_landmark,
+                    "to_landmark": measure.to_landmark,
+                    "status": "accepted" if created else "skipped",
+                    "confidence": combined_conf,
+                    "reason": snap_note or "OK",
+                    "matched_streets": sorted({seg.street_name for seg in segments}),
+                }
+            )
 
         if any_accepted and not any_review:
             status_label = "accepted"
@@ -217,6 +386,47 @@ def run_sync(
 
     state_mgr.refresh_and_prune(now=now_dt)
     active_events = state_mgr.active_feed_events(now=now_dt)
+
+    telemetry = gemini_telemetry or {
+        "calls_succeeded": 0,
+        "calls_failed": 0,
+        "last_error": None,
+        "model_used": analyzer_model,
+    }
+    stats = {
+        "timestamp": now_dt.isoformat(timespec="seconds"),
+        "analyzer_engine": analyzer_engine,
+        "analyzer_model": analyzer_model,
+        "dry_run": dry_run,
+        "gemini_enabled": gemini_enabled,
+        "fetched_candidates": pending_batch.fetched_candidates,
+        "newly_analyzed": len(pending_batch.pending_items),
+        "relevant_acts": relevant_acts,
+        "accepted_events": len(active_events),
+        "review_needed_count": len(review_items),
+        "closures_count": sum(1 for e in active_events if e.type == "ROAD_CLOSED"),
+        "incidents_count": sum(1 for e in active_events if e.type != "ROAD_CLOSED"),
+        "gemini_model": telemetry.get("model_used", analyzer_model),
+        "gemini_calls_succeeded": telemetry.get("calls_succeeded", 0),
+        "gemini_calls_failed": telemetry.get("calls_failed", 0),
+        "gemini_last_error": telemetry.get("last_error"),
+        "osm_ways_loaded": osm_index.total_ways,
+        "osm_streets_indexed": len(osm_index.ways_by_norm_name),
+        "osm_boundary_loaded": osm_index.boundary is not None,
+        "osm_cache_hits": osm_index.cache_hits,
+        "osm_overpass_ways": osm_index.overpass_ways_loaded,
+        "osm_nominatim_ways": osm_index.nominatim_ways_loaded,
+        "osm_errors": osm_index.network_errors[:5],
+        "albo_probe_summary": pending_batch.albo_probe_summary,
+    }
+
+    if dry_run:
+        return {
+            "dry_run": True,
+            "stats": stats,
+            "review_items": [item.model_dump() for item in review_items],
+            "resolutions": resolutions,
+        }
 
     # Write feed files first into docs_dir, validate strictly BEFORE saving state or keeping invalid feeds
     docs_dir.mkdir(parents=True, exist_ok=True)
@@ -245,33 +455,6 @@ def run_sync(
         encoding="utf-8",
     )
 
-    stats["accepted_events"] = len(active_events)
-    stats["closures_count"] = sum(1 for e in active_events if e.type == "ROAD_CLOSED")
-    stats["incidents_count"] = sum(1 for e in active_events if e.type != "ROAD_CLOSED")
-    stats["review_needed_count"] = len(review_items)
-    stats["gemini_model"] = gemini_telemetry["model_used"]
-    stats["gemini_calls_succeeded"] = gemini_telemetry["calls_succeeded"]
-    stats["gemini_calls_failed"] = gemini_telemetry["calls_failed"]
-    stats["gemini_last_error"] = gemini_telemetry["last_error"]
-    stats["osm_ways_loaded"] = osm_index.total_ways
-    stats["osm_streets_indexed"] = len(osm_index.ways_by_norm_name)
-    stats["osm_boundary_loaded"] = osm_index.boundary is not None
-    stats["osm_cache_hits"] = osm_index.cache_hits
-    stats["osm_overpass_ways"] = osm_index.overpass_ways_loaded
-    stats["osm_nominatim_ways"] = osm_index.nominatim_ways_loaded
-    stats["osm_errors"] = osm_index.network_errors[:5]
-    stats["albo_probe_summary"] = [
-        {
-            "source_id": o.source_id,
-            "act": f"{o.act_number}/{o.act_year}",
-            "category": o.category,
-            "title": o.title[:120],
-            "attachments_count": len(o.attachments),
-            "pdf_chars": len(o.raw_text),
-        }
-        for o in ordinances[:5]
-    ]
-
     status_path = docs_dir / "status.json"
     status_path.write_text(
         json.dumps(stats, indent=2, ensure_ascii=False) + "\n",
@@ -287,3 +470,63 @@ def run_sync(
     (docs_dir / "index.html").write_text(preview_html, encoding="utf-8")
 
     return stats
+
+
+def run_sync(
+    *,
+    docs_dir: Path = DEFAULT_DOCS_DIR,
+    state_dir: Path = DEFAULT_STATE_DIR,
+    xsd_path: Optional[Path] = DEFAULT_SCHEMA_PATH,
+    max_pages: int = 3,
+    max_acts: int = 40,
+    min_confidence: float = MIN_CONFIDENCE,
+    base_pages_url: str = "https://1cman.github.io/brescia-waze-cifs-feed",
+    ordinances_override: Optional[list[RawOrdinance]] = None,
+    osm_index_override: Optional[BresciaOsmIndex] = None,
+    analyze_fn: Optional[Callable[[RawOrdinance], OrdinanceAnalysis]] = None,
+    now: Optional[datetime] = None,
+) -> dict:
+    """Run one complete sync cycle: fetch -> parse -> analyze -> snap -> build -> validate -> render."""
+    now_dt = (now or datetime.now(ROME_TZ)).astimezone(ROME_TZ)
+    pending_batch = fetch_pending_ordinances(
+        state_dir=state_dir,
+        max_pages=max_pages,
+        max_acts=max_acts,
+        ordinances_override=ordinances_override,
+        now=now_dt,
+    )
+
+    gemini_telemetry: dict = {
+        "calls_succeeded": 0,
+        "calls_failed": 0,
+        "last_error": None,
+        "model_used": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+    }
+    analyzer = analyze_fn or (
+        lambda ord_obj: analyze_ordinance(
+            ord_obj, telemetry=gemini_telemetry, pace_seconds=0.35
+        )
+    )
+    gemini_enabled = bool(os.getenv("GEMINI_API_KEY", "").strip())
+
+    analyses_by_id = {
+        item.ordinance.source_id: analyzer(item.ordinance)
+        for item in pending_batch.pending_items
+    }
+
+    return apply_precomputed_analyses(
+        pending_batch,
+        analyses_by_id,
+        docs_dir=docs_dir,
+        state_dir=state_dir,
+        xsd_path=xsd_path,
+        min_confidence=min_confidence,
+        base_pages_url=base_pages_url,
+        osm_index_override=osm_index_override,
+        dry_run=False,
+        analyzer_engine="gemini-api" if gemini_enabled else "heuristic",
+        analyzer_model=gemini_telemetry["model_used"],
+        gemini_telemetry=gemini_telemetry,
+        gemini_enabled=gemini_enabled,
+        now=now_dt,
+    )

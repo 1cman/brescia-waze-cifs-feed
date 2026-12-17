@@ -136,3 +136,29 @@ class ReviewItem(BaseModel):
     extracted_street: Optional[str] = None
     confidence: float = 0.0
     created_at: str = ""
+
+
+class PendingOrdinanceItem(BaseModel):
+    ordinance: RawOrdinance
+    pdf_url: Optional[str] = None
+
+
+class ActiveEventSummary(BaseModel):
+    id: str
+    source_id: str
+    act_number: str
+    street: str
+    type: MeasureType
+    starttime: str
+    endtime: str
+    status: EventStatus
+    description: str
+
+
+class PendingBatch(BaseModel):
+    fetched_at: str
+    fetched_candidates: int
+    albo_probe_summary: list[dict] = Field(default_factory=list)
+    pending_items: list[PendingOrdinanceItem] = Field(default_factory=list)
+    active_events: list[ActiveEventSummary] = Field(default_factory=list)
+
