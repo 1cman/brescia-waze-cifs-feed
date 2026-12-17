@@ -556,6 +556,66 @@ class TestOsmSnapper(unittest.TestCase):
         assert m2 is not None
         self.assertEqual(m2.group(1), "102")
 
+    def test_brescia_boundary_excludes_border_crossing_stub(self) -> None:
+        from brescia_waze.geo.osm_snapper import BresciaBoundary
+
+        boundary = BresciaBoundary.from_geojson(
+            {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [10.140, 45.505],
+                        [10.290, 45.505],
+                        [10.290, 45.595],
+                        [10.140, 45.595],
+                        [10.140, 45.505],
+                    ]
+                ],
+            }
+        )
+        # Stub crossing the eastern border (two vertices inside <= 10.290, one outside > 10.290)
+        border_stub = OsmWay(
+            way_id=5009,
+            name="Via Giuseppe Mazzini",
+            highway="secondary",
+            node_ids=[30, 31, 32],
+            coords=[
+                (45.515437, 10.28950),
+                (45.515456, 10.28990),
+                (45.515462, 10.297258),
+            ],
+        )
+        self.assertFalse(boundary.contains_way(border_stub.coords))
+
+        brescia_centro_way = OsmWay(
+            way_id=5010,
+            name="Via Giuseppe Mazzini",
+            highway="unclassified",
+            node_ids=[40, 41],
+            coords=[(45.536435, 10.222008), (45.538790, 10.222626)],
+        )
+        idx = BresciaOsmIndex.from_ways(
+            [border_stub, brescia_centro_way], allow_network_geocode=False, boundary=boundary
+        )
+        _, matched = idx.find_street_ways("Via Giuseppe Mazzini")
+        self.assertEqual([w.way_id for w in matched], [5010])
+
+        measure = RoadMeasure(
+            street_name="Via Mazzini",
+            measure_type="ROAD_CLOSED",
+            subtype="ROAD_CLOSED_EVENT",
+            direction_hint="BOTH_DIRECTIONS",
+            start_datetime="2026-12-20T14:00:00+01:00",
+            end_datetime="2026-12-20T19:00:00+01:00",
+            short_description="Chiusura evento - Ord. 9327/2026",
+            confidence=0.90,
+        )
+        segs, _, reason = idx.resolve_measure(measure)
+        self.assertIn("intera via", reason)
+        self.assertEqual(len(segs), 1)
+        self.assertGreater(segs[0].coords[0][0], 45.53)
+        self.assertLess(segs[0].coords[0][1], 10.23)
+
 
 if __name__ == "__main__":
     unittest.main()

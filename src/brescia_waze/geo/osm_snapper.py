@@ -172,11 +172,7 @@ class BresciaBoundary:
     def contains_way(self, coords: list[tuple[float, float]]) -> bool:
         if not coords:
             return False
-        mid = coords[len(coords) // 2]
-        if not self.contains_point(mid[0], mid[1]):
-            return False
-        hits = sum(1 for lat, lon in coords if self.contains_point(lat, lon))
-        return hits * 2 >= len(coords)
+        return all(self.contains_point(lat, lon) for lat, lon in coords)
 
     def _passes_sanity_check(self) -> bool:
         return self.contains_point(*_PIAZZA_LOGGIA_PT) and not self.contains_point(
