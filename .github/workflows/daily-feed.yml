@@ -76,13 +76,26 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          set -o pipefail
           python -m brescia_waze.cli sync \
             --max-pages 3 \
             --max-acts "${{ inputs.max_acts || '40' }}" \
             --docs-dir docs \
             --state-dir state \
             --xsd schemas/cifsv2.xsd \
-            --base-pages-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+            --base-pages-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}" 2>&1 | tee /tmp/sync.log
+
+      - name: Save failure log if sync failed
+        if: failure() && inputs.probe_only != true
+        run: |
+          cp /tmp/sync.log state/last_sync_log.txt || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f state/last_sync_log.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: save failed sync log for diagnosis [skip ci]"
+            git push
+          fi
 
       - name: Validate CIFS XML against official cifsv2.xsd
         if: inputs.probe_only != true
