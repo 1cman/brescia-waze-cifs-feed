@@ -8,12 +8,13 @@ import json
 import logging
 import os
 from pathlib import Path
+import re
 from typing import Any, Callable, Optional
 from zoneinfo import ZoneInfo
 
 from brescia_waze.cifs.builder import write_feed_files
 from brescia_waze.cifs.state_manager import StateManager
-from brescia_waze.cifs.validator import validate_feed_directory
+from brescia_waze.cifs.validator import parse_polyline_coords, validate_feed_directory
 from brescia_waze.config import (
     DEFAULT_DOCS_DIR,
     DEFAULT_SCHEMA_PATH,
@@ -26,7 +27,12 @@ from brescia_waze.fetchers.albo_brescia import (
     download_attachment_bytes,
     fetch_recent_ordinances,
 )
-from brescia_waze.geo.osm_snapper import BresciaOsmIndex, normalize_street_name
+from brescia_waze.geo.osm_snapper import (
+    BresciaBoundary,
+    BresciaOsmIndex,
+    format_polyline,
+    normalize_street_name,
+)
 from brescia_waze.models import (
     ActiveEventSummary,
     OrdinanceAnalysis,
@@ -562,3 +568,119 @@ def run_sync(
         gemini_enabled=gemini_enabled,
         now=now_dt,
     )
+
+
+def refine_scheduled_geometries(
+    *,
+    docs_dir: Path = DEFAULT_DOCS_DIR,
+    state_dir: Path = DEFAULT_STATE_DIR,
+    xsd_path: Optional[Path] = DEFAULT_SCHEMA_PATH,
+    base_pages_url: str = "https://1cman.github.io/brescia-waze-cifs-feed",
+    osm_index_override: Optional[BresciaOsmIndex] = None,
+    now: Optional[datetime] = None,
+) -> dict:
+    """Idempotently refine scheduled event polylines (inset, densify, split oneway/loops) without touching active events."""
+    now_dt = (now or datetime.now(ROME_TZ)).astimezone(ROME_TZ)
+    now_iso = now_dt.isoformat(timespec="seconds")
+
+    state_mgr = StateManager(state_dir)
+    state_mgr.refresh_and_prune(now=now_dt)
+
+    if osm_index_override is not None:
+        osm_index = osm_index_override
+    else:
+        boundary = BresciaBoundary.load_cache(state_dir / "brescia_boundary.json")
+        osm_index = BresciaOsmIndex(allow_network_geocode=False, boundary=boundary)
+        osm_index.load_cache(state_dir / "osm_cache.json")
+
+    updated_events = 0
+    split_events = 0
+
+    for eid, ev in list(state_mgr.events.items()):
+        if ev.status != "scheduled":
+            continue
+        coords = parse_polyline_coords(ev.polyline)
+        parts = osm_index.refine_event_polyline(ev.street, coords, ev.direction)
+        if len(parts) == 1:
+            new_poly = format_polyline(parts[0][0])
+            new_dir = parts[0][1]
+            if new_poly != ev.polyline or new_dir != ev.direction:
+                ev.polyline = new_poly
+                ev.direction = new_dir
+                ev.updatetime = now_iso
+                updated_events += 1
+        else:
+            base_id = re.sub(r"-P\d+$", "", eid)
+            del state_mgr.events[eid]
+            for part_idx, (p_coords, p_dir) in enumerate(parts, start=1):
+                new_id = f"{base_id}-P{part_idx}"
+                state_mgr.events[new_id] = ev.model_copy(
+                    update={
+                        "id": new_id,
+                        "polyline": format_polyline(p_coords),
+                        "direction": p_dir,
+                        "updatetime": now_iso,
+                    }
+                )
+            split_events += 1
+
+    active_events = state_mgr.active_feed_events(now=now_dt)
+
+    docs_dir.mkdir(parents=True, exist_ok=True)
+    write_feed_files(active_events, docs_dir)
+
+    validation_errors = validate_feed_directory(
+        docs_dir, xsd_path=xsd_path if (xsd_path and xsd_path.exists()) else None
+    )
+    if validation_errors:
+        raise RuntimeError(
+            "Feed validation failed:\n" + "\n".join(validation_errors)
+        )
+
+    state_mgr.save()
+
+    closures_count = sum(1 for e in active_events if e.type == "ROAD_CLOSED")
+    incidents_count = sum(1 for e in active_events if e.type != "ROAD_CLOSED")
+
+    status_path = docs_dir / "status.json"
+    status_payload: dict[str, Any] = {}
+    if status_path.exists():
+        try:
+            status_payload = json.loads(status_path.read_text(encoding="utf-8"))
+        except Exception:
+            status_payload = {}
+    status_payload.update(
+        {
+            "timestamp": now_iso,
+            "accepted_events": len(active_events),
+            "closures_count": closures_count,
+            "incidents_count": incidents_count,
+        }
+    )
+    status_path.write_text(
+        json.dumps(status_payload, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+
+    review_items: list[ReviewItem] = []
+    rev_path = docs_dir / "review_needed.json"
+    if rev_path.exists():
+        raw_rev = json.loads(rev_path.read_text(encoding="utf-8"))
+        review_items = [ReviewItem.model_validate(x) for x in raw_rev.get("items", [])]
+
+    preview_html = render_preview_html(
+        events=active_events,
+        review_items=review_items,
+        status=status_payload,
+        base_pages_url=base_pages_url,
+    )
+    (docs_dir / "index.html").write_text(preview_html, encoding="utf-8")
+
+    return {
+        "timestamp": now_iso,
+        "updated_events": updated_events,
+        "split_events": split_events,
+        "accepted_events": len(active_events),
+        "closures_count": closures_count,
+        "incidents_count": incidents_count,
+    }

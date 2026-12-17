@@ -8,9 +8,9 @@ import unittest
 from zoneinfo import ZoneInfo
 
 from brescia_waze.cifs.state_manager import StateManager
-from brescia_waze.cifs.validator import validate_feed_directory
+from brescia_waze.cifs.validator import parse_polyline_coords, validate_feed_directory
 from brescia_waze.cli import load_analyses_map, lookup_osm_street, main as cli_main
-from brescia_waze.geo.osm_snapper import OsmWay
+from brescia_waze.geo.osm_snapper import BresciaOsmIndex, OsmWay, haversine_meters
 from brescia_waze.models import (
     CifsEvent,
     OrdinanceAnalysis,
@@ -18,7 +18,11 @@ from brescia_waze.models import (
     RawOrdinance,
     RoadMeasure,
 )
-from brescia_waze.pipeline import apply_precomputed_analyses, fetch_pending_ordinances
+from brescia_waze.pipeline import (
+    apply_precomputed_analyses,
+    fetch_pending_ordinances,
+    refine_scheduled_geometries,
+)
 from tests.test_osm_snapper import build_sample_brescia_index
 
 ROME = ZoneInfo("Europe/Rome")
@@ -593,6 +597,163 @@ class TestAgentWorkflow(unittest.TestCase):
             remaining_events = list(reloaded.events.values())
             self.assertEqual(len(remaining_events), 1)
             self.assertEqual(remaining_events[0].description, "Chiusura carreggiata - Ord. 9971/2026")
+
+    def test_refine_scheduled_geometries_updates_scheduled_preserves_active_and_is_idempotent(self) -> None:
+        now_dt = datetime(2026, 12, 17, 22, 0, tzinfo=ROME)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            state_dir = tmp_path / "state"
+            docs_dir = tmp_path / "docs"
+
+            idx = BresciaOsmIndex.from_ways(
+                [
+                    OsmWay(
+                        way_id=9001,
+                        name="Via della Chiesa",
+                        highway="residential",
+                        node_ids=[1, 2],
+                        coords=[(45.560738, 10.197143), (45.559647, 10.196584)],
+                    ),
+                    OsmWay(
+                        way_id=9002,
+                        name="Galleria Tito Speri",
+                        highway="unclassified",
+                        node_ids=[10, 11, 12],
+                        coords=[
+                            (45.540316, 10.223094),
+                            (45.544095, 10.224268),
+                            (45.545058, 10.224567),
+                        ],
+                    ),
+                    OsmWay(
+                        way_id=9003,
+                        name="Piazza Tebaldo Brusato",
+                        highway="residential",
+                        node_ids=[20, 21, 22, 23, 24],
+                        coords=[
+                            (45.537063, 10.229598),
+                            (45.538502, 10.229717),
+                            (45.538531, 10.229147),
+                            (45.536990, 10.229060),
+                            (45.536899, 10.229444),
+                        ],
+                        oneway="yes",
+                    ),
+                    OsmWay(
+                        way_id=9004,
+                        name="Piazza Tebaldo Brusato",
+                        highway="residential",
+                        node_ids=[24, 25],
+                        coords=[(45.536899, 10.229444), (45.536856, 10.229571)],
+                        oneway="no",
+                    ),
+                ],
+                allow_network_geocode=False,
+            )
+
+            mgr = StateManager(state_dir)
+            active_poly = "45.560738 10.197143 45.559647 10.196584"
+            mgr.events["BS-2026-9354-01"] = CifsEvent(
+                id="BS-2026-9354-01",
+                source_id="2864537",
+                act_number="9354",
+                source_url="https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2864537",
+                creationtime="2026-12-17T10:00:00+01:00",
+                updatetime="2026-12-17T10:00:00+01:00",
+                description="Lavori - Ord. 9354/2026",
+                type="ROAD_CLOSED",
+                subtype="ROAD_CLOSED_CONSTRUCTION",
+                street="Via della Chiesa",
+                polyline=active_poly,
+                direction="ONE_DIRECTION",
+                starttime="2026-12-16T10:00:00+01:00",
+                endtime="2026-12-31T23:59:59+01:00",
+                status="active",
+            )
+            mgr.events["BS-2026-9327-06"] = CifsEvent(
+                id="BS-2026-9327-06",
+                source_id="2863942",
+                act_number="9327",
+                source_url="https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2863942",
+                creationtime="2026-12-17T10:00:00+01:00",
+                updatetime="2026-12-17T10:00:00+01:00",
+                description="Chiusura manifestazione - Ord. 9327/2026",
+                type="ROAD_CLOSED",
+                subtype="ROAD_CLOSED_EVENT",
+                street="Galleria Tito Speri",
+                polyline="45.540316 10.223094 45.544095 10.224268 45.545058 10.224567",
+                direction="BOTH_DIRECTIONS",
+                starttime="2026-12-20T14:30:00+01:00",
+                endtime="2026-12-20T15:30:00+01:00",
+                status="scheduled",
+            )
+            mgr.events["BS-2026-9260-04"] = CifsEvent(
+                id="BS-2026-9260-04",
+                source_id="2861353",
+                act_number="9260",
+                source_url="https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2861353",
+                creationtime="2026-12-17T10:00:00+01:00",
+                updatetime="2026-12-17T10:00:00+01:00",
+                description="Chiusura sfilata - Ord. 9260/2026",
+                type="ROAD_CLOSED",
+                subtype="ROAD_CLOSED_EVENT",
+                street="Piazza Tebaldo Brusato",
+                polyline="45.537063 10.229598 45.538502 10.229717 45.538531 10.229147 45.536990 10.229060 45.536899 10.229444 45.536856 10.229571",
+                direction="BOTH_DIRECTIONS",
+                starttime="2026-12-20T15:00:00+01:00",
+                endtime="2026-12-20T19:00:00+01:00",
+                status="scheduled",
+            )
+            mgr.save()
+
+            res1 = refine_scheduled_geometries(
+                docs_dir=docs_dir,
+                state_dir=state_dir,
+                xsd_path=None,
+                osm_index_override=idx,
+                now=now_dt,
+            )
+            self.assertEqual(res1["updated_events"], 1)
+            self.assertEqual(res1["split_events"], 1)
+            self.assertEqual(res1["accepted_events"], 4)
+            self.assertEqual(validate_feed_directory(docs_dir), [])
+
+            reloaded = StateManager(state_dir)
+            # Active event untouched
+            self.assertIn("BS-2026-9354-01", reloaded.events)
+            self.assertEqual(reloaded.events["BS-2026-9354-01"].starttime, "2026-12-16T10:00:00+01:00")
+            self.assertEqual(reloaded.events["BS-2026-9354-01"].polyline, active_poly)
+
+            # Tunnel densified & inset
+            speri_coords = parse_polyline_coords(reloaded.events["BS-2026-9327-06"].polyline)
+            self.assertGreaterEqual(len(speri_coords), 12)
+            self.assertGreater(haversine_meters(speri_coords[0][0], speri_coords[0][1], 45.540316, 10.223094), 10.0)
+            self.assertLessEqual(
+                max(
+                    haversine_meters(speri_coords[i][0], speri_coords[i][1], speri_coords[i + 1][0], speri_coords[i + 1][1])
+                    for i in range(len(speri_coords) - 1)
+                ),
+                45.5,
+            )
+
+            # Square split into open ONE_DIRECTION halves
+            self.assertNotIn("BS-2026-9260-04", reloaded.events)
+            self.assertIn("BS-2026-9260-04-P1", reloaded.events)
+            self.assertIn("BS-2026-9260-04-P2", reloaded.events)
+            self.assertEqual(reloaded.events["BS-2026-9260-04-P1"].direction, "ONE_DIRECTION")
+            self.assertEqual(reloaded.events["BS-2026-9260-04-P2"].direction, "ONE_DIRECTION")
+
+            # Second run must be 100% idempotent
+            res2 = refine_scheduled_geometries(
+                docs_dir=docs_dir,
+                state_dir=state_dir,
+                xsd_path=None,
+                osm_index_override=idx,
+                now=now_dt,
+            )
+            self.assertEqual(res2["updated_events"], 0)
+            self.assertEqual(res2["split_events"], 0)
+            self.assertEqual(res2["accepted_events"], 4)
 
 
 if __name__ == "__main__":

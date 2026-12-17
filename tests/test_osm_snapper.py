@@ -3,6 +3,7 @@ import unittest
 from brescia_waze.geo.osm_snapper import (
     BresciaOsmIndex,
     OsmWay,
+    haversine_meters,
     normalize_street_name,
     polyline_length_meters,
     split_polyline_max_length,
@@ -128,7 +129,9 @@ class TestOsmSnapper(unittest.TestCase):
         segments, conf, _ = idx.resolve_measure(measure)
         self.assertEqual(len(segments), 1)
         self.assertGreaterEqual(conf, 0.90)
-        self.assertEqual(len(segments[0].coords), 4)
+        self.assertGreaterEqual(len(segments[0].coords), 4)
+        self.assertGreater(segments[0].coords[0][0], 45.534120)
+        self.assertLess(segments[0].coords[-1][0], 45.535200)
         self.assertGreater(segments[0].length_meters, 150.0)
         self.assertEqual(segments[0].direction, "BOTH_DIRECTIONS")
 
@@ -173,9 +176,10 @@ class TestOsmSnapper(unittest.TestCase):
         self.assertEqual(len(segs), 1)
         self.assertGreaterEqual(conf, 0.75)
         self.assertEqual(segs[0].direction, "ONE_DIRECTION")
-        # Reversed from node 52 -> 50
-        self.assertAlmostEqual(segs[0].coords[0][0], 45.534000, places=5)
-        self.assertAlmostEqual(segs[0].coords[-1][0], 45.533000, places=5)
+        # Reversed from node 52 -> 50 and inset from exact endpoints
+        self.assertGreater(segs[0].coords[0][0], segs[0].coords[-1][0])
+        self.assertLess(segs[0].coords[0][0], 45.534000)
+        self.assertGreater(segs[0].coords[-1][0], 45.533000)
 
     def test_split_long_polyline_over_20km(self) -> None:
         # ~25 km straight line north-south
@@ -357,11 +361,16 @@ class TestOsmSnapper(unittest.TestCase):
         self.assertEqual(len(segs), 1)
         self.assertGreaterEqual(conf, 0.75)
         self.assertEqual(segs[0].direction, "ONE_DIRECTION")
-        # Pedestrian excluded and adjacent ways stitched (3 points: 45.545..45.547)
-        self.assertEqual(len(segs[0].coords), 3)
-        self.assertAlmostEqual(segs[0].coords[0][0], 45.545000, places=5)
-        self.assertAlmostEqual(segs[0].coords[0][1], 10.221000, places=5)
-        self.assertAlmostEqual(segs[0].coords[-1][0], 45.547000, places=5)
+        # Pedestrian excluded, adjacent ways stitched, endpoints inset, and hops densified
+        self.assertGreaterEqual(len(segs[0].coords), 3)
+        self.assertGreater(segs[0].coords[0][0], 45.545000)
+        self.assertLess(segs[0].coords[0][0], segs[0].coords[-1][0])
+        self.assertLess(segs[0].coords[-1][0], 45.547000)
+        max_hop = max(
+            haversine_meters(segs[0].coords[i][0], segs[0].coords[i][1], segs[0].coords[i + 1][0], segs[0].coords[i + 1][1])
+            for i in range(len(segs[0].coords) - 1)
+        )
+        self.assertLessEqual(max_hop, 45.5)
         self.assertGreater(idx.nominatim_ways_loaded, 0)
 
     def test_osm_cache_roundtrip_avoids_overpass(self) -> None:
@@ -615,6 +624,150 @@ class TestOsmSnapper(unittest.TestCase):
         self.assertEqual(len(segs), 1)
         self.assertGreater(segs[0].coords[0][0], 45.53)
         self.assertLess(segs[0].coords[0][1], 10.23)
+
+    def test_endpoint_inset_and_densification_on_long_tunnel_hop(self) -> None:
+        tunnel = OsmWay(
+            way_id=8001,
+            name="Galleria Tito Speri",
+            highway="unclassified",
+            node_ids=[1, 2, 3],
+            coords=[
+                (45.540316, 10.223094),
+                (45.544095, 10.224268),  # ~430 m hop
+                (45.545058, 10.224567),  # ~109 m hop
+            ],
+        )
+        idx = BresciaOsmIndex.from_ways([tunnel], allow_network_geocode=False)
+        measure = RoadMeasure(
+            street_name="Galleria Tito Speri",
+            measure_type="ROAD_CLOSED",
+            subtype="ROAD_CLOSED_EVENT",
+            direction_hint="BOTH_DIRECTIONS",
+            start_datetime="2026-12-20T14:30:00+01:00",
+            end_datetime="2026-12-20T15:30:00+01:00",
+            short_description="Chiusura - Ord. 9327/2026",
+            confidence=0.90,
+        )
+        segs, _, _ = idx.resolve_measure(measure)
+        self.assertEqual(len(segs), 1)
+        coords = segs[0].coords
+        self.assertGreaterEqual(len(coords), 12)
+        self.assertGreater(haversine_meters(coords[0][0], coords[0][1], 45.540316, 10.223094), 10.0)
+        self.assertGreater(haversine_meters(coords[-1][0], coords[-1][1], 45.545058, 10.224567), 10.0)
+        max_hop = max(
+            haversine_meters(coords[i][0], coords[i][1], coords[i + 1][0], coords[i + 1][1])
+            for i in range(len(coords) - 1)
+        )
+        self.assertLessEqual(max_hop, 45.5)
+
+    def test_mixed_oneway_chain_splits_into_homogeneous_segments_and_bridges_short_stub(self) -> None:
+        # Two-way (~160m) -> oneway (~120m) -> 5m two-way intersection stub -> oneway (~120m)
+        ways = [
+            OsmWay(
+                way_id=8101,
+                name="Via Pusterla",
+                highway="secondary",
+                node_ids=[1, 2],
+                coords=[(45.543365, 10.230975), (45.544000, 10.229100)],
+                oneway="no",
+            ),
+            OsmWay(
+                way_id=8102,
+                name="Via Pusterla",
+                highway="secondary",
+                node_ids=[2, 3],
+                coords=[(45.544000, 10.229100), (45.544700, 10.227700)],
+                oneway="yes",
+            ),
+            OsmWay(
+                way_id=8103,
+                name="Via Pusterla",
+                highway="secondary",
+                node_ids=[3, 4],
+                coords=[(45.544700, 10.227700), (45.544720, 10.227642)],  # ~5m stub
+                oneway="no",
+            ),
+            OsmWay(
+                way_id=8104,
+                name="Via Pusterla",
+                highway="secondary",
+                node_ids=[4, 5],
+                coords=[(45.544720, 10.227642), (45.545353, 10.226000)],
+                oneway="yes",
+            ),
+        ]
+        idx = BresciaOsmIndex.from_ways(ways, allow_network_geocode=False)
+        measure = RoadMeasure(
+            street_name="Via Pusterla",
+            measure_type="ROAD_CLOSED",
+            subtype="ROAD_CLOSED_EVENT",
+            direction_hint="BOTH_DIRECTIONS",
+            start_datetime="2026-12-20T14:30:00+01:00",
+            end_datetime="2026-12-20T15:30:00+01:00",
+            short_description="Chiusura - Ord. 9327/2026",
+            confidence=0.90,
+        )
+        segs, _, _ = idx.resolve_measure(measure)
+        self.assertEqual(len(segs), 2)
+        self.assertEqual([s.direction for s in segs], ["BOTH_DIRECTIONS", "ONE_DIRECTION"])
+        for seg in segs:
+            max_hop = max(
+                haversine_meters(seg.coords[i][0], seg.coords[i][1], seg.coords[i + 1][0], seg.coords[i + 1][1])
+                for i in range(len(seg.coords) - 1)
+            )
+            self.assertLessEqual(max_hop, 45.5)
+
+    def test_closed_loop_square_splits_into_open_one_direction_halves(self) -> None:
+        # ~408 m closed oneway loop + 11 m two-way tail
+        ways = [
+            OsmWay(
+                way_id=8201,
+                name="Piazza Tebaldo Brusato",
+                highway="residential",
+                node_ids=[1, 2, 3, 4, 5],
+                coords=[
+                    (45.537063, 10.229598),
+                    (45.538502, 10.229717),
+                    (45.538531, 10.229147),
+                    (45.536990, 10.229060),
+                    (45.536899, 10.229444),
+                ],
+                oneway="yes",
+            ),
+            OsmWay(
+                way_id=8202,
+                name="Piazza Tebaldo Brusato",
+                highway="residential",
+                node_ids=[5, 6],
+                coords=[(45.536899, 10.229444), (45.536856, 10.229571)],  # ~11m tail
+                oneway="no",
+            ),
+        ]
+        idx = BresciaOsmIndex.from_ways(ways, allow_network_geocode=False)
+        measure = RoadMeasure(
+            street_name="Piazza Tebaldo Brusato",
+            measure_type="ROAD_CLOSED",
+            subtype="ROAD_CLOSED_EVENT",
+            direction_hint="BOTH_DIRECTIONS",
+            start_datetime="2026-12-20T15:00:00+01:00",
+            end_datetime="2026-12-20T19:00:00+01:00",
+            short_description="Chiusura - Ord. 9260/2026",
+            confidence=0.90,
+        )
+        segs, _, _ = idx.resolve_measure(measure)
+        self.assertEqual(len(segs), 2)
+        for seg in segs:
+            self.assertEqual(seg.direction, "ONE_DIRECTION")
+            self.assertGreater(seg.length_meters, 150.0)
+            max_hop = max(
+                haversine_meters(seg.coords[i][0], seg.coords[i][1], seg.coords[i + 1][0], seg.coords[i + 1][1])
+                for i in range(len(seg.coords) - 1)
+            )
+            self.assertLessEqual(max_hop, 45.5)
+            self.assertGreater(
+                haversine_meters(seg.coords[0][0], seg.coords[0][1], seg.coords[-1][0], seg.coords[-1][1]),
+                80.0,
+            )
 
 
 if __name__ == "__main__":

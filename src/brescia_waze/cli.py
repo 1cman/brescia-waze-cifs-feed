@@ -27,6 +27,7 @@ from brescia_waze.models import OrdinanceAnalysis, PendingBatch, ReviewItem
 from brescia_waze.pipeline import (
     apply_precomputed_analyses,
     fetch_pending_ordinances,
+    refine_scheduled_geometries,
     run_sync,
 )
 from brescia_waze.preview.render_map import render_preview_html
@@ -260,6 +261,17 @@ def _cmd_render_preview(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_refine_geometries(args: argparse.Namespace) -> int:
+    stats = refine_scheduled_geometries(
+        docs_dir=Path(args.docs_dir),
+        state_dir=Path(args.state_dir),
+        xsd_path=Path(args.xsd) if args.xsd else None,
+        base_pages_url=args.base_pages_url,
+    )
+    print(json.dumps(stats, indent=2, ensure_ascii=False))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(
         level=logging.INFO,
@@ -335,6 +347,19 @@ def main(argv: list[str] | None = None) -> int:
         default="https://1cman.github.io/brescia-waze-cifs-feed",
     )
     p_ren.set_defaults(func=_cmd_render_preview)
+
+    p_ref = sub.add_parser(
+        "refine-geometries",
+        help="Idempotently refine scheduled event polylines (inset, densify, split oneway/loops)",
+    )
+    p_ref.add_argument("--docs-dir", default=str(DEFAULT_DOCS_DIR))
+    p_ref.add_argument("--state-dir", default=str(DEFAULT_STATE_DIR))
+    p_ref.add_argument("--xsd", default=str(DEFAULT_SCHEMA_PATH))
+    p_ref.add_argument(
+        "--base-pages-url",
+        default="https://1cman.github.io/brescia-waze-cifs-feed",
+    )
+    p_ref.set_defaults(func=_cmd_refine_geometries)
 
     args = parser.parse_args(argv)
     return int(args.func(args))

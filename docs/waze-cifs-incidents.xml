@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<incidents timestamp="2026-12-17T21:11:36+01:00">
+<incidents timestamp="2026-12-17T23:51:29+01:00">
   <incident id="BS-2026-9249-01">
     <creationtime>2026-12-17T16:11:16+01:00</creationtime>
     <updatetime>2026-12-17T16:11:16+01:00</updatetime>
@@ -44,12 +44,12 @@
   </incident>
   <incident id="BS-2026-9324-01">
     <creationtime>2026-12-17T16:23:36+01:00</creationtime>
-    <updatetime>2026-12-17T16:23:36+01:00</updatetime>
+    <updatetime>2026-12-17T23:51:26+01:00</updatetime>
     <type>HAZARD</type>
     <subtype>HAZARD_ON_ROAD_LANE_CLOSED</subtype>
     <description>Lavori - Ord. 9324/2026</description>
     <street>Via Gerolamo Rovetta</street>
-    <polyline>45.538537 10.234644 45.538901 10.233863</polyline>
+    <polyline>45.538592 10.234527 45.538746 10.234195 45.538901 10.233863</polyline>
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-21T09:00:00+01:00</starttime>
     <endtime>2026-12-21T18:00:00+01:00</endtime>
@@ -59,24 +59,24 @@
   </incident>
   <incident id="BS-2026-9371-02">
     <creationtime>2026-12-17T16:11:16+01:00</creationtime>
-    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
+    <updatetime>2026-12-17T23:51:26+01:00</updatetime>
     <type>HAZARD</type>
     <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
     <description>Lavori e de-pavimentazione - Ord. 9371/2</description>
     <street>Via Passo del Gavia</street>
-    <polyline>45.537410 10.193697 45.537484 10.193727 45.537830 10.193865 45.538332 10.194069 45.538399 10.194095 45.538454 10.194118</polyline>
+    <polyline>45.537540 10.193749 45.537830 10.193865 45.538077 10.193965 45.538324 10.194066</polyline>
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-21T08:00:00+01:00</starttime>
     <endtime>2027-07-28T23:59:59+02:00</endtime>
   </incident>
   <incident id="BS-2026-9371-03">
     <creationtime>2026-12-17T16:11:16+01:00</creationtime>
-    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
+    <updatetime>2026-12-17T23:51:26+01:00</updatetime>
     <type>HAZARD</type>
     <subtype>HAZARD_ON_ROAD_LANE_CLOSED</subtype>
     <description>Senso unico - Ord. 9371/2026</description>
     <street>Via Divisione Acqui</street>
-    <polyline>45.537727 10.192332 45.537709 10.192362 45.537684 10.192413 45.537659 10.192525 45.537410 10.193697 45.537216 10.194609</polyline>
+    <polyline>45.537665 10.192500 45.537659 10.192525 45.537576 10.192916 45.537493 10.193306 45.537410 10.193697 45.537313 10.194153 45.537216 10.194609</polyline>
     <direction>ONE_DIRECTION</direction>
     <starttime>2026-12-21T08:00:00+01:00</starttime>
     <endtime>2027-07-28T23:59:59+02:00</endtime>

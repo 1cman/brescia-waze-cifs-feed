@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections import deque
+from collections import Counter, deque
 from dataclasses import dataclass, field
 import difflib
 import json
@@ -19,9 +19,14 @@ import urllib.request
 from brescia_waze.config import (
     BRESCIA_BBOX,
     DEFAULT_EXPAND_MIN_METERS,
+    ENDPOINT_INSET_METERS,
+    LOOP_SPLIT_MAX_GAP_METERS,
+    LOOP_SPLIT_MIN_METERS,
+    MAX_POLYLINE_HOP_METERS,
     MAX_POLYLINE_METERS,
     MIN_POLYLINE_METERS,
     NOMINATIM_ENDPOINT,
+    ONEWAY_BRIDGE_MAX_METERS,
     OVERPASS_ENDPOINTS,
     USER_AGENT,
 )
@@ -514,6 +519,204 @@ def split_polyline_max_length(
             chunks.append(sub)
         pos = nxt
     return chunks or [list(coords)]
+
+
+def inset_polyline_endpoints(
+    coords: list[tuple[float, float]],
+    inset_meters: float = ENDPOINT_INSET_METERS,
+    min_remaining_meters: float = MIN_POLYLINE_METERS,
+    *,
+    inset_start: bool = True,
+    inset_end: bool = True,
+) -> list[tuple[float, float]]:
+    """Trim polyline endpoints inward from intersection/name-change nodes while keeping >= min_remaining_meters."""
+    total = polyline_length_meters(coords)
+    sides = (1 if inset_start else 0) + (1 if inset_end else 0)
+    if len(coords) < 2 or total <= min_remaining_meters or sides == 0:
+        return list(coords)
+    eff = min(inset_meters, total * 0.15, (total - min_remaining_meters) / sides)
+    if eff < 1.0:
+        return list(coords)
+    lo = eff if inset_start else 0.0
+    hi = (total - eff) if inset_end else total
+    return slice_polyline_by_distance(coords, lo, hi)
+
+
+def densify_polyline(
+    coords: list[tuple[float, float]],
+    max_hop_meters: float = MAX_POLYLINE_HOP_METERS,
+) -> list[tuple[float, float]]:
+    """Insert linearly interpolated vertices on hops longer than max_hop_meters."""
+    if len(coords) < 2 or max_hop_meters <= 0:
+        return list(coords)
+    out: list[tuple[float, float]] = [coords[0]]
+    for i in range(len(coords) - 1):
+        a, b = coords[i], coords[i + 1]
+        d = haversine_meters(a[0], a[1], b[0], b[1])
+        if d > max_hop_meters:
+            steps = math.ceil(d / max_hop_meters)
+            for k in range(1, steps):
+                t = k / steps
+                out.append((a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
+        out.append(b)
+    return out
+
+
+def _split_closed_loop_polyline(
+    coords: list[tuple[float, float]],
+    min_loop_len: float = LOOP_SPLIT_MIN_METERS,
+    max_endpoint_gap: float = LOOP_SPLIT_MAX_GAP_METERS,
+) -> list[list[tuple[float, float]]]:
+    """Split near-closed loop polylines into two open halves to avoid Waze start/end snapping confusion."""
+    if len(coords) < 2:
+        return [list(coords)]
+    total = polyline_length_meters(coords)
+    se = haversine_meters(coords[0][0], coords[0][1], coords[-1][0], coords[-1][1])
+    if total >= min_loop_len and se <= max_endpoint_gap:
+        mid = total / 2.0
+        return [
+            slice_polyline_by_distance(coords, 0.0, mid),
+            slice_polyline_by_distance(coords, mid, total),
+        ]
+    return [list(coords)]
+
+
+def _boundary_endpoint_coords(ways: list[OsmWay]) -> list[tuple[float, float]]:
+    """Return coordinates of external road endpoints or oneway/two-way transition nodes."""
+    deg: Counter[int] = Counter()
+    ow_by_node: dict[int, set[bool]] = {}
+    coord_by_node: dict[int, tuple[float, float]] = {}
+    for w in ways:
+        if not w.node_ids or not w.coords:
+            continue
+        for nid, pt in ((w.node_ids[0], w.coords[0]), (w.node_ids[-1], w.coords[-1])):
+            deg[nid] += 1
+            coord_by_node[nid] = pt
+            ow_by_node.setdefault(nid, set()).add(w.is_oneway)
+    return [
+        coord_by_node[nid]
+        for nid, cnt in deg.items()
+        if cnt == 1 or len(ow_by_node[nid]) > 1
+    ]
+
+
+def _near_any_point(
+    pt: tuple[float, float], refs: list[tuple[float, float]], tol_m: float = 5.0
+) -> bool:
+    return any(haversine_meters(pt[0], pt[1], r[0], r[1]) <= tol_m for r in refs)
+
+
+def _split_chain_by_oneway(
+    chain: list[OsmWay], default_direction: DirectionType
+) -> list[tuple[list[tuple[float, float]], DirectionType]]:
+    """Split a stitched way chain into homogeneous oneway/two-way runs, bridging short two-way stubs."""
+    if not chain:
+        return []
+    runs: list[list[Any]] = []
+    for w in chain:
+        if runs and runs[-1][0] == w.is_oneway:
+            runs[-1][1].append(w)
+        else:
+            runs.append([w.is_oneway, [w]])
+
+    merged: list[list[Any]] = []
+    for i, (is_ow, ws) in enumerate(runs):
+        rlen = polyline_length_meters(_chain_coords(ws))
+        if (
+            not is_ow
+            and rlen < ONEWAY_BRIDGE_MAX_METERS
+            and merged
+            and merged[-1][0] is True
+            and i + 1 < len(runs)
+            and runs[i + 1][0] is True
+        ):
+            merged[-1][1].extend(ws)
+            continue
+        if merged and merged[-1][0] == is_ow:
+            merged[-1][1].extend(ws)
+        else:
+            merged.append([is_ow, list(ws)])
+
+    out: list[tuple[list[tuple[float, float]], DirectionType]] = []
+    for is_ow, ws in merged:
+        c = _chain_coords(ws)
+        if polyline_length_meters(c) >= MIN_POLYLINE_METERS:
+            out.append((c, "ONE_DIRECTION" if is_ow else default_direction))
+    if out:
+        return out
+    fallback_dir: DirectionType = (
+        "ONE_DIRECTION" if all(w.is_oneway for w in chain) else default_direction
+    )
+    return [(_chain_coords(chain), fallback_dir)]
+
+
+def _split_coords_by_oneway(
+    coords: list[tuple[float, float]],
+    ways: list[OsmWay],
+    default_direction: DirectionType,
+) -> list[tuple[list[tuple[float, float]], DirectionType]]:
+    """Split an arbitrary street coordinate sequence into homogeneous oneway/two-way runs."""
+    if len(coords) < 2 or not ways:
+        return [(list(coords), default_direction)]
+    nways = [_normalize_way_direction(w) for w in ways]
+    hop_info: list[tuple[bool, float]] = []
+    for i in range(len(coords) - 1):
+        a, b = coords[i], coords[i + 1]
+        mid = ((a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0)
+        best_w: Optional[OsmWay] = None
+        best_err = 25.0
+        for w in nways:
+            _, proj = project_point_onto_polyline(mid, w.coords)
+            err = haversine_meters(mid[0], mid[1], proj[0], proj[1])
+            if err < best_err:
+                best_err = err
+                best_w = w
+        is_ow = (
+            bool(best_w.is_oneway)
+            if best_w is not None
+            else (default_direction == "ONE_DIRECTION")
+        )
+        aligned = 0.0
+        if best_w is not None and best_w.is_oneway:
+            da, _ = project_point_onto_polyline(a, best_w.coords)
+            db, _ = project_point_onto_polyline(b, best_w.coords)
+            aligned = db - da
+        hop_info.append((is_ow, aligned))
+
+    runs: list[list[Any]] = []
+    for i, (is_ow, aligned) in enumerate(hop_info):
+        if runs and runs[-1][0] == is_ow:
+            runs[-1][1].append(coords[i + 1])
+            runs[-1][2] += aligned
+        else:
+            runs.append([is_ow, [coords[i], coords[i + 1]], aligned])
+
+    merged: list[list[Any]] = []
+    for i, (is_ow, pts, align_sum) in enumerate(runs):
+        rlen = polyline_length_meters(pts)
+        if (
+            not is_ow
+            and rlen < ONEWAY_BRIDGE_MAX_METERS
+            and merged
+            and merged[-1][0] is True
+            and i + 1 < len(runs)
+            and runs[i + 1][0] is True
+        ):
+            merged[-1][1].extend(pts[1:])
+            continue
+        if merged and merged[-1][0] == is_ow:
+            merged[-1][1].extend(pts[1:])
+            merged[-1][2] += align_sum
+        else:
+            merged.append([is_ow, list(pts), align_sum])
+
+    out: list[tuple[list[tuple[float, float]], DirectionType]] = []
+    for is_ow, pts, align_sum in merged:
+        if polyline_length_meters(pts) >= MIN_POLYLINE_METERS:
+            if is_ow and align_sum < 0:
+                pts = list(reversed(pts))
+            out.append((pts, "ONE_DIRECTION" if is_ow else default_direction))
+    return out or [(list(coords), default_direction)]
 
 
 def _normalize_way_direction(way: OsmWay) -> OsmWay:
@@ -1597,18 +1800,17 @@ class BresciaOsmIndex:
                 if best_comp is not None:
                     active_ways = best_comp
 
-        has_oneway = all(w.is_oneway for w in active_ways)
-        direction: DirectionType = "ONE_DIRECTION" if has_oneway else measure.direction_hint
-
         chain = _stitch_ways_longest_chain(active_ways)
         full_coords = _chain_coords(chain)
         if len(full_coords) < 2:
             return [], 0.0, f"Geometria OSM insufficiente per {canonical_name}"
 
+        has_oneway = all(w.is_oneway for w in active_ways)
         full_len = polyline_length_meters(full_coords)
         coords_to_use: Optional[list[tuple[float, float]]] = None
         geo_confidence = 0.0
         note = ""
+        used_whole_street = False
 
         if measure.from_landmark and measure.to_landmark:
             if n1 is not None and n2 is not None and n1 != n2:
@@ -1641,6 +1843,7 @@ class BresciaOsmIndex:
                 coords_to_use = full_coords
                 geo_confidence = 0.78
                 note = "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)"
+                used_whole_street = True
             elif not has_landmarks and full_len > 1200.0:
                 return (
                     [],
@@ -1665,31 +1868,72 @@ class BresciaOsmIndex:
             if seg_len < MIN_POLYLINE_METERS:
                 return [], 0.40, f"Polilinea troppo corta ({seg_len:.1f} m < 30 m) per {canonical_name}"
 
-        # Split if > 20 km
-        chunks = split_polyline_max_length(coords_to_use, max_len=MAX_POLYLINE_METERS - 1000.0)
-        resolved: list[ResolvedSegment] = []
-        for chunk in chunks:
-            clen = polyline_length_meters(chunk)
-            if clen < MIN_POLYLINE_METERS:
-                continue
-            if self.boundary is not None and not self.boundary.contains_way(chunk):
-                logger.warning("Dropping out-of-boundary segment for %s", canonical_name)
-                continue
-            resolved.append(
-                ResolvedSegment(
-                    street_name=canonical_name,
-                    polyline=format_polyline(chunk),
-                    coords=chunk,
-                    direction=direction,
-                    length_meters=clen,
-                )
+        if used_whole_street:
+            raw_runs = _split_chain_by_oneway(chain, measure.direction_hint)
+        else:
+            raw_runs = _split_coords_by_oneway(
+                coords_to_use, active_ways, measure.direction_hint
             )
+
+        resolved: list[ResolvedSegment] = []
+        for run_coords, run_dir in raw_runs:
+            for lpart in _split_closed_loop_polyline(run_coords):
+                chunks = split_polyline_max_length(
+                    lpart, max_len=MAX_POLYLINE_METERS - 1000.0
+                )
+                for chunk in chunks:
+                    chunk = inset_polyline_endpoints(chunk)
+                    chunk = densify_polyline(chunk)
+                    clen = polyline_length_meters(chunk)
+                    if clen < MIN_POLYLINE_METERS:
+                        continue
+                    if self.boundary is not None and not self.boundary.contains_way(chunk):
+                        logger.warning("Dropping out-of-boundary segment for %s", canonical_name)
+                        continue
+                    resolved.append(
+                        ResolvedSegment(
+                            street_name=canonical_name,
+                            polyline=format_polyline(chunk),
+                            coords=chunk,
+                            direction=run_dir,
+                            length_meters=clen,
+                        )
+                    )
 
         if not resolved:
             return [], 0.40, f"Nessun segmento valido prodotto per {canonical_name}"
 
         final_conf = round(min(measure.confidence, geo_confidence), 3)
         return resolved, final_conf, note
+
+    def refine_event_polyline(
+        self,
+        street_name: str,
+        coords: list[tuple[float, float]],
+        default_direction: DirectionType,
+    ) -> list[tuple[list[tuple[float, float]], DirectionType]]:
+        """Refine an existing event polyline (split oneway/loops, inset boundary endpoints, densify)."""
+        _, ways = self.find_street_ways(street_name)
+        if not ways or len(coords) < 2:
+            return [(densify_polyline(coords), default_direction)]
+
+        brefs = _boundary_endpoint_coords(ways)
+        runs = _split_coords_by_oneway(coords, ways, default_direction)
+        refined: list[tuple[list[tuple[float, float]], DirectionType]] = []
+        for rc, rd in runs:
+            subparts = _split_closed_loop_polyline(rc)
+            for sp in subparts:
+                in_s = _near_any_point(sp[0], brefs) or len(subparts) > 1 or len(runs) > 1
+                in_e = _near_any_point(sp[-1], brefs) or len(subparts) > 1 or len(runs) > 1
+                sp = inset_polyline_endpoints(sp, inset_start=in_s, inset_end=in_e)
+                sp = densify_polyline(sp)
+                if polyline_length_meters(sp) < MIN_POLYLINE_METERS:
+                    continue
+                if self.boundary is not None and not self.boundary.contains_way(sp):
+                    continue
+                refined.append((sp, rd))
+
+        return refined or [(densify_polyline(coords), default_direction)]
 
 
 def _parse_overpass_elements(data: dict[str, Any]) -> list[OsmWay]:
