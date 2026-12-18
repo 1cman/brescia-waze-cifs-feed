@@ -1,28 +1,49 @@
 {
-  "timestamp": "2026-12-18T12:21:22+01:00",
+  "timestamp": "2026-12-18T15:05:02+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
   "gemini_enabled": false,
-  "fetched_candidates": 22,
-  "newly_analyzed": 0,
-  "relevant_acts": 0,
-  "accepted_events": 33,
+  "fetched_candidates": 17,
+  "newly_analyzed": 2,
+  "relevant_acts": 1,
+  "accepted_events": 41,
   "review_needed_count": 0,
-  "closures_count": 26,
+  "closures_count": 34,
   "incidents_count": 7,
   "gemini_model": "Antigravity Agent (Flash)",
   "gemini_calls_succeeded": 0,
   "gemini_calls_failed": 0,
   "gemini_last_error": null,
-  "osm_ways_loaded": 0,
-  "osm_streets_indexed": 0,
-  "osm_boundary_loaded": false,
-  "osm_cache_hits": 0,
-  "osm_overpass_ways": 0,
+  "osm_ways_loaded": 673,
+  "osm_streets_indexed": 115,
+  "osm_boundary_loaded": true,
+  "osm_cache_hits": 669,
+  "osm_overpass_ways": 4,
   "osm_nominatim_ways": 0,
   "osm_errors": [],
+  "waze_geocoder_enabled": false,
+  "waze_api_calls": 0,
+  "waze_cache_hits": 0,
+  "waze_alignments_applied": 0,
+  "waze_errors": [],
   "albo_probe_summary": [
+    {
+      "source_id": "2870105",
+      "act": "9442/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI IN VIA TRIESTE N",
+      "attachments_count": 1,
+      "pdf_chars": 4119
+    },
+    {
+      "source_id": "2870011",
+      "act": "9441/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DEL C",
+      "attachments_count": 1,
+      "pdf_chars": 10527
+    },
     {
       "source_id": "2869053",
       "act": "9412/2026",
@@ -46,27 +67,6 @@
       "title": "REVOCA ORDINANZA PROT. N.0507433/2026 DEL 16/12/2026. ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI T",
       "attachments_count": 1,
       "pdf_chars": 903
-    },
-    {
-      "source_id": "2866069",
-      "act": "9383/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA PANORAMICA - PROVVEDIMENTI LIMITATIVI AL TRAFF",
-      "attachments_count": 1,
-      "pdf_chars": 906
-    },
-    {
-      "source_id": "2866065",
-      "act": "9381/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA F.LLI UGONI - PROVVEDIMENTI LIMITATIVI ALLA SO",
-      "attachments_count": 1,
-      "pdf_chars": 917
     }
-  ],
-  "waze_geocoder_enabled": true,
-  "waze_api_calls": 0,
-  "waze_cache_hits": 58,
-  "waze_alignments_applied": 0,
-  "waze_errors": []
+  ]
 }

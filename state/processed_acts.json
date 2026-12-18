@@ -264,6 +264,22 @@
       "status": "ignored",
       "note": "Determinazione dirigenziale contabile per quantificazione e impegno di spesa dell'indennità di civico ristoro a Brescia Trasporti S.p.A. per il 2026; non modifica la viabilità.",
       "updated_at": "2026-12-17T20:53:51+01:00"
+    },
+    "2870105": {
+      "act_number": "9442",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI IN VIA TRIESTE NELL’AMBITO DEL CORTOMETRAGGIO “IL PROBLEMA DEI POSTEGGI” DEL 23.12.2026",
+      "status": "ignored",
+      "note": "Solo divieto di sosta con rimozione forzata su Via Trieste (civ. 8 – Via Paganora) e autorizzazioni in deroga ZTL/sosta per veicoli dell'organizzazione; nessuna chiusura o limitazione al transito veicolare.",
+      "updated_at": "2026-12-18T15:05:26+01:00"
+    },
+    "2870011": {
+      "act_number": "9441",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DEL CORTEO “CONTRO IL CARO VITA, LA REPRESSIONE E IL RIARMO” DEL 19.12.2026",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-18T15:05:26+01:00"
     }
   }
 }
