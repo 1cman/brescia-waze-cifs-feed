@@ -193,6 +193,41 @@
         }
       ]
     },
+    "45.536116,10.231910": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 1.14340026365868
+        },
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 14.970709564416739
+        },
+        {
+          "names": [
+            "Via Fratelli Lechi"
+          ],
+          "distance": 17.328071518289345
+        },
+        {
+          "names": [
+            "Viale Venezia"
+          ],
+          "distance": 17.328071518363156
+        },
+        {
+          "names": [
+            "Viale Venezia"
+          ],
+          "distance": 19.156588385806234
+        }
+      ]
+    },
     "45.536259,10.232036": {
       "radius": 50.0,
       "result": [
@@ -225,6 +260,41 @@
             "Viale Venezia"
           ],
           "distance": 16.118369575566145
+        }
+      ]
+    },
+    "45.536270,10.231844": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 0.2410677783051142
+        },
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 14.103866037092294
+        },
+        {
+          "names": [
+            "Parcheggio Piazzale Arnaldo"
+          ],
+          "distance": 17.013018451117134
+        },
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 17.013018451117134
+        },
+        {
+          "names": [
+            "Parcheggio Piazzale Arnaldo"
+          ],
+          "distance": 17.013018451117134
         }
       ]
     },
@@ -741,6 +811,41 @@
         }
       ]
     },
+    "45.537283,10.229616": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 1.2462158313841682
+        },
+        {
+          "names": [
+            "Via Orientale"
+          ],
+          "distance": 20.502494565097937
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 20.659594363617018
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 39.514448136537155
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 39.52854875787221
+        }
+      ]
+    },
     "45.537540,10.193749": {
       "radius": 50.0,
       "result": [
@@ -846,6 +951,41 @@
         }
       ]
     },
+    "45.537680,10.229647": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 2.311928731475119
+        },
+        {
+          "names": [
+            "Via Alberto Mario"
+          ],
+          "distance": 10.858624786673804
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 10.858624786673804
+        },
+        {
+          "names": [
+            "Via Alberto Mario"
+          ],
+          "distance": 37.44489491790114
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 38.547547140631174
+        }
+      ]
+    },
     "45.537724,10.222541": {
       "radius": 50.0,
       "result": [
@@ -878,6 +1018,41 @@
             "Via Fratelli Lombardi"
           ],
           "distance": 31.19859251783705
+        }
+      ]
+    },
+    "45.537900,10.229666": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 2.6503318876430177
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 11.757935629973291
+        },
+        {
+          "names": [
+            "Via Alberto Mario"
+          ],
+          "distance": 11.757935629973291
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 39.070332067068136
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 39.129949808978104
         }
       ]
     },
@@ -959,6 +1134,41 @@
             "Vicolo Settentrionale"
           ],
           "distance": 17.16970831695649
+        }
+      ]
+    },
+    "45.538514,10.229542": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 2.004723603300886
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 15.640290822719402
+        },
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 15.66414636917008
+        },
+        {
+          "names": [
+            "Vicolo Settentrionale"
+          ],
+          "distance": 17.983442299434564
+        },
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 22.496140599129987
         }
       ]
     },

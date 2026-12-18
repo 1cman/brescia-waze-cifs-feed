@@ -769,6 +769,109 @@ class TestOsmSnapper(unittest.TestCase):
                 80.0,
             )
 
+    def test_opposing_oneway_junction_splits_and_reverses_diverging_leg(self) -> None:
+        # Shared node 595839072 diverges south (way 586583416) and north+west (way 127934502 + 1543174694)
+        ways = [
+            OsmWay(
+                way_id=586583416,
+                name="Piazza Tebaldo Brusato",
+                highway="residential",
+                node_ids=[595839072, 3253432844, 595839068],
+                coords=[
+                    (45.537765, 10.229654),
+                    (45.537752, 10.229653),
+                    (45.537063, 10.229598),
+                ],
+                oneway="yes",
+            ),
+            OsmWay(
+                way_id=127934502,
+                name="Piazza Tebaldo Brusato",
+                highway="residential",
+                node_ids=[595839072, 595838816],
+                coords=[
+                    (45.537765, 10.229654),
+                    (45.538502, 10.229717),
+                ],
+                oneway="yes",
+            ),
+            OsmWay(
+                way_id=1543174694,
+                name="Piazza Tebaldo Brusato",
+                highway="residential",
+                node_ids=[595838816, 595838818, 595838815],
+                coords=[
+                    (45.538502, 10.229717),
+                    (45.538515, 10.229432),
+                    (45.538531, 10.229147),
+                ],
+                oneway="yes",
+            ),
+        ]
+        idx = BresciaOsmIndex.from_ways(ways, allow_network_geocode=False)
+        old_p1 = [
+            (45.537198, 10.229609),
+            (45.537475, 10.229631),
+            (45.537752, 10.229653),
+            (45.537765, 10.229654),
+            (45.538134, 10.229686),
+            (45.538502, 10.229717),
+            (45.538528, 10.229350),
+        ]
+        segs = idx.refine_event_polyline("Piazza Tebaldo Brusato", old_p1, "ONE_DIRECTION")
+        self.assertEqual(len(segs), 2)
+        for seg in segs:
+            self.assertEqual(seg.direction, "ONE_DIRECTION")
+            self.assertGreaterEqual(seg.length_meters, 30.0)
+
+        south_seg, north_seg = segs[0], segs[1]
+        self.assertGreater(south_seg.coords[0][0], south_seg.coords[-1][0])
+        self.assertLess(north_seg.coords[0][0], north_seg.coords[1][0])
+
+    def test_refresh_street_from_osm_api_updates_reversed_way_in_place(self) -> None:
+        old_way = OsmWay(
+            way_id=586583416,
+            name="Piazza Tebaldo Brusato",
+            highway="residential",
+            node_ids=[595839068, 595839072],
+            coords=[(45.537063, 10.229598), (45.537765, 10.229654)],
+            oneway="yes",
+        )
+        idx = BresciaOsmIndex.from_ways([old_way], allow_network_geocode=False)
+
+        def fake_http(url: str, timeout: float) -> dict:
+            if "ways.json" in url:
+                return {
+                    "elements": [
+                        {
+                            "type": "way",
+                            "id": 586583416,
+                            "nodes": [595839072, 3253432844, 595839068],
+                            "tags": {
+                                "name": "Piazza Tebaldo Brusato",
+                                "highway": "residential",
+                                "oneway": "yes",
+                            },
+                        }
+                    ]
+                }
+            return {
+                "elements": [
+                    {"type": "node", "id": 595839072, "lat": 45.537765, "lon": 10.229654},
+                    {"type": "node", "id": 3253432844, "lat": 45.537752, "lon": 10.229653},
+                    {"type": "node", "id": 595839068, "lat": 45.537063, "lon": 10.229598},
+                ]
+            }
+
+        refreshed = idx.refresh_street_from_osm_api(
+            "Piazza Tebaldo Brusato", http_get_json=fake_http
+        )
+        self.assertEqual(refreshed, 1)
+        _, ways = idx.find_street_ways("Piazza Tebaldo Brusato")
+        self.assertEqual(len(ways), 1)
+        self.assertEqual(ways[0].node_ids, [595839072, 3253432844, 595839068])
+        self.assertGreater(ways[0].coords[0][0], ways[0].coords[-1][0])
+
 
 if __name__ == "__main__":
     unittest.main()

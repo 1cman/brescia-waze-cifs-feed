@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-18T01:21:46+01:00",
+  "timestamp": "2026-12-18T12:21:22+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
@@ -7,9 +7,9 @@
   "fetched_candidates": 22,
   "newly_analyzed": 0,
   "relevant_acts": 0,
-  "accepted_events": 32,
+  "accepted_events": 33,
   "review_needed_count": 0,
-  "closures_count": 25,
+  "closures_count": 26,
   "incidents_count": 7,
   "gemini_model": "Antigravity Agent (Flash)",
   "gemini_calls_succeeded": 0,
@@ -66,7 +66,7 @@
   ],
   "waze_geocoder_enabled": true,
   "waze_api_calls": 0,
-  "waze_cache_hits": 56,
+  "waze_cache_hits": 58,
   "waze_alignments_applied": 0,
   "waze_errors": []
 }

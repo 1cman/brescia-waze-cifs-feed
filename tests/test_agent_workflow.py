@@ -1117,6 +1117,139 @@ class TestAgentWorkflow(unittest.TestCase):
             self.assertFalse(ref_stats["waze_geocoder_enabled"])
             self.assertEqual(ref_stats["waze_api_calls"], 0)
 
+    def test_refine_scheduled_geometries_split_preserves_existing_sibling_part_and_is_idempotent(
+        self,
+    ) -> None:
+        now_dt = datetime(2026, 12, 18, 10, 0, tzinfo=ROME)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            state_dir = tmp_path / "state"
+            docs_dir = tmp_path / "docs"
+
+            idx = BresciaOsmIndex.from_ways(
+                [
+                    OsmWay(
+                        way_id=586583416,
+                        name="Piazza Tebaldo Brusato",
+                        highway="residential",
+                        node_ids=[595839072, 3253432844, 595839068],
+                        coords=[
+                            (45.537765, 10.229654),
+                            (45.537752, 10.229653),
+                            (45.537063, 10.229598),
+                        ],
+                        oneway="yes",
+                    ),
+                    OsmWay(
+                        way_id=127934502,
+                        name="Piazza Tebaldo Brusato",
+                        highway="residential",
+                        node_ids=[595839072, 595838816],
+                        coords=[(45.537765, 10.229654), (45.538502, 10.229717)],
+                        oneway="yes",
+                    ),
+                    OsmWay(
+                        way_id=1543174694,
+                        name="Piazza Tebaldo Brusato",
+                        highway="residential",
+                        node_ids=[595838816, 595838815],
+                        coords=[(45.538502, 10.229717), (45.538531, 10.229147)],
+                        oneway="yes",
+                    ),
+                    OsmWay(
+                        way_id=46629058,
+                        name="Piazza Tebaldo Brusato",
+                        highway="residential",
+                        node_ids=[595838815, 587297007, 3253432815, 3253432812],
+                        coords=[
+                            (45.538531, 10.229147),
+                            (45.537860, 10.229109),
+                            (45.537130, 10.229068),
+                            (45.536990, 10.229060),
+                        ],
+                        oneway="yes",
+                    ),
+                ],
+                allow_network_geocode=False,
+            )
+
+            mgr = StateManager(state_dir)
+            p2_poly = (
+                "45.538405 10.229144 45.538229 10.229140 45.537860 10.229109 "
+                "45.537532 10.229090 45.537164 10.229070 45.537133 10.229068"
+            )
+            mgr.events["BS-2026-9260-04-P1"] = CifsEvent(
+                id="BS-2026-9260-04-P1",
+                source_id="2861353",
+                act_number="9260",
+                source_url="https://albopretorio.comune.brescia.it/",
+                creationtime="2026-12-17T10:00:00+01:00",
+                updatetime="2026-12-17T10:00:00+01:00",
+                description="Sfilata - Ord. 9260/2026",
+                type="ROAD_CLOSED",
+                subtype="ROAD_CLOSED_EVENT",
+                street="Piazza Tebaldo Brusato",
+                polyline=(
+                    "45.537198 10.229609 45.537475 10.229631 45.537752 10.229653 "
+                    "45.537765 10.229654 45.538134 10.229686 45.538502 10.229717 "
+                    "45.538528 10.229350"
+                ),
+                direction="ONE_DIRECTION",
+                starttime="2026-12-20T15:00:00+01:00",
+                endtime="2026-12-20T19:00:00+01:00",
+                status="scheduled",
+            )
+            mgr.events["BS-2026-9260-04-P2"] = CifsEvent(
+                id="BS-2026-9260-04-P2",
+                source_id="2861353",
+                act_number="9260",
+                source_url="https://albopretorio.comune.brescia.it/",
+                creationtime="2026-12-17T10:00:00+01:00",
+                updatetime="2026-12-17T10:00:00+01:00",
+                description="Sfilata - Ord. 9260/2026",
+                type="ROAD_CLOSED",
+                subtype="ROAD_CLOSED_EVENT",
+                street="Piazza Tebaldo Brusato",
+                polyline=p2_poly,
+                direction="ONE_DIRECTION",
+                starttime="2026-12-20T15:00:00+01:00",
+                endtime="2026-12-20T19:00:00+01:00",
+                status="scheduled",
+            )
+            mgr.save()
+
+            res1 = refine_scheduled_geometries(
+                docs_dir=docs_dir,
+                state_dir=state_dir,
+                xsd_path=None,
+                osm_index_override=idx,
+                use_waze_geocoder=False,
+                now=now_dt,
+            )
+            self.assertEqual(res1["split_events"], 1)
+            self.assertEqual(res1["accepted_events"], 3)
+
+            reloaded = StateManager(state_dir)
+            self.assertEqual(
+                sorted(reloaded.events.keys()),
+                ["BS-2026-9260-04-P1", "BS-2026-9260-04-P2", "BS-2026-9260-04-P3"],
+            )
+            self.assertEqual(reloaded.events["BS-2026-9260-04-P2"].polyline, p2_poly)
+            p1_pts = parse_polyline_coords(reloaded.events["BS-2026-9260-04-P1"].polyline)
+            self.assertGreater(p1_pts[0][0], p1_pts[-1][0])  # southbound
+
+            res2 = refine_scheduled_geometries(
+                docs_dir=docs_dir,
+                state_dir=state_dir,
+                xsd_path=None,
+                osm_index_override=idx,
+                use_waze_geocoder=False,
+                now=now_dt,
+            )
+            self.assertEqual(res2["updated_events"], 0)
+            self.assertEqual(res2["split_events"], 0)
+            self.assertEqual(res2["accepted_events"], 3)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -271,6 +271,7 @@ def _cmd_refine_geometries(args: argparse.Namespace) -> int:
         xsd_path=Path(args.xsd) if args.xsd else None,
         base_pages_url=args.base_pages_url,
         use_waze_geocoder=not bool(args.no_waze_geocode),
+        refresh_osm_streets=args.refresh_osm_street,
     )
     print(json.dumps(stats, indent=2, ensure_ascii=False))
     return 0
@@ -392,6 +393,12 @@ def main(argv: list[str] | None = None) -> int:
         default="https://1cman.github.io/brescia-waze-cifs-feed",
     )
     p_ref.add_argument("--no-waze-geocode", action="store_true")
+    p_ref.add_argument(
+        "--refresh-osm-street",
+        action="append",
+        default=None,
+        help="Refresh specified street(s) from live OSM API v0.6 before refining",
+    )
     p_ref.set_defaults(func=_cmd_refine_geometries)
 
     p_waze = sub.add_parser(

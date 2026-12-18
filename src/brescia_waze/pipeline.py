@@ -606,6 +606,7 @@ def refine_scheduled_geometries(
     osm_index_override: Optional[BresciaOsmIndex] = None,
     waze_geocoder_override: Optional[WazeReverseGeocoder] = None,
     use_waze_geocoder: bool = True,
+    refresh_osm_streets: Optional[list[str]] = None,
     now: Optional[datetime] = None,
 ) -> dict:
     """Idempotently refine scheduled event polylines (inset, densify, split oneway/loops, Waze align) without touching active events."""
@@ -615,12 +616,18 @@ def refine_scheduled_geometries(
     state_mgr = StateManager(state_dir)
     state_mgr.refresh_and_prune(now=now_dt)
 
+    osm_cache_path = state_dir / "osm_cache.json"
     if osm_index_override is not None:
         osm_index = osm_index_override
     else:
         boundary = BresciaBoundary.load_cache(state_dir / "brescia_boundary.json")
         osm_index = BresciaOsmIndex(allow_network_geocode=False, boundary=boundary)
-        osm_index.load_cache(state_dir / "osm_cache.json")
+        osm_index.load_cache(osm_cache_path)
+
+    osm_refreshed_ways = 0
+    if refresh_osm_streets:
+        for st in refresh_osm_streets:
+            osm_refreshed_ways += osm_index.refresh_street_from_osm_api(st)
 
     waze_geocoder: Optional[WazeReverseGeocoder]
     if waze_geocoder_override is not None:
@@ -657,8 +664,17 @@ def refine_scheduled_geometries(
         else:
             base_id = re.sub(r"-P\d+$", "", eid)
             del state_mgr.events[eid]
-            for part_idx, part in enumerate(parts, start=1):
-                new_id = f"{base_id}-P{part_idx}"
+            existing_nums = {
+                int(m.group(1))
+                for k in state_mgr.events
+                if (m := re.fullmatch(re.escape(base_id) + r"-P(\d+)", k))
+            }
+            next_num = 1
+            for part in parts:
+                while next_num in existing_nums:
+                    next_num += 1
+                existing_nums.add(next_num)
+                new_id = f"{base_id}-P{next_num}"
                 state_mgr.events[new_id] = ev.model_copy(
                     update={
                         "id": new_id,
@@ -684,6 +700,8 @@ def refine_scheduled_geometries(
         )
 
     state_mgr.save()
+    if osm_index_override is None and refresh_osm_streets and osm_refreshed_ways > 0:
+        osm_index.save_cache(osm_cache_path)
     if waze_geocoder_override is None and waze_geocoder is not None:
         waze_geocoder.save_cache()
 
@@ -734,6 +752,7 @@ def refine_scheduled_geometries(
 
     return {
         "timestamp": now_iso,
+        "osm_refreshed_ways": osm_refreshed_ways,
         "updated_events": updated_events,
         "split_events": split_events,
         "accepted_events": len(active_events),

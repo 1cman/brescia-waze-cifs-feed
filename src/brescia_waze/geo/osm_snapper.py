@@ -10,8 +10,9 @@ import logging
 import math
 from pathlib import Path
 import re
+import socket
 import time
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 import unicodedata
 from urllib.parse import urlencode
 import urllib.request
@@ -582,21 +583,33 @@ def _split_closed_loop_polyline(
 
 
 def _boundary_endpoint_coords(ways: list[OsmWay]) -> list[tuple[float, float]]:
-    """Return coordinates of external road endpoints or oneway/two-way transition nodes."""
+    """Return coordinates of external road endpoints, oneway/two-way transitions, or opposing oneway junctions."""
     deg: Counter[int] = Counter()
+    ow_in: Counter[int] = Counter()
+    ow_out: Counter[int] = Counter()
     ow_by_node: dict[int, set[bool]] = {}
     coord_by_node: dict[int, tuple[float, float]] = {}
     for w in ways:
-        if not w.node_ids or not w.coords:
+        nw = _normalize_way_direction(w)
+        if not nw.node_ids or not nw.coords:
             continue
-        for nid, pt in ((w.node_ids[0], w.coords[0]), (w.node_ids[-1], w.coords[-1])):
-            deg[nid] += 1
-            coord_by_node[nid] = pt
-            ow_by_node.setdefault(nid, set()).add(w.is_oneway)
+        u, v = nw.node_ids[0], nw.node_ids[-1]
+        deg[u] += 1
+        deg[v] += 1
+        coord_by_node[u] = nw.coords[0]
+        coord_by_node[v] = nw.coords[-1]
+        ow_by_node.setdefault(u, set()).add(nw.is_oneway)
+        ow_by_node.setdefault(v, set()).add(nw.is_oneway)
+        if nw.is_oneway:
+            ow_out[u] += 1
+            ow_in[v] += 1
     return [
         coord_by_node[nid]
         for nid, cnt in deg.items()
-        if cnt == 1 or len(ow_by_node[nid]) > 1
+        if cnt == 1
+        or len(ow_by_node[nid]) > 1
+        or (ow_in[nid] == 0 and ow_out[nid] >= 2)
+        or (ow_out[nid] == 0 and ow_in[nid] >= 2)
     ]
 
 
@@ -655,7 +668,7 @@ def _split_coords_by_oneway(
     ways: list[OsmWay],
     default_direction: DirectionType,
 ) -> list[tuple[list[tuple[float, float]], DirectionType]]:
-    """Split an arbitrary street coordinate sequence into homogeneous oneway/two-way runs."""
+    """Split an arbitrary street coordinate sequence into homogeneous directional oneway/two-way runs."""
     if len(coords) < 2 or not ways:
         return [(list(coords), default_direction)]
     nways = [_normalize_way_direction(w) for w in ways]
@@ -683,37 +696,56 @@ def _split_coords_by_oneway(
             aligned = db - da
         hop_info.append((is_ow, aligned))
 
+    hop_keys: list[tuple[bool, int]] = []
+    for is_ow, aligned in hop_info:
+        if not is_ow:
+            hop_keys.append((False, 0))
+        elif abs(aligned) >= 0.5:
+            hop_keys.append((True, 1 if aligned > 0 else -1))
+        elif hop_keys and hop_keys[-1][0]:
+            hop_keys.append((True, hop_keys[-1][1]))
+        else:
+            hop_keys.append((True, 0))
+    for i in range(len(hop_keys) - 1, -1, -1):
+        if hop_keys[i] == (True, 0):
+            if i + 1 < len(hop_keys) and hop_keys[i + 1][0] and hop_keys[i + 1][1] != 0:
+                hop_keys[i] = hop_keys[i + 1]
+            else:
+                hop_keys[i] = (True, 1)
+
     runs: list[list[Any]] = []
-    for i, (is_ow, aligned) in enumerate(hop_info):
-        if runs and runs[-1][0] == is_ow:
+    for i, ((_, aligned), run_key) in enumerate(zip(hop_info, hop_keys)):
+        if runs and runs[-1][0] == run_key:
             runs[-1][1].append(coords[i + 1])
             runs[-1][2] += aligned
         else:
-            runs.append([is_ow, [coords[i], coords[i + 1]], aligned])
+            runs.append([run_key, [coords[i], coords[i + 1]], aligned])
 
     merged: list[list[Any]] = []
-    for i, (is_ow, pts, align_sum) in enumerate(runs):
+    for i, (run_key, pts, align_sum) in enumerate(runs):
         rlen = polyline_length_meters(pts)
+        is_ow = run_key[0]
         if (
             not is_ow
             and rlen < ONEWAY_BRIDGE_MAX_METERS
             and merged
-            and merged[-1][0] is True
+            and merged[-1][0][0] is True
             and i + 1 < len(runs)
-            and runs[i + 1][0] is True
+            and runs[i + 1][0] == merged[-1][0]
         ):
             merged[-1][1].extend(pts[1:])
+            merged[-1][2] += align_sum
             continue
-        if merged and merged[-1][0] == is_ow:
+        if merged and merged[-1][0] == run_key:
             merged[-1][1].extend(pts[1:])
             merged[-1][2] += align_sum
         else:
-            merged.append([is_ow, list(pts), align_sum])
+            merged.append([run_key, list(pts), align_sum])
 
     out: list[tuple[list[tuple[float, float]], DirectionType]] = []
-    for is_ow, pts, align_sum in merged:
+    for (is_ow, sign), pts, align_sum in merged:
         if polyline_length_meters(pts) >= MIN_POLYLINE_METERS:
-            if is_ow and align_sum < 0:
+            if is_ow and (sign < 0 or align_sum < 0):
                 pts = list(reversed(pts))
             out.append((pts, "ONE_DIRECTION" if is_ow else default_direction))
     return out or [(list(coords), default_direction)]
@@ -1336,6 +1368,103 @@ class BresciaOsmIndex:
         path.write_text(
             json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
+
+    def refresh_street_from_osm_api(
+        self,
+        street_name: str,
+        *,
+        http_get_json: Optional[Callable[[str, float], dict[str, Any]]] = None,
+    ) -> int:
+        """Refresh a cached street's ways directly from live OSM API v0.6."""
+        _, existing_ways = self.find_street_ways(street_name)
+        if not existing_ways:
+            return 0
+        target_ids = sorted({w.way_id for w in existing_ways})
+        target_id_set = set(target_ids)
+        fetcher = http_get_json or _get_json_ipv4_safe
+
+        try:
+            ways_url = (
+                "https://api.openstreetmap.org/api/0.6/ways.json?ways="
+                + ",".join(str(wid) for wid in target_ids)
+            )
+            ways_data = fetcher(ways_url, 20.0)
+        except Exception as exc:
+            logger.warning("OSM API ways refresh failed for %s: %s", street_name, exc)
+            self._record_network_error(f"OSM API ways error for {street_name}: {exc}")
+            return 0
+
+        way_elements = [
+            el
+            for el in (ways_data.get("elements") or [])
+            if isinstance(el, dict) and el.get("type") == "way" and el.get("nodes")
+        ]
+        if not way_elements:
+            return 0
+
+        needed_nids = sorted(
+            {int(n) for el in way_elements for n in (el.get("nodes") or [])}
+        )
+        node_coords: dict[int, tuple[float, float]] = {}
+        try:
+            for i in range(0, len(needed_nids), 400):
+                batch = needed_nids[i : i + 400]
+                nodes_url = (
+                    "https://api.openstreetmap.org/api/0.6/nodes.json?nodes="
+                    + ",".join(str(n) for n in batch)
+                )
+                nodes_data = fetcher(nodes_url, 20.0)
+                for el in nodes_data.get("elements") or []:
+                    if (
+                        isinstance(el, dict)
+                        and el.get("type") == "node"
+                        and "lat" in el
+                        and "lon" in el
+                    ):
+                        node_coords[int(el["id"])] = (float(el["lat"]), float(el["lon"]))
+        except Exception as exc:
+            logger.warning("OSM API nodes refresh failed for %s: %s", street_name, exc)
+            self._record_network_error(f"OSM API nodes error for {street_name}: {exc}")
+            return 0
+
+        fresh_ways: list[OsmWay] = []
+        for el in way_elements:
+            nids = [int(n) for n in (el.get("nodes") or [])]
+            if len(nids) < 2 or not all(n in node_coords for n in nids):
+                continue
+            coords = [node_coords[n] for n in nids]
+            tags = el.get("tags") or {}
+            way = OsmWay(
+                way_id=int(el["id"]),
+                name=str(tags.get("name", "") or "").strip(),
+                highway=str(tags.get("highway", "") or "").strip(),
+                node_ids=nids,
+                coords=coords,
+                oneway=tags.get("oneway"),
+                junction=tags.get("junction"),
+            )
+            if not way.name or not way.is_drivable:
+                continue
+            if self.boundary is not None and not self.boundary.contains_way(way.coords):
+                continue
+            fresh_ways.append(way)
+
+        if not fresh_ways:
+            logger.warning("No valid refreshed OSM ways decoded for %s", street_name)
+            return 0
+
+        for key in list(self.ways_by_norm_name.keys()):
+            remaining = [
+                w for w in self.ways_by_norm_name[key] if w.way_id not in target_id_set
+            ]
+            if remaining:
+                self.ways_by_norm_name[key] = remaining
+            else:
+                del self.ways_by_norm_name[key]
+
+        self.add_ways(fresh_ways)
+        logger.info("Refreshed %d live OSM ways for %s", len(fresh_ways), street_name)
+        return len(fresh_ways)
 
     @classmethod
     def load_streets_from_overpass(
@@ -2028,26 +2157,103 @@ def _query_overpass_with_mirrors(query: str) -> Optional[dict[str, Any]]:
     return None
 
 
+def _get_json_ipv4_safe(url: str, timeout: float = 20.0) -> dict[str, Any]:
+    """Fetch JSON via GET, retrying over AF_INET if IPv6 returns Network is unreachable."""
+    if requests is not None:
+        for prefer_ipv4 in (False, True):
+            prev_gai = None
+            patched = False
+            if prefer_ipv4:
+                try:
+                    import urllib3.util.connection as urllib3_cn
+
+                    prev_gai = urllib3_cn.allowed_gai_family
+                    urllib3_cn.allowed_gai_family = lambda: socket.AF_INET
+                    patched = True
+                except Exception:  # pragma: no cover - optional urllib3 internals
+                    patched = False
+            try:
+                resp = requests.get(
+                    url,
+                    headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+                    timeout=timeout,
+                )
+                resp.raise_for_status()
+                return resp.json()
+            except (
+                requests.exceptions.ConnectionError,
+                requests.exceptions.Timeout,
+                OSError,
+            ) as exc:
+                err = str(exc).lower()
+                if not prefer_ipv4 and (
+                    "network is unreachable" in err or "errno 101" in err
+                ):
+                    continue
+                raise
+            finally:
+                if patched and prev_gai is not None:
+                    import urllib3.util.connection as urllib3_cn
+
+                    urllib3_cn.allowed_gai_family = prev_gai
+
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as r:  # nosec B310
+        return json.loads(r.read().decode("utf-8"))
+
+
 def _post_form_json(url: str, data: dict[str, str], timeout: float = 30.0) -> dict[str, Any]:
     import json
 
     if requests is not None:
-        resp = requests.post(
-            url,
-            data=data,
-            headers={
-                "User-Agent": USER_AGENT,
-                "Accept": "application/json",
-            },
-            timeout=timeout,
-        )
-        resp.raise_for_status()
-        body = (resp.text or "").strip()
-        if not body.startswith("{"):
-            raise ValueError(
-                f"Non-JSON response (HTTP {resp.status_code}, {len(body)} bytes): {body[:120]!r}"
-            )
-        return json.loads(body)
+        for prefer_ipv4 in (False, True):
+            prev_gai = None
+            patched = False
+            if prefer_ipv4:
+                try:
+                    import urllib3.util.connection as urllib3_cn
+
+                    prev_gai = urllib3_cn.allowed_gai_family
+                    urllib3_cn.allowed_gai_family = lambda: socket.AF_INET
+                    patched = True
+                except Exception:  # pragma: no cover - optional urllib3 internals
+                    patched = False
+            try:
+                resp = requests.post(
+                    url,
+                    data=data,
+                    headers={
+                        "User-Agent": USER_AGENT,
+                        "Accept": "application/json",
+                    },
+                    timeout=timeout,
+                )
+                resp.raise_for_status()
+                body = (resp.text or "").strip()
+                if not body.startswith("{"):
+                    raise ValueError(
+                        f"Non-JSON response (HTTP {resp.status_code}, {len(body)} bytes): {body[:120]!r}"
+                    )
+                return json.loads(body)
+            except (
+                requests.exceptions.ConnectionError,
+                requests.exceptions.Timeout,
+                OSError,
+            ) as exc:
+                err = str(exc).lower()
+                if not prefer_ipv4 and (
+                    "network is unreachable" in err or "errno 101" in err
+                ):
+                    continue
+                raise
+            finally:
+                if patched and prev_gai is not None:
+                    import urllib3.util.connection as urllib3_cn
+
+                    urllib3_cn.allowed_gai_family = prev_gai
 
     encoded = urlencode(data).encode("utf-8")
     req = urllib.request.Request(
