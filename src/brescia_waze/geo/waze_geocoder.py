@@ -10,6 +10,7 @@ import logging
 import os
 from pathlib import Path
 import re
+import socket
 import time
 from typing import Any, Callable, Optional
 from urllib.parse import urlencode
@@ -190,6 +191,16 @@ def _cache_key(lat: float, lon: float) -> str:
     return f"{lat:.6f},{lon:.6f}"
 
 
+def _extract_raw_names(item: dict[str, Any]) -> list[str]:
+    """Extract stripped street names supporting live Waze 'names' and legacy 'streetNames' keys."""
+    raw = item.get("names")
+    if not isinstance(raw, list):
+        raw = item.get("streetNames")
+    if not isinstance(raw, list):
+        return []
+    return [str(s).strip() for s in raw if str(s).strip()]
+
+
 def _parse_cached_payload(
     lat: float, lon: float, payload: dict[str, Any]
 ) -> WazeReverseResult:
@@ -197,11 +208,7 @@ def _parse_cached_payload(
     for item in payload.get("result", []):
         if not isinstance(item, dict):
             continue
-        names = [
-            str(s).strip()
-            for s in (item.get("streetNames") or [])
-            if str(s).strip()
-        ]
+        names = _extract_raw_names(item)
         if not names or "distance" not in item:
             continue
         try:
@@ -256,6 +263,8 @@ class WazeReverseGeocoder:
         self._circuit_open = False
         self._consecutive_errors = 0
         self._last_request_ts = 0.0
+        self._session: Optional[Any] = None
+        self._prefer_ipv4 = False
 
         if cache_path is not None and cache_path.exists():
             self.load_cache(cache_path)
@@ -299,18 +308,14 @@ class WazeReverseGeocoder:
             for item in val["result"]:
                 if not isinstance(item, dict) or "distance" not in item:
                     continue
-                names = [
-                    str(s).strip()
-                    for s in (item.get("streetNames") or [])
-                    if str(s).strip()
-                ]
+                names = _extract_raw_names(item)
                 if not names:
                     continue
                 try:
                     dist = float(item["distance"])
                 except (TypeError, ValueError):
                     continue
-                cleaned_items.append({"streetNames": names, "distance": dist})
+                cleaned_items.append({"names": names, "distance": dist})
             cleaned_items.sort(key=lambda c: c["distance"])
             try:
                 radius = float(val.get("radius", 50.0))
@@ -339,13 +344,49 @@ class WazeReverseGeocoder:
         if self._http_get_fn is not None:
             return self._http_get_fn(url, self.timeout)
         if requests is not None:
-            resp = requests.get(
-                url,
-                headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
-                timeout=self.timeout,
-            )
-            resp.raise_for_status()
-            return resp.json()
+            if self._session is None:
+                self._session = requests.Session()
+            for attempt in range(2):
+                prev_gai = None
+                patched_ipv4 = False
+                if self._prefer_ipv4:
+                    try:
+                        import urllib3.util.connection as urllib3_cn
+
+                        prev_gai = urllib3_cn.allowed_gai_family
+                        urllib3_cn.allowed_gai_family = lambda: socket.AF_INET
+                        patched_ipv4 = True
+                    except Exception:  # pragma: no cover - optional urllib3 internals
+                        patched_ipv4 = False
+                try:
+                    resp = self._session.get(
+                        url,
+                        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+                        timeout=self.timeout,
+                    )
+                    resp.raise_for_status()
+                    return resp.json()
+                except (
+                    requests.exceptions.ConnectionError,
+                    requests.exceptions.Timeout,
+                    OSError,
+                ) as exc:
+                    err_text = str(exc).lower()
+                    if "network is unreachable" in err_text or "errno 101" in err_text:
+                        self._prefer_ipv4 = True
+                    try:
+                        self._session.close()
+                    except Exception:
+                        pass
+                    self._session = requests.Session()
+                    if attempt == 0:
+                        continue
+                    raise
+                finally:
+                    if patched_ipv4 and prev_gai is not None:
+                        import urllib3.util.connection as urllib3_cn
+
+                        urllib3_cn.allowed_gai_family = prev_gai
         req = urllib.request.Request(
             url,
             headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
@@ -397,18 +438,14 @@ class WazeReverseGeocoder:
         for item in data["result"]:
             if not isinstance(item, dict) or "distance" not in item:
                 continue
-            names = [
-                str(s).strip()
-                for s in (item.get("streetNames") or [])
-                if str(s).strip()
-            ]
+            names = _extract_raw_names(item)
             if not names:
                 continue
             try:
                 dist = float(item["distance"])
             except (TypeError, ValueError):
                 continue
-            cleaned_items.append({"streetNames": names, "distance": dist})
+            cleaned_items.append({"names": names, "distance": dist})
 
         cleaned_items.sort(key=lambda c: c["distance"])
         try:

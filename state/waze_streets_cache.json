@@ -1,0 +1,2765 @@
+{
+  "schema_version": 1,
+  "entries": {
+    "45.524683,10.265675": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Viale della Bornata"
+          ],
+          "distance": 0.41643979706800216
+        },
+        {
+          "names": [
+            "Viale della Bornata"
+          ],
+          "distance": 11.549345465185928
+        },
+        {
+          "names": [
+            "Via Angelo Zammarchi"
+          ],
+          "distance": 16.80522732503358
+        },
+        {
+          "names": [
+            "Via Angelo Zammarchi"
+          ],
+          "distance": 32.067907255519756
+        },
+        {
+          "names": [
+            "Viale Sant'Eufemia"
+          ],
+          "distance": 35.355424961471655
+        }
+      ]
+    },
+    "45.526783,10.261621": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Viale della Bornata"
+          ],
+          "distance": 0.2806936999943371
+        },
+        {
+          "names": [
+            "Viale della Bornata"
+          ],
+          "distance": 9.265520573526835
+        }
+      ]
+    },
+    "45.535869,10.229089": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Corso Magenta"
+          ],
+          "distance": 0.6155427555271197
+        },
+        {
+          "names": [
+            "Via Antonio Callegari"
+          ],
+          "distance": 8.345581899120107
+        },
+        {
+          "names": [
+            "Corso Magenta"
+          ],
+          "distance": 8.345581899120107
+        },
+        {
+          "names": [
+            "Vicolo dell'Ortaglia"
+          ],
+          "distance": 15.65886825959424
+        },
+        {
+          "names": [
+            "Corso Magenta"
+          ],
+          "distance": 15.65886825959424
+        }
+      ]
+    },
+    "45.535919,10.230831": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Vicolo dell'Ortaglia"
+          ],
+          "distance": 1.2249048421398
+        },
+        {
+          "names": [
+            "Via Spalto San Marco"
+          ],
+          "distance": 14.143777855111425
+        },
+        {
+          "names": [
+            "Via Spalto San Marco"
+          ],
+          "distance": 14.245697812484444
+        },
+        {
+          "names": [
+            "Via Spalto San Marco"
+          ],
+          "distance": 19.057634448929388
+        },
+        {
+          "names": [
+            "Via Spalto San Marco"
+          ],
+          "distance": 20.12132330421609
+        }
+      ]
+    },
+    "45.535979,10.229376": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Vicolo dell'Ortaglia"
+          ],
+          "distance": 1.2771278422753578
+        },
+        {
+          "names": [
+            "Corso Magenta"
+          ],
+          "distance": 11.452992319591345
+        },
+        {
+          "names": [
+            "Corso Magenta"
+          ],
+          "distance": 11.467749298140356
+        },
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 24.78221408875888
+        },
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 25.329895554644967
+        }
+      ]
+    },
+    "45.536104,10.232102": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 1.9205771280037696
+        },
+        {
+          "names": [
+            "Via Fratelli Lechi"
+          ],
+          "distance": 4.169583774119162
+        },
+        {
+          "names": [
+            "Viale Venezia"
+          ],
+          "distance": 4.267090999861135
+        },
+        {
+          "names": [
+            "Viale Venezia"
+          ],
+          "distance": 14.5698156606474
+        },
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 14.620821138407404
+        }
+      ]
+    },
+    "45.536259,10.232036": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 0.28976459018381334
+        },
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 4.748366572836661
+        },
+        {
+          "names": [
+            "Viale Venezia"
+          ],
+          "distance": 4.924820160828375
+        },
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 13.426639881515365
+        },
+        {
+          "names": [
+            "Viale Venezia"
+          ],
+          "distance": 16.118369575566145
+        }
+      ]
+    },
+    "45.536338,10.232034": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 4.18835438876625
+        },
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 8.115137480339072
+        },
+        {
+          "names": [
+            "Viale Venezia"
+          ],
+          "distance": 10.09746293706186
+        },
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 21.318347218064407
+        },
+        {
+          "names": [
+            "Viale Venezia"
+          ],
+          "distance": 23.260922856815156
+        }
+      ]
+    },
+    "45.536409,10.222197": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Corso Magenta"
+          ],
+          "distance": 1.7145696067522054
+        },
+        {
+          "names": [
+            "Via San Martino della Battaglia"
+          ],
+          "distance": 12.451789183869678
+        },
+        {
+          "names": [
+            "Via Giuseppe Mazzini"
+          ],
+          "distance": 12.461797318612282
+        },
+        {
+          "names": [
+            "Corso Giuseppe Zanardelli"
+          ],
+          "distance": 12.46179731869623
+        }
+      ]
+    },
+    "45.536568,10.222042": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Giuseppe Mazzini"
+          ],
+          "distance": 1.2773921020734444
+        },
+        {
+          "names": [
+            "Corso Giuseppe Zanardelli"
+          ],
+          "distance": 11.762782236453576
+        },
+        {
+          "names": [
+            "Corso Magenta"
+          ],
+          "distance": 11.865950008361814
+        },
+        {
+          "names": [
+            "Via San Martino della Battaglia"
+          ],
+          "distance": 11.865950008361814
+        },
+        {
+          "names": [
+            "Via delle Antiche Mura"
+          ],
+          "distance": 43.34456573013461
+        }
+      ]
+    },
+    "45.536706,10.232015": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 2.255332120060864
+        },
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 30.53829876816725
+        },
+        {
+          "names": [
+            "Parcheggio Piazzale Arnaldo"
+          ],
+          "distance": 33.627559675197155
+        },
+        {
+          "names": [
+            "Piazzale Arnaldo"
+          ],
+          "distance": 44.48565731801986
+        },
+        {
+          "names": [
+            "Viale Venezia"
+          ],
+          "distance": 46.016426812852615
+        }
+      ]
+    },
+    "45.536919,10.231994": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 1.834389508901468
+        },
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 9.29120840870174
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 37.840486461604186
+        },
+        {
+          "names": [
+            "Via Giuseppe Guerzoni"
+          ],
+          "distance": 37.84048646286574
+        },
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 42.28329752670865
+        }
+      ]
+    },
+    "45.536944,10.229262": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 1.1158531494598913
+        },
+        {
+          "names": [
+            "Vicolo San Siro"
+          ],
+          "distance": 9.852160400969279
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 10.314790667874496
+        },
+        {
+          "names": [
+            "Vicolo dell'Aria"
+          ],
+          "distance": 13.620028239424796
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 13.620028240041202
+        }
+      ]
+    },
+    "45.537015,10.228871": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 2.018042827323363
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 9.42640871690649
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 9.42640871690649
+        },
+        {
+          "names": [
+            "Vicolo San Siro"
+          ],
+          "distance": 18.37040772977534
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 18.40101966508709
+        }
+      ]
+    },
+    "45.537037,10.229063": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 3.1153788466223244
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 3.758826946417717
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 4.562710035105141
+        },
+        {
+          "names": [
+            "Vicolo San Siro"
+          ],
+          "distance": 6.586816282990971
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 6.586816282990971
+        }
+      ]
+    },
+    "45.537061,10.229064": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 3.5624603166830235
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 5.45275459232823
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 6.1225388535215375
+        },
+        {
+          "names": [
+            "Vicolo San Siro"
+          ],
+          "distance": 8.371904858222019
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 8.371904858222019
+        }
+      ]
+    },
+    "45.537086,10.229065": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 3.35501136731884
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 7.886770723953854
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 8.190435565015221
+        },
+        {
+          "names": [
+            "Vicolo San Siro"
+          ],
+          "distance": 10.497224204903395
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 10.497224204903395
+        }
+      ]
+    },
+    "45.537133,10.229068": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 3.0429746343638038
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 12.482884150866605
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 12.540871860497502
+        },
+        {
+          "names": [
+            "Vicolo San Siro"
+          ],
+          "distance": 14.79007215985368
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 14.79007215985368
+        }
+      ]
+    },
+    "45.537134,10.229068": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 3.031892163928773
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 12.579524658266752
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 12.63464479072816
+        },
+        {
+          "names": [
+            "Vicolo San Siro"
+          ],
+          "distance": 14.885452755869517
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 14.885452755869517
+        }
+      ]
+    },
+    "45.537198,10.229609": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 1.0433609653994191
+        },
+        {
+          "names": [
+            "Via Orientale"
+          ],
+          "distance": 12.097019464082921
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 12.15512278631278
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 31.426573012689374
+        },
+        {
+          "names": [
+            "Vicolo dell'Aria"
+          ],
+          "distance": 31.427763564371837
+        }
+      ]
+    },
+    "45.537216,10.194609": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Divisione Acqui"
+          ],
+          "distance": 0.5544374645584295
+        },
+        {
+          "names": [
+            "Via Divisione Acqui"
+          ],
+          "distance": 9.350326342057565
+        },
+        {
+          "names": [
+            "Via Divisione Acqui"
+          ],
+          "distance": 21.464836027707214
+        },
+        {
+          "names": [
+            "Via Divisione Acqui"
+          ],
+          "distance": 21.464836027707214
+        }
+      ]
+    },
+    "45.537232,10.229074": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 2.3634905125191636
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 22.177979163422947
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 22.177979163422947
+        },
+        {
+          "names": [
+            "Vicolo San Siro"
+          ],
+          "distance": 24.339527000969
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 24.339527000969
+        }
+      ]
+    },
+    "45.537540,10.193749": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Passo Gavia"
+          ],
+          "distance": 0.21306641251457165
+        },
+        {
+          "names": [
+            "Via Divisione Acqui"
+          ],
+          "distance": 5.1579427364061035
+        },
+        {
+          "names": [
+            "Via Passo Gavia"
+          ],
+          "distance": 5.163532518822042
+        },
+        {
+          "names": [
+            "Via Divisione Acqui"
+          ],
+          "distance": 5.163532518822042
+        },
+        {
+          "names": [
+            "Via Divisione Acqui"
+          ],
+          "distance": 12.897693950487449
+        }
+      ]
+    },
+    "45.537623,10.229095": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 0.12211744883528904
+        },
+        {
+          "names": [
+            "Vicolo Candia"
+          ],
+          "distance": 8.529716625533846
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 8.536266328944448
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 26.809399190578052
+        },
+        {
+          "names": [
+            "Via Carlo Cattaneo"
+          ],
+          "distance": 26.809399190578052
+        }
+      ]
+    },
+    "45.537665,10.192500": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Divisione Acqui"
+          ],
+          "distance": 1.234619173744951
+        },
+        {
+          "names": [
+            "Via Divisione Acqui"
+          ],
+          "distance": 7.239663353223577
+        },
+        {
+          "names": [
+            "Via Divisione Acqui"
+          ],
+          "distance": 11.586063221901075
+        },
+        {
+          "names": [
+            "Via Divisione Acqui"
+          ],
+          "distance": 13.776140025196849
+        },
+        {
+          "names": [
+            "Via Lunga"
+          ],
+          "distance": 14.25804877954382
+        }
+      ]
+    },
+    "45.537724,10.222541": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 1.674353821566502
+        },
+        {
+          "names": [
+            "Via Giuseppe Mazzini"
+          ],
+          "distance": 12.067853846012286
+        },
+        {
+          "names": [
+            "Via Trieste"
+          ],
+          "distance": 12.333675235854919
+        },
+        {
+          "names": [
+            "Via Giuseppe Mazzini"
+          ],
+          "distance": 12.333675235854919
+        },
+        {
+          "names": [
+            "Via Fratelli Lombardi"
+          ],
+          "distance": 31.19859251783705
+        }
+      ]
+    },
+    "45.538014,10.229122": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 0.6204908998064621
+        },
+        {
+          "names": [
+            "Via Carlo Cattaneo"
+          ],
+          "distance": 12.336019805135466
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 12.346748096735519
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 23.004589104643944
+        },
+        {
+          "names": [
+            "Vicolo delle Galline"
+          ],
+          "distance": 23.004589104643944
+        }
+      ]
+    },
+    "45.538324,10.194066": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Passo Gavia"
+          ],
+          "distance": 0.32917787175550844
+        }
+      ]
+    },
+    "45.538405,10.229144": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 1.306298448026164
+        },
+        {
+          "names": [
+            "Vicolo delle Galline"
+          ],
+          "distance": 16.107228713953408
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 16.1585364188021
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 16.78339469488612
+        },
+        {
+          "names": [
+            "Vicolo Settentrionale"
+          ],
+          "distance": 17.16970831695649
+        }
+      ]
+    },
+    "45.538528,10.229350": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 2.544426508510127
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 15.645214327456515
+        },
+        {
+          "names": [
+            "Vicolo Settentrionale"
+          ],
+          "distance": 16.3403205790984
+        },
+        {
+          "names": [
+            "Vicolo San Paolo"
+          ],
+          "distance": 16.340320579478085
+        },
+        {
+          "names": [
+            "Vicolo Settentrionale"
+          ],
+          "distance": 19.28805628153106
+        }
+      ]
+    },
+    "45.538592,10.234527": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 0.8882798011713541
+        },
+        {
+          "names": [
+            "Via Renato Fucini"
+          ],
+          "distance": 13.123091744994275
+        }
+      ]
+    },
+    "45.538622,10.229112": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Vicolo Settentrionale"
+          ],
+          "distance": 1.2785268828019078
+        },
+        {
+          "names": [
+            "Vicolo San Paolo"
+          ],
+          "distance": 4.335611012067748
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 4.6922390074165525
+        },
+        {
+          "names": [
+            "Piazza Tebaldo Brusato"
+          ],
+          "distance": 4.692239008148856
+        },
+        {
+          "names": [
+            "Vicolo Settentrionale"
+          ],
+          "distance": 13.393992357046496
+        }
+      ]
+    },
+    "45.538657,10.222591": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Giuseppe Mazzini"
+          ],
+          "distance": 0.9608673669961479
+        },
+        {
+          "names": [
+            "Via Carlo Cattaneo"
+          ],
+          "distance": 15.728811947814611
+        },
+        {
+          "names": [
+            "Via Cardinal Querini"
+          ],
+          "distance": 15.729861229076855
+        },
+        {
+          "names": [
+            "Piazza Martiri di Belfiore"
+          ],
+          "distance": 15.730995186097125
+        },
+        {
+          "names": [
+            "Vicolo San Cassiano"
+          ],
+          "distance": 43.26846379847728
+        }
+      ]
+    },
+    "45.538669,10.234361": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 0.3736013882321523
+        },
+        {
+          "names": [
+            "Via Renato Fucini"
+          ],
+          "distance": 27.031654053545008
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 43.29436444733549
+        },
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 43.29590461591412
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 43.29590461591412
+        }
+      ]
+    },
+    "45.538746,10.234195": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 0.1410765457814199
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 29.351495403998
+        },
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 29.35851654252965
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 29.35851654252965
+        },
+        {
+          "names": [
+            "Via Renato Fucini"
+          ],
+          "distance": 40.96536657363712
+        }
+      ]
+    },
+    "45.538824,10.234029": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 0.5744738817980677
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 15.351793484763103
+        },
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 15.37457116085456
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 15.37457116085456
+        }
+      ]
+    },
+    "45.538842,10.233990": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 0.7027366060718822
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 12.081206894363486
+        },
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 12.115359142288664
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 12.115359142288664
+        }
+      ]
+    },
+    "45.538854,10.230755": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 2.1501876323855504
+        },
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 27.39707103888191
+        },
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 48.13107593372685
+        },
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 49.41106285908583
+        }
+      ]
+    },
+    "45.538862,10.233946": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 0.8724524988407423
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 8.408810988419775
+        },
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 8.469981024297416
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 8.469981024297416
+        }
+      ]
+    },
+    "45.538882,10.233904": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 0.9605629998185159
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 4.851654225738205
+        },
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 4.962607778462302
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 4.962607778462302
+        }
+      ]
+    },
+    "45.538901,10.233863": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 1.0891508937599867
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 1.4089763450799986
+        },
+        {
+          "names": [
+            "Via Gerolamo Rovetta"
+          ],
+          "distance": 1.7957686506380575
+        },
+        {
+          "names": [
+            "Via Alfredo Oriani"
+          ],
+          "distance": 1.7957686506380575
+        }
+      ]
+    },
+    "45.538922,10.222666": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Martiri di Belfiore"
+          ],
+          "distance": 0.8862352758924522
+        },
+        {
+          "names": [
+            "Via Cardinal Querini"
+          ],
+          "distance": 11.272834364875552
+        },
+        {
+          "names": [
+            "Via Carlo Cattaneo"
+          ],
+          "distance": 11.319415431871748
+        },
+        {
+          "names": [
+            "Via Giuseppe Mazzini"
+          ],
+          "distance": 11.319415431871748
+        },
+        {
+          "names": [
+            "Piazza Martiri di Belfiore"
+          ],
+          "distance": 18.273815883961745
+        }
+      ]
+    },
+    "45.538987,10.229973": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 0.9693713343891204
+        },
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 10.853196291494472
+        },
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 10.939973600957046
+        },
+        {
+          "names": [
+            "Vicolo Settentrionale"
+          ],
+          "distance": 35.01679727150595
+        },
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 35.01679727150595
+        }
+      ]
+    },
+    "45.539059,10.229623": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 0.659305245862895
+        },
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 14.676304957742934
+        },
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 14.676304957742934
+        },
+        {
+          "names": [
+            "Vicolo Settentrionale"
+          ],
+          "distance": 32.36829232473728
+        },
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 33.281080067887956
+        }
+      ]
+    },
+    "45.539062,10.229151": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Vicolo Settentrionale"
+          ],
+          "distance": 0.6677911880295373
+        },
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 8.909693112719385
+        },
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 9.057261527529313
+        },
+        {
+          "names": [
+            "Vicolo Settentrionale"
+          ],
+          "distance": 30.733194393649512
+        },
+        {
+          "names": [
+            "Vicolo Settentrionale"
+          ],
+          "distance": 30.733194393649512
+        }
+      ]
+    },
+    "45.539464,10.231024": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 1.4767393305315122
+        },
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 5.838457928047915
+        },
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 17.28819301987465
+        },
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 47.182829831595484
+        }
+      ]
+    },
+    "45.539609,10.224157": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 0.309715050239848
+        },
+        {
+          "names": [
+            "Via Gabriele Rosa"
+          ],
+          "distance": 12.44597714809247
+        },
+        {
+          "names": [
+            "Via Gabriele Rosa"
+          ],
+          "distance": 12.467956029230185
+        },
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 12.467956029230185
+        },
+        {
+          "names": [
+            "Via Solone Reccagni"
+          ],
+          "distance": 12.467956029912921
+        }
+      ]
+    },
+    "45.539644,10.222887": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Piazza Martiri di Belfiore"
+          ],
+          "distance": 1.0931617552651864
+        },
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 12.911712889128614
+        },
+        {
+          "names": [
+            "Salita della Memoria"
+          ],
+          "distance": 12.985851786922934
+        },
+        {
+          "names": [
+            "Via dei Musei"
+          ],
+          "distance": 12.985851786922934
+        },
+        {
+          "names": [
+            "Via Solone Reccagni"
+          ],
+          "distance": 27.268105689056206
+        }
+      ]
+    },
+    "45.540448,10.223135": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Galleria Tito Speri"
+          ],
+          "distance": 0.36275138349115865
+        },
+        {
+          "names": [
+            "Contrada Sant'Urbano"
+          ],
+          "distance": 2.730937771568346
+        },
+        {
+          "names": [
+            "Contrada Sant'Urbano"
+          ],
+          "distance": 5.685927018124225
+        },
+        {
+          "names": [
+            "Salita della Memoria"
+          ],
+          "distance": 17.236984479973465
+        },
+        {
+          "names": [
+            "Via Militare"
+          ],
+          "distance": 18.319544848596625
+        }
+      ]
+    },
+    "45.541001,10.230752": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 0.8163889100020442
+        }
+      ]
+    },
+    "45.541095,10.226073": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 2.1329056640350426
+        },
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 19.916839180697828
+        },
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 22.113115136885202
+        },
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 28.48829257264542
+        },
+        {
+          "names": [
+            "Via Alexander Langer"
+          ],
+          "distance": 31.824179913719483
+        }
+      ]
+    },
+    "45.541312,10.235675": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Panoramica"
+          ],
+          "distance": 2.7410291229117436
+        }
+      ]
+    },
+    "45.541568,10.223483": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Galleria Tito Speri"
+          ],
+          "distance": 0.5379191175183985
+        }
+      ]
+    },
+    "45.541659,10.235092": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Panoramica"
+          ],
+          "distance": 1.387111000610222
+        }
+      ]
+    },
+    "45.541947,10.228034": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 0.7410004256715704
+        },
+        {
+          "names": [
+            "Via Alexander Langer"
+          ],
+          "distance": 2.226820873488095
+        },
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 7.113580179147116
+        }
+      ]
+    },
+    "45.541960,10.230362": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 1.7406717644906071
+        },
+        {
+          "names": [
+            "Via Giovanni Piamarta"
+          ],
+          "distance": 35.74744224294666
+        }
+      ]
+    },
+    "45.542100,10.228349": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 0.8352520578116174
+        },
+        {
+          "names": [
+            "Via Alexander Langer"
+          ],
+          "distance": 19.899721409189166
+        },
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 19.899721409189166
+        }
+      ]
+    },
+    "45.542465,10.230366": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 1.1038009163480003
+        },
+        {
+          "names": [
+            "Via Giovanni Piamarta"
+          ],
+          "distance": 22.493541068025486
+        },
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 22.493541068025486
+        }
+      ]
+    },
+    "45.542480,10.230091": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 1.1339364400529606
+        },
+        {
+          "names": [
+            "Via Giovanni Piamarta"
+          ],
+          "distance": 3.2243315611008594
+        },
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 3.3456998081457057
+        }
+      ]
+    },
+    "45.542485,10.230022": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 1.1028224361624934
+        },
+        {
+          "names": [
+            "Via Giovanni Piamarta"
+          ],
+          "distance": 1.6275765864676905
+        },
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 1.9896611255361178
+        }
+      ]
+    },
+    "45.542487,10.229987": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 1.2211365828689036
+        },
+        {
+          "names": [
+            "Via Giovanni Piamarta"
+          ],
+          "distance": 4.0804171405250536
+        },
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 4.290149043418552
+        }
+      ]
+    },
+    "45.542490,10.229953": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 1.2312416661792693
+        },
+        {
+          "names": [
+            "Via Giovanni Piamarta"
+          ],
+          "distance": 6.47948389156377
+        },
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 6.628143491281267
+        }
+      ]
+    },
+    "45.542495,10.229885": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 1.3506140776195537
+        },
+        {
+          "names": [
+            "Via Giovanni Piamarta"
+          ],
+          "distance": 11.262190697474665
+        },
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 11.380480567901214
+        }
+      ]
+    },
+    "45.542500,10.229816": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 1.4790333076021065
+        },
+        {
+          "names": [
+            "Via Giovanni Piamarta"
+          ],
+          "distance": 16.114096323600297
+        },
+        {
+          "names": [
+            "Via Brigida Avogadro"
+          ],
+          "distance": 16.224328798438155
+        }
+      ]
+    },
+    "45.542507,10.229266": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 1.9017037351541144
+        }
+      ]
+    },
+    "45.542689,10.223831": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Galleria Tito Speri"
+          ],
+          "distance": 0.7344935405222319
+        },
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 48.84773034410128
+        }
+      ]
+    },
+    "45.543251,10.231077": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 1.145399635323997
+        },
+        {
+          "names": [
+            "Via Panoramica"
+          ],
+          "distance": 3.1498600832788055
+        },
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 3.3859434528157673
+        },
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 24.710507316678093
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 24.710507316678093
+        }
+      ]
+    },
+    "45.543464,10.230844": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 2.3432030675253475
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 3.546753427493058
+        },
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 3.5567847742212857
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 19.31095707973203
+        },
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 24.040857276801113
+        }
+      ]
+    },
+    "45.543611,10.230604": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 1.368545774027549
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 8.32744627923654
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 8.32744627923654
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 13.983702391734791
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 14.21732177027216
+        }
+      ]
+    },
+    "45.543643,10.230538": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 0.9767126660314882
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 2.7829324969297184
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 2.7829324969297184
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 16.550245683657355
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 18.19879364789226
+        }
+      ]
+    },
+    "45.543659,10.230505": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 0.743979895114988
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 0.8055717883960679
+        },
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 0.8055717899048216
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 17.833516477973795
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 20.480061421323477
+        }
+      ]
+    },
+    "45.543671,10.230468": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 0.6217087034573888
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 3.06004403049512
+        },
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 3.222568632610027
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 19.552483248060792
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 23.126268694755982
+        }
+      ]
+    },
+    "45.543699,10.230374": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 0.5409710028873839
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 9.252934978964717
+        },
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 10.32987643646524
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 16.38958698206021
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 24.036867884010473
+        }
+      ]
+    },
+    "45.543715,10.230321": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 0.47577663449512686
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 12.348262565841123
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 12.742074299208554
+        },
+        {
+          "names": [
+            "Via Filippo Turati"
+          ],
+          "distance": 14.365139361377208
+        },
+        {
+          "names": [
+            "Via San Rocchino"
+          ],
+          "distance": 25.962847750725167
+        }
+      ]
+    },
+    "45.543810,10.224180": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Galleria Tito Speri"
+          ],
+          "distance": 0.8626485886219093
+        },
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 35.04026513242775
+        },
+        {
+          "names": [
+            "¦¦ Fossa Bagni"
+          ],
+          "distance": 36.17319341125901
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 36.17319341125901
+        },
+        {
+          "names": [
+            "Fossa Bagni"
+          ],
+          "distance": 42.618795831470315
+        }
+      ]
+    },
+    "45.543877,10.229722": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 0.5740989053184394
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 8.84542442862877
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 32.65424720411837
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 40.49984451692551
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 40.49984451692551
+        }
+      ]
+    },
+    "45.544054,10.224255": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Galleria Tito Speri"
+          ],
+          "distance": 0.9565130479120164
+        },
+        {
+          "names": [
+            "¦¦ Fossa Bagni"
+          ],
+          "distance": 11.230531734216843
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 11.24484455894858
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 19.00493302244731
+        },
+        {
+          "names": [
+            "Fossa Bagni"
+          ],
+          "distance": 29.058136349691516
+        }
+      ]
+    },
+    "45.544090,10.224266": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Galleria Tito Speri"
+          ],
+          "distance": 0.9748478411657837
+        },
+        {
+          "names": [
+            "¦¦ Fossa Bagni"
+          ],
+          "distance": 7.551920815950876
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 7.585526593392876
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 15.331606194766364
+        },
+        {
+          "names": [
+            "Fossa Bagni"
+          ],
+          "distance": 28.39351405222152
+        }
+      ]
+    },
+    "45.544125,10.224276": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Galleria Tito Speri"
+          ],
+          "distance": 1.0401813193361023
+        },
+        {
+          "names": [
+            "¦¦ Fossa Bagni"
+          ],
+          "distance": 3.987550383661078
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 4.088375420802472
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 11.780041103909406
+        },
+        {
+          "names": [
+            "Fossa Bagni"
+          ],
+          "distance": 28.14910696104886
+        }
+      ]
+    },
+    "45.544160,10.224286": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "¦¦ Fossa Bagni"
+          ],
+          "distance": 0.4231802248026742
+        },
+        {
+          "names": [
+            "Galleria Tito Speri"
+          ],
+          "distance": 1.1055147197760455
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 1.1706526229540728
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 8.243883097070286
+        },
+        {
+          "names": [
+            "Fossa Bagni"
+          ],
+          "distance": 28.355488297620308
+        }
+      ]
+    },
+    "45.544192,10.228519": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 1.1534706222102875
+        },
+        {
+          "names": [
+            "Via Enrico Tazzoli"
+          ],
+          "distance": 14.73313932191336
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 14.73313932191336
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 49.459190099915425
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 49.4634798979839
+        }
+      ]
+    },
+    "45.544230,10.224307": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 1.2429780800895434
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 1.6070122424559325
+        },
+        {
+          "names": [
+            "¦¦ Fossa Bagni"
+          ],
+          "distance": 6.72292073812125
+        },
+        {
+          "names": [
+            "Galleria Tito Speri"
+          ],
+          "distance": 6.86753089246535
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 28.53571033820593
+        }
+      ]
+    },
+    "45.544370,10.224351": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 1.3670870606809953
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 13.388171634143253
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 14.239708250918342
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 14.239708250918342
+        },
+        {
+          "names": [
+            "¦¦ Fossa Bagni"
+          ],
+          "distance": 21.04984230333011
+        }
+      ]
+    },
+    "45.544519,10.227323": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 0.07963346768661515
+        },
+        {
+          "names": [
+            "Via Antonio Frigerio"
+          ],
+          "distance": 8.646856618098575
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 8.646856618098575
+        },
+        {
+          "names": [
+            "Via Antonio Molinari"
+          ],
+          "distance": 49.071898655615875
+        }
+      ]
+    },
+    "45.544820,10.226113": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 0.11238142464728287
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 0.4415839650750021
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 5.263432521761075
+        },
+        {
+          "names": [
+            "Via Galileo Galilei"
+          ],
+          "distance": 49.61941437459919
+        }
+      ]
+    },
+    "45.544933,10.224504": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 1.6150856175834563
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 8.257769902150006
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 13.749764636761977
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 14.465225747948782
+        },
+        {
+          "names": [
+            "Via Cesare Lombroso"
+          ],
+          "distance": 14.46522574919904
+        }
+      ]
+    },
+    "45.544943,10.225775": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 2.0808265126712384
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 5.413390521068782
+        },
+        {
+          "names": [
+            "Via Galileo Galilei"
+          ],
+          "distance": 30.392845691553383
+        },
+        {
+          "names": [
+            "Via Galileo Galilei"
+          ],
+          "distance": 30.591242776270445
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 31.09484853287451
+        }
+      ]
+    },
+    "45.545327,10.220261": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 0.8779205811172183
+        },
+        {
+          "names": [
+            "Via Pusterla"
+          ],
+          "distance": 2.3814978813456773
+        },
+        {
+          "names": [
+            "Piazzale Cesare Battisti"
+          ],
+          "distance": 2.3814978813456773
+        },
+        {
+          "names": [
+            "Via Leonardo da Vinci"
+          ],
+          "distance": 12.762066133129544
+        },
+        {
+          "names": [
+            "Via Trento"
+          ],
+          "distance": 12.762066133129544
+        }
+      ]
+    },
+    "45.550101,10.161868": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Quinta, Villaggio Badia"
+          ],
+          "distance": 0.5309217100589233
+        },
+        {
+          "names": [
+            "Traversa Quarta, Villaggio Badia"
+          ],
+          "distance": 30.636706590643524
+        },
+        {
+          "names": [
+            "Via Quinta, Villaggio Badia"
+          ],
+          "distance": 30.64034286181858
+        },
+        {
+          "names": [
+            "Traversa Quarta, Villaggio Badia"
+          ],
+          "distance": 30.64034286181858
+        },
+        {
+          "names": [
+            "Via Terza, Villaggio Badia"
+          ],
+          "distance": 42.19139688999199
+        }
+      ]
+    },
+    "45.550197,10.161110": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Quinta, Villaggio Badia"
+          ],
+          "distance": 0.38357244492182296
+        },
+        {
+          "names": [
+            "Traversa Quarta, Villaggio Badia"
+          ],
+          "distance": 23.30597202135417
+        },
+        {
+          "names": [
+            "Traversa Quarta, Villaggio Badia"
+          ],
+          "distance": 23.309821965437674
+        },
+        {
+          "names": [
+            "Via Quinta, Villaggio Badia"
+          ],
+          "distance": 23.309821965890055
+        },
+        {
+          "names": [
+            "Via Terza, Villaggio Badia"
+          ],
+          "distance": 42.4280065541549
+        }
+      ]
+    }
+  }
+}

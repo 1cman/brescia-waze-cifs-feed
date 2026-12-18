@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T23:51:28+01:00",
+  "timestamp": "2026-12-18T01:21:46+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
@@ -63,5 +63,10 @@
       "attachments_count": 1,
       "pdf_chars": 917
     }
-  ]
+  ],
+  "waze_geocoder_enabled": true,
+  "waze_api_calls": 0,
+  "waze_cache_hits": 56,
+  "waze_alignments_applied": 0,
+  "waze_errors": []
 }

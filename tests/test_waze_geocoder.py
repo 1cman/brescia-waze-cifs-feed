@@ -250,13 +250,13 @@ class TestWazeGeocoder(unittest.TestCase):
         self.assertGreaterEqual(polyline_length_meters(res.coords), 80.0)
 
     def test_strict_margin_falls_back_to_zero_margin_on_parallel_street(self) -> None:
-        # Parallel street is only 2.0m away (< 3m strict margin) along the whole segment
+        # Parallel street is only 0.5m away (< 1.0m strict margin) along the whole segment
         def fake_get(url: str, timeout: float) -> dict:
             return {
                 "radius": 50,
                 "result": [
-                    {"streetNames": ["Via del Castello"], "distance": 1.0},
-                    {"streetNames": ["Sentiero Parco"], "distance": 3.0},
+                    {"names": ["Via del Castello"], "distance": 1.0},
+                    {"names": ["Sentiero Parco"], "distance": 1.5},
                 ],
             }
 
@@ -385,6 +385,61 @@ class TestWazeGeocoder(unittest.TestCase):
         self.assertEqual(err_calls, 3)
         self.assertFalse(geo_err.enabled)
         self.assertEqual(len(geo_err.network_errors), 3)
+
+    def test_live_names_schema_and_legacy_street_names_cache_compat(self) -> None:
+        def live_schema_get(url: str, timeout: float) -> dict:
+            lat, _ = _coords_from_url(url)
+            if lat < 45.541:
+                return {
+                    "radius": 50,
+                    "result": [
+                        {"names": ["Galleria Tito Speri"], "distance": 0.36},
+                        {"names": ["Contrada Sant'Urbano"], "distance": 2.73},
+                    ],
+                }
+            return {
+                "radius": 50,
+                "result": [
+                    {"names": ["Galleria Tito Speri"], "distance": 0.86},
+                    {"names": ["Via del Castello"], "distance": 35.04},
+                ],
+            }
+
+        coords = [
+            (45.540448, 10.223135),
+            (45.543810, 10.224180),
+        ]
+        geo = WazeReverseGeocoder("tok", pace_seconds=0.0, http_get_fn=live_schema_get)
+        res = geo.align_polyline("Galleria Tito Speri", coords)
+        self.assertTrue(res.aligned)
+        self.assertEqual(res.street_name, "Galleria Tito Speri")
+        self.assertEqual(res.coords, coords)
+        self.assertEqual(geo.api_calls, 2)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            legacy_cache = Path(tmp) / "waze_streets_cache.json"
+            legacy_cache.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "entries": {
+                            "45.540448,10.223135": {
+                                "radius": 50.0,
+                                "result": [
+                                    {"streetNames": ["Galleria Tito Speri"], "distance": 0.5}
+                                ],
+                            }
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            geo_cached = WazeReverseGeocoder("tok", cache_path=legacy_cache, pace_seconds=0.0)
+            loaded = geo_cached.reverse_geocode(45.540448, 10.223135)
+            self.assertIsNotNone(loaded)
+            assert loaded is not None
+            self.assertEqual(loaded.candidates[0].primary_name, "Galleria Tito Speri")
+            self.assertEqual(geo_cached.cache_hits, 1)
 
 
 if __name__ == "__main__":
