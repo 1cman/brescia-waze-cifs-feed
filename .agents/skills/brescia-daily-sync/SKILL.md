@@ -160,6 +160,8 @@ xmllint --noout --schema schemas/cifsv2.xsd \
 python3 -m brescia_waze.cli validate --docs-dir docs --xsd schemas/cifsv2.xsd
 ```
 
+> **Nota Waze Reverse Geocoding:** se la variabile d'ambiente `WAZE_REVERSE_GEOCODING_TOKEN` è impostata (endpoint ROW Partner Hub `streetsInfo`), `apply-analyses`, `sync` e `refine-geometries` verificano e riallineano automaticamente gli estremi delle polilinee ai confini reali delle vie sulla mappa Waze salvando la cache in `state/waze_streets_cache.json` (usare `--no-waze-geocode` solo per disabilitarlo temporaneamente). In assenza del token, la pipeline usa la sola geometria OSM.
+
 ### Passo 6 — Commit e push su GitHub
 
 Verifica che siano cambiati solo file in `state/` e `docs/`:

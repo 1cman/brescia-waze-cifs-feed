@@ -30,9 +30,9 @@ from brescia_waze.fetchers.albo_brescia import (
 from brescia_waze.geo.osm_snapper import (
     BresciaBoundary,
     BresciaOsmIndex,
-    format_polyline,
     normalize_street_name,
 )
+from brescia_waze.geo.waze_geocoder import WazeReverseGeocoder
 from brescia_waze.models import (
     ActiveEventSummary,
     OrdinanceAnalysis,
@@ -188,6 +188,8 @@ def apply_precomputed_analyses(
     min_confidence: float = MIN_CONFIDENCE,
     base_pages_url: str = "https://1cman.github.io/brescia-waze-cifs-feed",
     osm_index_override: Optional[BresciaOsmIndex] = None,
+    waze_geocoder_override: Optional[WazeReverseGeocoder] = None,
+    use_waze_geocoder: bool = True,
     dry_run: bool = False,
     analyzer_engine: str = "antigravity-agent",
     analyzer_model: str = "Antigravity Agent (Flash)",
@@ -272,6 +274,15 @@ def apply_precomputed_analyses(
         if needed_streets
         else BresciaOsmIndex()
     )
+    waze_geocoder: Optional[WazeReverseGeocoder]
+    if waze_geocoder_override is not None:
+        waze_geocoder = waze_geocoder_override
+    elif use_waze_geocoder:
+        waze_geocoder = WazeReverseGeocoder.from_env(
+            cache_path=state_dir / "waze_streets_cache.json"
+        )
+    else:
+        waze_geocoder = None
 
     relevant_acts = 0
     for ord_obj, pdf_url, analysis in analyzed_items:
@@ -347,7 +358,9 @@ def apply_precomputed_analyses(
                     continue
 
             assert osm_index is not None
-            segments, combined_conf, snap_note = osm_index.resolve_measure(measure)
+            segments, combined_conf, snap_note = osm_index.resolve_measure(
+                measure, waze_geocoder=waze_geocoder
+            )
             if not segments or combined_conf < min_confidence:
                 any_review = True
                 reason_msg = snap_note or (
@@ -431,6 +444,13 @@ def apply_precomputed_analyses(
         "last_error": None,
         "model_used": analyzer_model,
     }
+    waze_stats = {
+        "waze_geocoder_enabled": bool(waze_geocoder and waze_geocoder.enabled),
+        "waze_api_calls": waze_geocoder.api_calls if waze_geocoder else 0,
+        "waze_cache_hits": waze_geocoder.cache_hits if waze_geocoder else 0,
+        "waze_alignments_applied": waze_geocoder.alignments_applied if waze_geocoder else 0,
+        "waze_errors": waze_geocoder.network_errors[:5] if waze_geocoder else [],
+    }
     stats = {
         "timestamp": now_dt.isoformat(timespec="seconds"),
         "analyzer_engine": analyzer_engine,
@@ -455,6 +475,7 @@ def apply_precomputed_analyses(
         "osm_overpass_ways": osm_index.overpass_ways_loaded,
         "osm_nominatim_ways": osm_index.nominatim_ways_loaded,
         "osm_errors": osm_index.network_errors[:5],
+        **waze_stats,
         "albo_probe_summary": pending_batch.albo_probe_summary,
     }
 
@@ -481,6 +502,8 @@ def apply_precomputed_analyses(
     state_mgr.save()
     if osm_index_override is None and osm_index.total_ways > 0:
         osm_index.save_cache(osm_cache_path)
+    if waze_geocoder_override is None and waze_geocoder is not None:
+        waze_geocoder.save_cache()
 
     review_path = docs_dir / "review_needed.json"
     review_payload = {
@@ -521,6 +544,8 @@ def run_sync(
     base_pages_url: str = "https://1cman.github.io/brescia-waze-cifs-feed",
     ordinances_override: Optional[list[RawOrdinance]] = None,
     osm_index_override: Optional[BresciaOsmIndex] = None,
+    waze_geocoder_override: Optional[WazeReverseGeocoder] = None,
+    use_waze_geocoder: bool = True,
     analyze_fn: Optional[Callable[[RawOrdinance], OrdinanceAnalysis]] = None,
     now: Optional[datetime] = None,
 ) -> dict:
@@ -561,6 +586,8 @@ def run_sync(
         min_confidence=min_confidence,
         base_pages_url=base_pages_url,
         osm_index_override=osm_index_override,
+        waze_geocoder_override=waze_geocoder_override,
+        use_waze_geocoder=use_waze_geocoder,
         dry_run=False,
         analyzer_engine="gemini-api" if gemini_enabled else "heuristic",
         analyzer_model=gemini_telemetry["model_used"],
@@ -577,9 +604,11 @@ def refine_scheduled_geometries(
     xsd_path: Optional[Path] = DEFAULT_SCHEMA_PATH,
     base_pages_url: str = "https://1cman.github.io/brescia-waze-cifs-feed",
     osm_index_override: Optional[BresciaOsmIndex] = None,
+    waze_geocoder_override: Optional[WazeReverseGeocoder] = None,
+    use_waze_geocoder: bool = True,
     now: Optional[datetime] = None,
 ) -> dict:
-    """Idempotently refine scheduled event polylines (inset, densify, split oneway/loops) without touching active events."""
+    """Idempotently refine scheduled event polylines (inset, densify, split oneway/loops, Waze align) without touching active events."""
     now_dt = (now or datetime.now(ROME_TZ)).astimezone(ROME_TZ)
     now_iso = now_dt.isoformat(timespec="seconds")
 
@@ -593,6 +622,16 @@ def refine_scheduled_geometries(
         osm_index = BresciaOsmIndex(allow_network_geocode=False, boundary=boundary)
         osm_index.load_cache(state_dir / "osm_cache.json")
 
+    waze_geocoder: Optional[WazeReverseGeocoder]
+    if waze_geocoder_override is not None:
+        waze_geocoder = waze_geocoder_override
+    elif use_waze_geocoder:
+        waze_geocoder = WazeReverseGeocoder.from_env(
+            cache_path=state_dir / "waze_streets_cache.json"
+        )
+    else:
+        waze_geocoder = None
+
     updated_events = 0
     split_events = 0
 
@@ -600,25 +639,32 @@ def refine_scheduled_geometries(
         if ev.status != "scheduled":
             continue
         coords = parse_polyline_coords(ev.polyline)
-        parts = osm_index.refine_event_polyline(ev.street, coords, ev.direction)
+        parts = osm_index.refine_event_polyline(
+            ev.street, coords, ev.direction, waze_geocoder=waze_geocoder
+        )
         if len(parts) == 1:
-            new_poly = format_polyline(parts[0][0])
-            new_dir = parts[0][1]
-            if new_poly != ev.polyline or new_dir != ev.direction:
-                ev.polyline = new_poly
-                ev.direction = new_dir
+            part = parts[0]
+            if (
+                part.polyline != ev.polyline
+                or part.direction != ev.direction
+                or part.street_name != ev.street
+            ):
+                ev.polyline = part.polyline
+                ev.direction = part.direction
+                ev.street = part.street_name
                 ev.updatetime = now_iso
                 updated_events += 1
         else:
             base_id = re.sub(r"-P\d+$", "", eid)
             del state_mgr.events[eid]
-            for part_idx, (p_coords, p_dir) in enumerate(parts, start=1):
+            for part_idx, part in enumerate(parts, start=1):
                 new_id = f"{base_id}-P{part_idx}"
                 state_mgr.events[new_id] = ev.model_copy(
                     update={
                         "id": new_id,
-                        "polyline": format_polyline(p_coords),
-                        "direction": p_dir,
+                        "street": part.street_name,
+                        "polyline": part.polyline,
+                        "direction": part.direction,
                         "updatetime": now_iso,
                     }
                 )
@@ -638,9 +684,18 @@ def refine_scheduled_geometries(
         )
 
     state_mgr.save()
+    if waze_geocoder_override is None and waze_geocoder is not None:
+        waze_geocoder.save_cache()
 
     closures_count = sum(1 for e in active_events if e.type == "ROAD_CLOSED")
     incidents_count = sum(1 for e in active_events if e.type != "ROAD_CLOSED")
+    waze_stats = {
+        "waze_geocoder_enabled": bool(waze_geocoder and waze_geocoder.enabled),
+        "waze_api_calls": waze_geocoder.api_calls if waze_geocoder else 0,
+        "waze_cache_hits": waze_geocoder.cache_hits if waze_geocoder else 0,
+        "waze_alignments_applied": waze_geocoder.alignments_applied if waze_geocoder else 0,
+        "waze_errors": waze_geocoder.network_errors[:5] if waze_geocoder else [],
+    }
 
     status_path = docs_dir / "status.json"
     status_payload: dict[str, Any] = {}
@@ -655,6 +710,7 @@ def refine_scheduled_geometries(
             "accepted_events": len(active_events),
             "closures_count": closures_count,
             "incidents_count": incidents_count,
+            **waze_stats,
         }
     )
     status_path.write_text(
@@ -683,4 +739,5 @@ def refine_scheduled_geometries(
         "accepted_events": len(active_events),
         "closures_count": closures_count,
         "incidents_count": incidents_count,
+        **waze_stats,
     }

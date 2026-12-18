@@ -243,6 +243,8 @@ class StateManager:
                     changed = (
                         existing.endtime != w_end_iso
                         or existing.polyline != seg.polyline
+                        or existing.street != seg.street_name
+                        or existing.direction != seg.direction
                         or existing.description != desc
                         or existing.schedule != sched_dict
                         or existing.starttime != final_start

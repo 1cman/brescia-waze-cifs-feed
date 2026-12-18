@@ -2,15 +2,19 @@ from contextlib import redirect_stdout
 from datetime import datetime, timedelta
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlparse
 from zoneinfo import ZoneInfo
 
 from brescia_waze.cifs.state_manager import StateManager
 from brescia_waze.cifs.validator import parse_polyline_coords, validate_feed_directory
 from brescia_waze.cli import load_analyses_map, lookup_osm_street, main as cli_main
 from brescia_waze.geo.osm_snapper import BresciaOsmIndex, OsmWay, haversine_meters
+from brescia_waze.geo.waze_geocoder import WazeReverseGeocoder
 from brescia_waze.models import (
     CifsEvent,
     OrdinanceAnalysis,
@@ -754,6 +758,364 @@ class TestAgentWorkflow(unittest.TestCase):
             self.assertEqual(res2["updated_events"], 0)
             self.assertEqual(res2["split_events"], 0)
             self.assertEqual(res2["accepted_events"], 4)
+
+    def test_apply_precomputed_analyses_with_waze_geocoder_dry_run_and_apply(self) -> None:
+        now_dt = datetime(2026, 12, 17, 7, 30, tzinfo=ROME)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            state_dir = tmp_path / "state"
+            docs_dir = tmp_path / "docs"
+
+            ordinance = _sample_ordinance("7002001", "9510")
+            batch = fetch_pending_ordinances(
+                state_dir=state_dir,
+                ordinances_override=[ordinance],
+                now=now_dt,
+            )
+            analyses = {
+                "7002001": OrdinanceAnalysis(
+                    relevant=True,
+                    reason="Chiusura Via Solferino con controllo Waze",
+                    measures=[
+                        RoadMeasure(
+                            street_name="Via Solferino",
+                            from_landmark="Via Romanino",
+                            to_landmark="Via XX Settembre",
+                            measure_type="ROAD_CLOSED",
+                            subtype="ROAD_CLOSED_CONSTRUCTION",
+                            direction_hint="BOTH_DIRECTIONS",
+                            start_datetime="2026-12-18T08:30:00+01:00",
+                            end_datetime="2026-12-22T17:30:00+01:00",
+                            short_description="Lavori - Ord. 9510/2026",
+                            confidence=0.95,
+                        )
+                    ],
+                )
+            }
+
+            def fake_fetch(geo_self, url: str) -> dict:
+                lat = float(parse_qs(urlparse(url).query)["lat"][0])
+                if lat >= 45.5350:
+                    return {
+                        "radius": 50,
+                        "result": [{"streetNames": ["Via XX Settembre"], "distance": 1.2}],
+                    }
+                return {
+                    "radius": 50,
+                    "result": [{"streetNames": ["Via Solferino"], "distance": 1.1}],
+                }
+
+            secret = "SECRET-APPLY-TOKEN-42"
+            with (
+                patch.dict(os.environ, {"WAZE_REVERSE_GEOCODING_TOKEN": secret}),
+                patch.object(WazeReverseGeocoder, "_fetch_json", new=fake_fetch),
+            ):
+                dry_res = apply_precomputed_analyses(
+                    batch,
+                    analyses,
+                    docs_dir=docs_dir,
+                    state_dir=state_dir,
+                    xsd_path=None,
+                    osm_index_override=_extended_osm_index(),
+                    dry_run=True,
+                    now=now_dt,
+                )
+                self.assertTrue(dry_res["stats"]["waze_geocoder_enabled"])
+                self.assertGreater(dry_res["stats"]["waze_api_calls"], 0)
+                self.assertGreaterEqual(dry_res["stats"]["waze_alignments_applied"], 1)
+                self.assertFalse((state_dir / "waze_streets_cache.json").exists())
+
+                stats = apply_precomputed_analyses(
+                    batch,
+                    analyses,
+                    docs_dir=docs_dir,
+                    state_dir=state_dir,
+                    xsd_path=None,
+                    osm_index_override=_extended_osm_index(),
+                    dry_run=False,
+                    now=now_dt,
+                )
+                self.assertTrue(stats["waze_geocoder_enabled"])
+                self.assertGreater(stats["waze_api_calls"], 0)
+                self.assertEqual(stats["waze_errors"], [])
+                cache_path = state_dir / "waze_streets_cache.json"
+                self.assertTrue(cache_path.exists())
+                self.assertNotIn(secret, cache_path.read_text(encoding="utf-8"))
+
+                mgr = StateManager(state_dir)
+                ev = mgr.events["BS-2026-9510-01"]
+                pts = parse_polyline_coords(ev.polyline)
+                self.assertLess(pts[-1][0], 45.5350)
+
+    def test_refine_scheduled_geometries_with_waze_geocoder_and_idempotency(self) -> None:
+        now_dt = datetime(2026, 12, 17, 22, 0, tzinfo=ROME)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            state_dir = tmp_path / "state"
+            docs_dir = tmp_path / "docs"
+
+            idx = BresciaOsmIndex.from_ways(
+                [
+                    OsmWay(
+                        way_id=9001,
+                        name="Via della Chiesa",
+                        highway="residential",
+                        node_ids=[1, 2],
+                        coords=[(45.560738, 10.197143), (45.559647, 10.196584)],
+                    ),
+                    OsmWay(
+                        way_id=9002,
+                        name="Galleria Tito Speri",
+                        highway="unclassified",
+                        node_ids=[10, 11, 12],
+                        coords=[
+                            (45.540316, 10.223094),
+                            (45.544095, 10.224268),
+                            (45.545058, 10.224567),
+                        ],
+                    ),
+                    OsmWay(
+                        way_id=9005,
+                        name="Via del Castello",
+                        highway="residential",
+                        node_ids=[30, 31, 32],
+                        coords=[
+                            (45.539330, 10.231048),
+                            (45.541714, 10.230627),
+                            (45.542100, 10.228349),
+                        ],
+                    ),
+                ],
+                allow_network_geocode=False,
+            )
+
+            mgr = StateManager(state_dir)
+            active_poly = "45.560738 10.197143 45.559647 10.196584"
+            mgr.events["BS-2026-9354-01"] = CifsEvent(
+                id="BS-2026-9354-01",
+                source_id="2864537",
+                act_number="9354",
+                source_url="https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2864537",
+                creationtime="2026-12-17T10:00:00+01:00",
+                updatetime="2026-12-17T10:00:00+01:00",
+                description="Lavori - Ord. 9354/2026",
+                type="ROAD_CLOSED",
+                subtype="ROAD_CLOSED_CONSTRUCTION",
+                street="Via della Chiesa",
+                polyline=active_poly,
+                direction="ONE_DIRECTION",
+                starttime="2026-12-16T10:00:00+01:00",
+                endtime="2026-12-31T23:59:59+01:00",
+                status="active",
+            )
+            mgr.events["BS-2026-9327-06"] = CifsEvent(
+                id="BS-2026-9327-06",
+                source_id="2863942",
+                act_number="9327",
+                source_url="https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2863942",
+                creationtime="2026-12-17T10:00:00+01:00",
+                updatetime="2026-12-17T10:00:00+01:00",
+                description="Chiusura - Ord. 9327/2026",
+                type="ROAD_CLOSED",
+                subtype="ROAD_CLOSED_EVENT",
+                street="Galleria Tito Speri",
+                polyline="45.540448 10.223135 45.544095 10.224268 45.544933 10.224504",
+                direction="BOTH_DIRECTIONS",
+                starttime="2026-12-20T14:30:00+01:00",
+                endtime="2026-12-20T15:30:00+01:00",
+                status="scheduled",
+            )
+            mgr.events["BS-2026-9327-01-P1"] = CifsEvent(
+                id="BS-2026-9327-01-P1",
+                source_id="2863942",
+                act_number="9327",
+                source_url="https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2863942",
+                creationtime="2026-12-17T10:00:00+01:00",
+                updatetime="2026-12-17T10:00:00+01:00",
+                description="Chiusura - Ord. 9327/2026",
+                type="ROAD_CLOSED",
+                subtype="ROAD_CLOSED_EVENT",
+                street="Via del Castello",
+                polyline="45.539464 10.231024 45.541714 10.230627 45.542100 10.228349",
+                direction="BOTH_DIRECTIONS",
+                starttime="2026-12-20T14:30:00+01:00",
+                endtime="2026-12-20T15:30:00+01:00",
+                status="scheduled",
+            )
+            mgr.save()
+
+            def fake_fetch(geo_self, url: str) -> dict:
+                qs = parse_qs(urlparse(url).query)
+                lat = float(qs["lat"][0])
+                lon = float(qs["lon"][0])
+                if lon < 10.226:
+                    # Galleria Tito Speri zone
+                    if lat > 45.544095:
+                        return {
+                            "radius": 50,
+                            "result": [{"streetNames": ["Via Tito Speri"], "distance": 1.3}],
+                        }
+                    return {
+                        "radius": 50,
+                        "result": [{"streetNames": ["Galleria Tito Speri"], "distance": 1.1}],
+                    }
+                # Via del Castello zone
+                if lat < 45.5406:
+                    return {
+                        "radius": 50,
+                        "result": [{"streetNames": ["Via Brigida Avogadro"], "distance": 1.5}],
+                    }
+                return {
+                    "radius": 50,
+                    "result": [{"streetNames": ["Via del Castello"], "distance": 1.2}],
+                }
+
+            secret = "WAZE-REFINE-SECRET-99"
+            with (
+                patch.dict(os.environ, {"WAZE_REVERSE_GEOCODING_TOKEN": secret}),
+                patch.object(WazeReverseGeocoder, "_fetch_json", new=fake_fetch),
+            ):
+                res1 = refine_scheduled_geometries(
+                    docs_dir=docs_dir,
+                    state_dir=state_dir,
+                    xsd_path=None,
+                    osm_index_override=idx,
+                    now=now_dt,
+                )
+                self.assertTrue(res1["waze_geocoder_enabled"])
+                self.assertEqual(res1["updated_events"], 2)
+                self.assertEqual(res1["split_events"], 0)
+                self.assertGreater(res1["waze_api_calls"], 0)
+                self.assertGreaterEqual(res1["waze_alignments_applied"], 2)
+
+                reloaded = StateManager(state_dir)
+                self.assertEqual(reloaded.events["BS-2026-9354-01"].polyline, active_poly)
+                speri_pts = parse_polyline_coords(reloaded.events["BS-2026-9327-06"].polyline)
+                self.assertLess(speri_pts[-1][0], 45.544095)
+                castello_pts = parse_polyline_coords(reloaded.events["BS-2026-9327-01-P1"].polyline)
+                self.assertGreater(castello_pts[0][0], 45.5406)
+
+                cache_file = state_dir / "waze_streets_cache.json"
+                self.assertTrue(cache_file.exists())
+                self.assertNotIn(secret, cache_file.read_text(encoding="utf-8"))
+
+                # Second run must use persisted cache only: zero API calls and zero updates
+                res2 = refine_scheduled_geometries(
+                    docs_dir=docs_dir,
+                    state_dir=state_dir,
+                    xsd_path=None,
+                    osm_index_override=idx,
+                    now=now_dt,
+                )
+                self.assertEqual(res2["updated_events"], 0)
+                self.assertEqual(res2["split_events"], 0)
+                self.assertEqual(res2["waze_api_calls"], 0)
+                self.assertGreaterEqual(res2["waze_cache_hits"], 4)
+
+    def test_cli_waze_reverse_geocode_and_no_waze_geocode_flag(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            state_dir = tmp_path / "state"
+            docs_dir = tmp_path / "docs"
+            state_dir.mkdir(parents=True, exist_ok=True)
+            (state_dir / "osm_cache.json").write_text(
+                json.dumps({"schema_version": 1, "scope": "test", "ways": []}, indent=2),
+                encoding="utf-8",
+            )
+
+            # 1. Without token -> disabled, exit code 1
+            buf_off = io.StringIO()
+            with (
+                patch.dict(os.environ, {"WAZE_REVERSE_GEOCODING_TOKEN": ""}),
+                redirect_stdout(buf_off),
+            ):
+                rc_off = cli_main(
+                    [
+                        "waze-reverse-geocode",
+                        "--lat",
+                        "45.540448",
+                        "--lon",
+                        "10.223135",
+                        "--state-dir",
+                        str(state_dir),
+                    ]
+                )
+            self.assertEqual(rc_off, 1)
+            payload_off = json.loads(buf_off.getvalue())
+            self.assertFalse(payload_off["enabled"])
+            self.assertEqual(payload_off["candidates"], [])
+
+            # 2. With mocked network + --save-cache -> exit code 0, persists cache
+            def fake_fetch(geo_self, url: str) -> dict:
+                return {
+                    "radius": 50,
+                    "result": [{"streetNames": ["Galleria Tito Speri"], "distance": 1.4}],
+                }
+
+            buf_on = io.StringIO()
+            with (
+                patch.dict(os.environ, {"WAZE_REVERSE_GEOCODING_TOKEN": "CLI-TOK"}),
+                patch.object(WazeReverseGeocoder, "_fetch_json", new=fake_fetch),
+                redirect_stdout(buf_on),
+            ):
+                rc_on = cli_main(
+                    [
+                        "waze-reverse-geocode",
+                        "--lat",
+                        "45.540448",
+                        "--lon",
+                        "10.223135",
+                        "--state-dir",
+                        str(state_dir),
+                        "--save-cache",
+                    ]
+                )
+            self.assertEqual(rc_on, 0)
+            payload_on = json.loads(buf_on.getvalue())
+            self.assertTrue(payload_on["enabled"])
+            self.assertEqual(payload_on["candidates"][0]["street_names"], ["Galleria Tito Speri"])
+            self.assertTrue((state_dir / "waze_streets_cache.json").exists())
+
+            # 3. refine-geometries --no-waze-geocode skips Waze even when token is set
+            mgr = StateManager(state_dir)
+            mgr.events["BS-2026-9999-01"] = CifsEvent(
+                id="BS-2026-9999-01",
+                source_id="999999",
+                act_number="9999",
+                source_url="https://albopretorio.comune.brescia.it/",
+                creationtime="2026-12-17T10:00:00+01:00",
+                updatetime="2026-12-17T10:00:00+01:00",
+                description="Test - Ord. 9999/2026",
+                type="ROAD_CLOSED",
+                subtype="ROAD_CLOSED_EVENT",
+                street="Via Solferino",
+                polyline="45.534120 10.215430 45.535200 10.217400",
+                direction="BOTH_DIRECTIONS",
+                starttime="2026-12-25T10:00:00+01:00",
+                endtime="2026-12-25T18:00:00+01:00",
+                status="scheduled",
+            )
+            mgr.save()
+
+            buf_no = io.StringIO()
+            with (
+                patch.dict(os.environ, {"WAZE_REVERSE_GEOCODING_TOKEN": "CLI-TOK"}),
+                redirect_stdout(buf_no),
+            ):
+                rc_ref = cli_main(
+                    [
+                        "refine-geometries",
+                        "--docs-dir",
+                        str(docs_dir),
+                        "--state-dir",
+                        str(state_dir),
+                        "--no-waze-geocode",
+                    ]
+                )
+            self.assertEqual(rc_ref, 0)
+            ref_stats = json.loads(buf_no.getvalue())
+            self.assertFalse(ref_stats["waze_geocoder_enabled"])
+            self.assertEqual(ref_stats["waze_api_calls"], 0)
 
 
 if __name__ == "__main__":

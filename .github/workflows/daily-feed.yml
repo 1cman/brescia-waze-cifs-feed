@@ -75,6 +75,7 @@ jobs:
         if: inputs.probe_only != true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WAZE_REVERSE_GEOCODING_TOKEN: ${{ secrets.WAZE_REVERSE_GEOCODING_TOKEN }}
         run: |
           python -m brescia_waze.cli sync \
             --max-pages 3 \

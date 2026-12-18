@@ -46,3 +46,13 @@ NOMINATIM_ENDPOINT = "https://nominatim.openstreetmap.org/search"
 DEFAULT_DOCS_DIR = Path("docs")
 DEFAULT_STATE_DIR = Path("state")
 DEFAULT_SCHEMA_PATH = Path("schemas/cifsv2.xsd")
+
+WAZE_REVERSE_GEOCODING_URL = (
+    "https://www.waze.com/row-partnerhub-api/waze-map/streetsInfo"
+)
+WAZE_REVERSE_GEOCODING_ENV = "WAZE_REVERSE_GEOCODING_TOKEN"
+WAZE_SNAP_MAX_METERS = 25.0
+WAZE_AMBIGUITY_MARGIN_METERS = 3.0
+WAZE_BOUNDARY_BUFFER_METERS = 8.0
+WAZE_BINARY_SEARCH_TOL_METERS = 5.0
+

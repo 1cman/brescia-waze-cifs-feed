@@ -1732,7 +1732,10 @@ class BresciaOsmIndex:
         return None, pt
 
     def resolve_measure(
-        self, measure: RoadMeasure
+        self,
+        measure: RoadMeasure,
+        *,
+        waze_geocoder: Optional[Any] = None,
     ) -> tuple[list[ResolvedSegment], float, str]:
         """Snap a RoadMeasure to Brescia OSM street geometry."""
         canonical_name, ways, ambig_err = self.find_street_ways_checked(measure.street_name)
@@ -1884,15 +1887,24 @@ class BresciaOsmIndex:
                 for chunk in chunks:
                     chunk = inset_polyline_endpoints(chunk)
                     chunk = densify_polyline(chunk)
+                    seg_street = canonical_name
+                    if waze_geocoder is not None and waze_geocoder.enabled:
+                        aligned = waze_geocoder.align_polyline(canonical_name, chunk)
+                        if (
+                            aligned.aligned
+                            and polyline_length_meters(aligned.coords) >= MIN_POLYLINE_METERS
+                        ):
+                            chunk = aligned.coords
+                            seg_street = aligned.street_name
                     clen = polyline_length_meters(chunk)
                     if clen < MIN_POLYLINE_METERS:
                         continue
                     if self.boundary is not None and not self.boundary.contains_way(chunk):
-                        logger.warning("Dropping out-of-boundary segment for %s", canonical_name)
+                        logger.warning("Dropping out-of-boundary segment for %s", seg_street)
                         continue
                     resolved.append(
                         ResolvedSegment(
-                            street_name=canonical_name,
+                            street_name=seg_street,
                             polyline=format_polyline(chunk),
                             coords=chunk,
                             direction=run_dir,
@@ -1911,29 +1923,66 @@ class BresciaOsmIndex:
         street_name: str,
         coords: list[tuple[float, float]],
         default_direction: DirectionType,
-    ) -> list[tuple[list[tuple[float, float]], DirectionType]]:
-        """Refine an existing event polyline (split oneway/loops, inset boundary endpoints, densify)."""
+        *,
+        waze_geocoder: Optional[Any] = None,
+    ) -> list[ResolvedSegment]:
+        """Refine an existing event polyline (split oneway/loops, inset boundary endpoints, densify, align to Waze)."""
         _, ways = self.find_street_ways(street_name)
+        candidates: list[tuple[list[tuple[float, float]], DirectionType]] = []
         if not ways or len(coords) < 2:
-            return [(densify_polyline(coords), default_direction)]
+            candidates = [(densify_polyline(coords), default_direction)]
+        else:
+            brefs = _boundary_endpoint_coords(ways)
+            runs = _split_coords_by_oneway(coords, ways, default_direction)
+            for rc, rd in runs:
+                subparts = _split_closed_loop_polyline(rc)
+                for sp in subparts:
+                    in_s = (
+                        _near_any_point(sp[0], brefs)
+                        or len(subparts) > 1
+                        or len(runs) > 1
+                    )
+                    in_e = (
+                        _near_any_point(sp[-1], brefs)
+                        or len(subparts) > 1
+                        or len(runs) > 1
+                    )
+                    sp = inset_polyline_endpoints(sp, inset_start=in_s, inset_end=in_e)
+                    sp = densify_polyline(sp)
+                    if polyline_length_meters(sp) < MIN_POLYLINE_METERS:
+                        continue
+                    if self.boundary is not None and not self.boundary.contains_way(sp):
+                        continue
+                    candidates.append((sp, rd))
+            if not candidates:
+                candidates = [(densify_polyline(coords), default_direction)]
 
-        brefs = _boundary_endpoint_coords(ways)
-        runs = _split_coords_by_oneway(coords, ways, default_direction)
-        refined: list[tuple[list[tuple[float, float]], DirectionType]] = []
-        for rc, rd in runs:
-            subparts = _split_closed_loop_polyline(rc)
-            for sp in subparts:
-                in_s = _near_any_point(sp[0], brefs) or len(subparts) > 1 or len(runs) > 1
-                in_e = _near_any_point(sp[-1], brefs) or len(subparts) > 1 or len(runs) > 1
-                sp = inset_polyline_endpoints(sp, inset_start=in_s, inset_end=in_e)
-                sp = densify_polyline(sp)
-                if polyline_length_meters(sp) < MIN_POLYLINE_METERS:
-                    continue
-                if self.boundary is not None and not self.boundary.contains_way(sp):
-                    continue
-                refined.append((sp, rd))
+        refined: list[ResolvedSegment] = []
+        for sp, rd in candidates:
+            seg_street = street_name
+            if waze_geocoder is not None and waze_geocoder.enabled and len(sp) >= 2:
+                aligned = waze_geocoder.align_polyline(street_name, sp)
+                if (
+                    aligned.aligned
+                    and polyline_length_meters(aligned.coords) >= MIN_POLYLINE_METERS
+                    and (
+                        self.boundary is None
+                        or self.boundary.contains_way(aligned.coords)
+                    )
+                ):
+                    sp = aligned.coords
+                    seg_street = aligned.street_name
+            refined.append(
+                ResolvedSegment(
+                    street_name=seg_street,
+                    polyline=format_polyline(sp),
+                    coords=sp,
+                    direction=rd,
+                    length_meters=polyline_length_meters(sp),
+                )
+            )
 
-        return refined or [(densify_polyline(coords), default_direction)]
+        return refined
 
 
 def _parse_overpass_elements(data: dict[str, Any]) -> list[OsmWay]:

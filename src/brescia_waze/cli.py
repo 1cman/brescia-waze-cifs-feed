@@ -23,6 +23,7 @@ from brescia_waze.geo.osm_snapper import (
     BresciaOsmIndex,
     normalize_street_name,
 )
+from brescia_waze.geo.waze_geocoder import WazeReverseGeocoder
 from brescia_waze.models import OrdinanceAnalysis, PendingBatch, ReviewItem
 from brescia_waze.pipeline import (
     apply_precomputed_analyses,
@@ -195,6 +196,7 @@ def _cmd_apply_analyses(args: argparse.Namespace) -> int:
         xsd_path=Path(args.xsd) if args.xsd else None,
         min_confidence=args.min_confidence,
         base_pages_url=args.base_pages_url,
+        use_waze_geocoder=not bool(args.no_waze_geocode),
         dry_run=bool(args.dry_run),
         analyzer_engine="antigravity-agent",
         analyzer_model=args.analyzer_model,
@@ -222,6 +224,7 @@ def _cmd_sync(args: argparse.Namespace) -> int:
         max_acts=args.max_acts,
         min_confidence=args.min_confidence,
         base_pages_url=args.base_pages_url,
+        use_waze_geocoder=not bool(args.no_waze_geocode),
     )
     print(json.dumps(stats, indent=2, ensure_ascii=False))
     return 0
@@ -267,9 +270,36 @@ def _cmd_refine_geometries(args: argparse.Namespace) -> int:
         state_dir=Path(args.state_dir),
         xsd_path=Path(args.xsd) if args.xsd else None,
         base_pages_url=args.base_pages_url,
+        use_waze_geocoder=not bool(args.no_waze_geocode),
     )
     print(json.dumps(stats, indent=2, ensure_ascii=False))
     return 0
+
+
+def _cmd_waze_reverse_geocode(args: argparse.Namespace) -> int:
+    state_dir = Path(args.state_dir)
+    geocoder = WazeReverseGeocoder.from_env(
+        cache_path=state_dir / "waze_streets_cache.json"
+    )
+    res = geocoder.reverse_geocode(args.lat, args.lon)
+    if args.save_cache:
+        geocoder.save_cache()
+    payload = {
+        "enabled": geocoder.enabled,
+        "lat": round(float(args.lat), 6),
+        "lon": round(float(args.lon), 6),
+        "candidates": (
+            [
+                {"street_names": c.street_names, "distance": c.distance}
+                for c in res.candidates
+            ]
+            if res is not None
+            else []
+        ),
+        "network_errors": geocoder.network_errors,
+    }
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
+    return 0 if res is not None else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -309,6 +339,7 @@ def main(argv: list[str] | None = None) -> int:
         default="https://1cman.github.io/brescia-waze-cifs-feed",
     )
     p_apply.add_argument("--dry-run", action="store_true")
+    p_apply.add_argument("--no-waze-geocode", action="store_true")
     p_apply.add_argument("--analyzer-model", default="Antigravity Agent (Flash)")
     p_apply.set_defaults(func=_cmd_apply_analyses)
 
@@ -332,6 +363,7 @@ def main(argv: list[str] | None = None) -> int:
         "--base-pages-url",
         default="https://1cman.github.io/brescia-waze-cifs-feed",
     )
+    p_sync.add_argument("--no-waze-geocode", action="store_true")
     p_sync.set_defaults(func=_cmd_sync)
 
     p_val = sub.add_parser("validate", help="Validate generated CIFS feeds")
@@ -359,7 +391,18 @@ def main(argv: list[str] | None = None) -> int:
         "--base-pages-url",
         default="https://1cman.github.io/brescia-waze-cifs-feed",
     )
+    p_ref.add_argument("--no-waze-geocode", action="store_true")
     p_ref.set_defaults(func=_cmd_refine_geometries)
+
+    p_waze = sub.add_parser(
+        "waze-reverse-geocode",
+        help="Query Waze Partner Hub streetsInfo reverse geocoding for a coordinate",
+    )
+    p_waze.add_argument("--lat", type=float, required=True)
+    p_waze.add_argument("--lon", type=float, required=True)
+    p_waze.add_argument("--state-dir", default=str(DEFAULT_STATE_DIR))
+    p_waze.add_argument("--save-cache", action="store_true")
+    p_waze.set_defaults(func=_cmd_waze_reverse_geocode)
 
     args = parser.parse_args(argv)
     return int(args.func(args))
