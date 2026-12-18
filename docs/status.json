@@ -1,10 +1,10 @@
 {
-  "timestamp": "2026-12-18T01:21:46+01:00",
+  "timestamp": "2026-12-18T07:01:54+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
   "gemini_enabled": false,
-  "fetched_candidates": 22,
+  "fetched_candidates": 20,
   "newly_analyzed": 0,
   "relevant_acts": 0,
   "accepted_events": 32,
@@ -22,6 +22,11 @@
   "osm_overpass_ways": 0,
   "osm_nominatim_ways": 0,
   "osm_errors": [],
+  "waze_geocoder_enabled": false,
+  "waze_api_calls": 0,
+  "waze_cache_hits": 0,
+  "waze_alignments_applied": 0,
+  "waze_errors": [],
   "albo_probe_summary": [
     {
       "source_id": "2869053",
@@ -63,10 +68,5 @@
       "attachments_count": 1,
       "pdf_chars": 917
     }
-  ],
-  "waze_geocoder_enabled": true,
-  "waze_api_calls": 0,
-  "waze_cache_hits": 56,
-  "waze_alignments_applied": 0,
-  "waze_errors": []
+  ]
 }
