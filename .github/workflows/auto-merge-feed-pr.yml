@@ -1,0 +1,118 @@
+name: Auto-merge Daily Feed PR
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: auto-merge-feed-pr-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  auto-merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'feed-update/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify PR and auto-merge daily feed update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+
+          PR_JSON=$(gh api \
+            -X GET "repos/${REPO}/pulls" \
+            -f state="open" \
+            -f base="main" \
+            -f head="${REPO_OWNER}:${HEAD_BRANCH}")
+
+          PR_COUNT=$(jq 'length' <<< "$PR_JSON")
+          if [ "$PR_COUNT" -ne 1 ]; then
+            echo "Expected exactly 1 open PR for ${REPO_OWNER}:${HEAD_BRANCH} -> main, found ${PR_COUNT}. Skipping."
+            exit 0
+          fi
+
+          PR_NUMBER=$(jq -r '.[0].number' <<< "$PR_JSON")
+          PR_AUTHOR=$(jq -r '.[0].user.login' <<< "$PR_JSON")
+          PR_DRAFT=$(jq -r '.[0].draft' <<< "$PR_JSON")
+          PR_HEAD_SHA=$(jq -r '.[0].head.sha' <<< "$PR_JSON")
+          PR_HEAD_REPO=$(jq -r '.[0].head.repo.full_name' <<< "$PR_JSON")
+          PR_BASE_REF=$(jq -r '.[0].base.ref' <<< "$PR_JSON")
+
+          if [ "$PR_HEAD_REPO" != "$REPO" ]; then
+            echo "PR #${PR_NUMBER} is from external repo (${PR_HEAD_REPO}). Refusing auto-merge."
+            exit 1
+          fi
+
+          if [ "$PR_BASE_REF" != "main" ]; then
+            echo "PR #${PR_NUMBER} base is ${PR_BASE_REF}, not main. Refusing auto-merge."
+            exit 1
+          fi
+
+          if [ "$PR_AUTHOR" != "$REPO_OWNER" ]; then
+            echo "PR #${PR_NUMBER} author is ${PR_AUTHOR}, expected ${REPO_OWNER}. Refusing auto-merge."
+            exit 1
+          fi
+
+          if [ "$PR_DRAFT" = "true" ]; then
+            echo "PR #${PR_NUMBER} is a draft. Skipping auto-merge."
+            exit 0
+          fi
+
+          if [ "$PR_HEAD_SHA" != "$HEAD_SHA" ]; then
+            echo "PR #${PR_NUMBER} head SHA (${PR_HEAD_SHA}) does not match tested CI SHA (${HEAD_SHA}). Skipping."
+            exit 0
+          fi
+
+          FILES=$(gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files?per_page=100" --jq '.[].filename')
+          if [ -z "$FILES" ]; then
+            echo "PR #${PR_NUMBER} has no changed files. Refusing auto-merge."
+            exit 1
+          fi
+
+          while IFS= read -r file; do
+            case "$file" in
+              docs/*|state/*)
+                if [[ "$file" == *".."* ]]; then
+                  echo "Disallowed path traversal in PR #${PR_NUMBER}: ${file}"
+                  exit 1
+                fi
+                ;;
+              *)
+                echo "Disallowed file outside docs/ and state/ in PR #${PR_NUMBER}: ${file}"
+                exit 1
+                ;;
+            esac
+          done <<< "$FILES"
+
+          echo "All safety checks passed for PR #${PR_NUMBER} (${HEAD_BRANCH} @ ${HEAD_SHA}). Merging..."
+          if ! gh api -X PUT "repos/${REPO}/pulls/${PR_NUMBER}/merge" \
+            -f sha="${HEAD_SHA}" \
+            -f merge_method="merge"; then
+            echo "Initial merge attempt failed; waiting 10s for GitHub mergeability check and retrying once..."
+            sleep 10
+            gh api -X PUT "repos/${REPO}/pulls/${PR_NUMBER}/merge" \
+              -f sha="${HEAD_SHA}" \
+              -f merge_method="merge"
+          fi
+
+          echo "PR #${PR_NUMBER} merged into main. Deleting temporary branch ${HEAD_BRANCH}..."
+          gh api -X DELETE "repos/${REPO}/git/refs/heads/${HEAD_BRANCH}" || echo "Branch ${HEAD_BRANCH} already deleted or not removable."
+
+          echo "Triggering Deploy Waze CIFS Feeds to GitHub Pages on main..."
+          gh api -X POST "repos/${REPO}/actions/workflows/deploy-pages.yml/dispatches" \
+            -f ref="main"
+          echo "Done."

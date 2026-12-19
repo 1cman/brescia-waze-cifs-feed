@@ -189,23 +189,25 @@ git commit -m "chore: aggiorna feed Waze CIFS Brescia (Antigravity Agent)"
 git push origin main
 ```
 
-3. **Fallback se `git push origin main` restituisce `HTTP 403`**: esegui il push su un branch giornaliero e apri una Pull Request (con fallback REST API se GraphQL restituisce `HTTP 403`):
+3. **Fallback se `git push origin main` restituisce `HTTP 403`**: esegui il push su un branch giornaliero univoco (`feed-update/*`) e apri una Pull Request (con fallback REST API se GraphQL restituisce `HTTP 403`):
 
 ```bash
-BRANCH="feed-update/$(date +%Y-%m-%d)"
+BRANCH="feed-update/$(date -u +%Y-%m-%d-%H%M%S)"
 git checkout -b "$BRANCH"
 git push -u origin "$BRANCH"
 ```
 
 ```bash
 gh pr create --base main --head "$BRANCH" \
-  --title "chore: aggiorna feed Waze CIFS Brescia ($(date +%Y-%m-%d))" \
+  --title "chore: aggiorna feed Waze CIFS Brescia ($(date -u +%Y-%m-%d))" \
   --body "Aggiornamento giornaliero automatico dei feed Waze CIFS v2 tramite Antigravity Agent." \
 || gh api -X POST repos/1cman/brescia-waze-cifs-feed/pulls \
-  -f title="chore: aggiorna feed Waze CIFS Brescia ($(date +%Y-%m-%d))" \
+  -f title="chore: aggiorna feed Waze CIFS Brescia ($(date -u +%Y-%m-%d))" \
   -f body="Aggiornamento giornaliero automatico dei feed Waze CIFS v2 tramite Antigravity Agent." \
   -f head="$BRANCH" -f base=main
 ```
+
+> **Auto-merge e deploy automatici:** una volta aperta la PR `feed-update/*`, il workflow `.github/workflows/auto-merge-feed-pr.yml` si attiva automaticamente al termine positivo di `CI`, verifica che siano modificati solo file in `docs/` e `state/`, effettua il merge su `main`, elimina il branch temporaneo e avvia `.github/workflows/deploy-pages.yml` su `main` senza richiedere intervento manuale.
 
 Se `state/` e `docs/` non hanno modifiche, non creare commit vuoti.
 
@@ -215,4 +217,4 @@ Rispondi in italiano con un riepilogo sintetico:
 - Candidati letti dall'Albo Pretorio e nuovi atti analizzati oggi
 - Eventi attivi nel feed (`closures_count` chiusure `ROAD_CLOSED` + `incidents_count` cantieri `HAZARD`)
 - Eventuali ordinanze rimaste in `docs/review_needed.json` (con numero atto, via e motivo)
-- Esito validazione XSD e stato del `git push` (che attiva automaticamente `.github/workflows/deploy-pages.yml`).
+- Esito validazione XSD e stato del `git push` (su `main` attiva `.github/workflows/deploy-pages.yml`; in caso di fallback PR `feed-update/*`, auto-merge e deploy su GitHub Pages procedono automaticamente dopo il passaggio di `CI`).

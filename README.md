@@ -11,7 +11,7 @@ Pipeline automatica (**Antigravity Cloud Automation** + GitHub + GitHub Pages) c
    - suddivide ordinanze multi-strada in eventi distinti per singola via ed esclude i soli divieti di sosta,
    - esegue un passaggio `--dry-run` e verifica eventuali refusi toponomastici su OpenStreetMap Brescia tramite `lookup-osm-street` prima di applicare l'aggiornamento definitivo.
 4. **Snapping stradale su OpenStreetMap (Overpass + Nominatim)**: `apply-analyses` genera polilinee dense aderenti al grafo stradale veicolare di Brescia (30 m – 20 km), esclude aree pedonali/rotatorie e rispetta i sensi unici.
-5. **Gestione stato, validazione rigorosa e deploy**: congela `id` e `starttime` degli eventi già attivi, verifica il feed XML contro [`schemas/cifsv2.xsd`](schemas/cifsv2.xsd), esegue commit e push su `main`, attivando il workflow leggero [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) che ri-valida con `xmllint` e pubblica su **GitHub Pages**.
+5. **Gestione stato, validazione rigorosa e deploy**: congela `id` e `starttime` degli eventi già attivi, verifica il feed XML contro [`schemas/cifsv2.xsd`](schemas/cifsv2.xsd), esegue commit e push su `main`, attivando il workflow leggero [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) che ri-valida con `xmllint` e pubblica su **GitHub Pages**. Se il push diretto su `main` viene bloccato, l'agente apre una PR `feed-update/*` che viene mergiata automaticamente da [`.github/workflows/auto-merge-feed-pr.yml`](.github/workflows/auto-merge-feed-pr.yml) al termine positivo di `CI`, avviando poi il deploy su GitHub Pages.
 
 ## Configurazione su Antigravity (Cloud Automation)
 
