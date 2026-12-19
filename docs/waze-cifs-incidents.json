@@ -19,30 +19,6 @@
       "endtime": "2026-12-29T12:00:00+01:00"
     },
     {
-      "id": "BS-2026-9290-01",
-      "creationtime": "2026-12-17T16:11:16+01:00",
-      "updatetime": "2026-12-17T16:11:16+01:00",
-      "type": "HAZARD",
-      "subtype": "HAZARD_ON_ROAD_CONSTRUCTION",
-      "description": "Lavori scavo - Ord. 9290/2026",
-      "street": "Via della Musia",
-      "polyline": "45.521234 10.291263 45.521757 10.291457",
-      "direction": "BOTH_DIRECTIONS",
-      "location": {
-        "street": "Via della Musia",
-        "polyline": "45.521234 10.291263 45.521757 10.291457",
-        "direction": "BOTH_DIRECTIONS"
-      },
-      "starttime": "2026-12-15T08:00:00+01:00",
-      "endtime": "2026-12-18T17:30:00+01:00",
-      "schedule": {
-        "monday": "08:00-17:30",
-        "tuesday": "08:00-17:30",
-        "wednesday": "08:00-17:30",
-        "thursday": "08:00-17:30"
-      }
-    },
-    {
       "id": "BS-2026-9293-01",
       "creationtime": "2026-12-17T16:11:16+01:00",
       "updatetime": "2026-12-17T16:11:16+01:00",

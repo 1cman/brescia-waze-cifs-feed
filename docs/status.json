@@ -1,25 +1,25 @@
 {
-  "timestamp": "2026-12-18T15:05:02+01:00",
+  "timestamp": "2026-12-19T07:06:05+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
   "gemini_enabled": false,
-  "fetched_candidates": 17,
-  "newly_analyzed": 2,
-  "relevant_acts": 1,
-  "accepted_events": 41,
+  "fetched_candidates": 16,
+  "newly_analyzed": 5,
+  "relevant_acts": 0,
+  "accepted_events": 40,
   "review_needed_count": 0,
   "closures_count": 34,
-  "incidents_count": 7,
+  "incidents_count": 6,
   "gemini_model": "Antigravity Agent (Flash)",
   "gemini_calls_succeeded": 0,
   "gemini_calls_failed": 0,
   "gemini_last_error": null,
-  "osm_ways_loaded": 673,
-  "osm_streets_indexed": 115,
-  "osm_boundary_loaded": true,
-  "osm_cache_hits": 669,
-  "osm_overpass_ways": 4,
+  "osm_ways_loaded": 0,
+  "osm_streets_indexed": 0,
+  "osm_boundary_loaded": false,
+  "osm_cache_hits": 0,
+  "osm_overpass_ways": 0,
   "osm_nominatim_ways": 0,
   "osm_errors": [],
   "waze_geocoder_enabled": false,
@@ -29,44 +29,44 @@
   "waze_errors": [],
   "albo_probe_summary": [
     {
-      "source_id": "2870105",
-      "act": "9442/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI IN VIA TRIESTE N",
-      "attachments_count": 1,
-      "pdf_chars": 4119
-    },
-    {
-      "source_id": "2870011",
-      "act": "9441/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DEL C",
-      "attachments_count": 1,
-      "pdf_chars": 10527
-    },
-    {
-      "source_id": "2869053",
-      "act": "9412/2026",
+      "source_id": "2871586",
+      "act": "9488/2026",
       "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
-      "title": "REALIZZAZIONE DI SEGNALETICA ORIZZONTALE E VERTICALE NELL’AMBITO DEL PROGETTO DI VIABILITÀ RELATIVO ALL'AMPLIAMENTO DELL",
+      "title": "SELEZIONE INTERNA DI PROGRESSIONE VERTICALE TRA LE AREE AI SENSI DELL’ART. 13, COMMI 6, 7 E 8, DEL CCNL FUNZIONI LOCALI ",
       "attachments_count": 4,
-      "pdf_chars": 1101
+      "pdf_chars": 8824
     },
     {
-      "source_id": "2869003",
-      "act": "9401/2026",
+      "source_id": "2871550",
+      "act": "9476/2026",
       "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
-      "title": "INDENNITÀ DI CIVICO RISTORO RELATIVA AD INTERFERENZE CON IL TRASPORTO PUBBLICO DEI LAVORI DI MANOMISSIONE DEL SUOLO PUBB",
+      "title": "BO 302/2026 - AFFIDAMENTO DIRETTO ALL’OPERATORE ECONOMICO OFFICINA DELLE IDEE DI CHERUBINI ENNIO PER LA FORNITURA DI NR.",
       "attachments_count": 4,
-      "pdf_chars": 1053
+      "pdf_chars": 5950
     },
     {
-      "source_id": "2868011",
-      "act": "507433/2026",
+      "source_id": "2871497",
+      "act": "9465/2026",
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "REVOCA ORDINANZA PROT. N.0507433/2026 DEL 16/12/2026. ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI T",
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA MILANO 99 - PROVVEDIMENTI LIMITATIVI AL TRAFFI",
       "attachments_count": 1,
-      "pdf_chars": 903
+      "pdf_chars": 5829
+    },
+    {
+      "source_id": "2871347",
+      "act": "9463/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – C.SO MARTIRI DELLA LIBERTÀ - PROVVEDIMENTI LIMITAT",
+      "attachments_count": 1,
+      "pdf_chars": 5858
+    },
+    {
+      "source_id": "2871345",
+      "act": "9462/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – CORSO CAVOUR - PROVVEDIMENTI LIMITATIVI ALA SOSTA ",
+      "attachments_count": 1,
+      "pdf_chars": 5798
     }
   ]
 }

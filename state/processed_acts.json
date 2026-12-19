@@ -280,6 +280,46 @@
       "status": "accepted",
       "note": "",
       "updated_at": "2026-12-18T15:05:26+01:00"
+    },
+    "2871586": {
+      "act_number": "9488",
+      "act_year": 2026,
+      "title": "SELEZIONE INTERNA DI PROGRESSIONE VERTICALE TRA LE AREE AI SENSI DELL’ART. 13, COMMI 6, 7 E 8, DEL CCNL FUNZIONI LOCALI DEL 16.11.2022 COSÌ COME MODIFICATO DALL’ART. 12 DEL CCNL FUNZIONI LOCALI DEL 23",
+      "status": "ignored",
+      "note": "Determinazione dirigenziale di progressione verticale del personale di Polizia Locale, non riguarda la viabilità.",
+      "updated_at": "2026-12-19T07:06:05+01:00"
+    },
+    "2871550": {
+      "act_number": "9476",
+      "act_year": 2026,
+      "title": "BO 302/2026 - AFFIDAMENTO DIRETTO ALL’OPERATORE ECONOMICO OFFICINA DELLE IDEE DI CHERUBINI ENNIO PER LA FORNITURA DI NR. 1000 PEZZI DISTINTIVI SAGOMATI IN PLEXIGLASS COLOR BIANCO SPESSORE 5MM 63X76 MM",
+      "status": "ignored",
+      "note": "Determinazione dirigenziale di affidamento fornitura distintivi per Polizia Locale, non riguarda la viabilità.",
+      "updated_at": "2026-12-19T07:06:05+01:00"
+    },
+    "2871497": {
+      "act_number": "9465",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA MILANO 99 - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 28 DICEMBRE 2026, PER UNA DURATA PRESUNTA DI 1 GIORNO, NELLA FASCIA ORARI",
+      "status": "ignored",
+      "note": "Ordinanza relativa esclusivamente alla chiusura della pista ciclabile e pedonale sul lato sud di Via Milano civ. 99 (e divieto di sosta), senza impatto sulla carreggiata veicolare.",
+      "updated_at": "2026-12-19T07:06:05+01:00"
+    },
+    "2871347": {
+      "act_number": "9463",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – C.SO MARTIRI DELLA LIBERTÀ - PROVVEDIMENTI LIMITATIVI ALA SOSTA DEL 28 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 4 ORE, NELLA FASCI",
+      "status": "ignored",
+      "note": "Ordinanza relativa esclusivamente a divieto di sosta con rimozione forzata per uno stallo su Corso Martiri della Libertà fronte civ. 31, senza modifiche alla circolazione veicolare.",
+      "updated_at": "2026-12-19T07:06:05+01:00"
+    },
+    "2871345": {
+      "act_number": "9462",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – CORSO CAVOUR - PROVVEDIMENTI LIMITATIVI ALA SOSTA DEL 28 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 4 ORE, NELLA FASCIA ORARIA DALLE",
+      "status": "ignored",
+      "note": "Ordinanza relativa esclusivamente a divieto di sosta con rimozione forzata per uno stallo su Corso Cavour fronte civ. 25, senza modifiche alla circolazione veicolare.",
+      "updated_at": "2026-12-19T07:06:05+01:00"
     }
   }
 }
