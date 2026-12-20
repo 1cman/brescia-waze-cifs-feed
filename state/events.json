@@ -221,39 +221,6 @@
       "confidence": 0.78,
       "status": "scheduled"
     },
-    "BS-2026-9290-01": {
-      "id": "BS-2026-9290-01",
-      "source_id": "2861825",
-      "act_number": "9290",
-      "source_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2861825",
-      "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6368004&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "creationtime": "2026-12-17T16:11:16+01:00",
-      "updatetime": "2026-12-17T16:11:16+01:00",
-      "description": "Lavori scavo - Ord. 9290/2026",
-      "type": "HAZARD",
-      "subtype": "HAZARD_ON_ROAD_CONSTRUCTION",
-      "street": "Via della Musia",
-      "polyline": "45.521234 10.291263 45.521757 10.291457",
-      "direction": "BOTH_DIRECTIONS",
-      "starttime": "2026-12-15T08:00:00+01:00",
-      "endtime": "2026-12-18T17:30:00+01:00",
-      "schedule": {
-        "monday": [
-          "08:00-17:30"
-        ],
-        "tuesday": [
-          "08:00-17:30"
-        ],
-        "wednesday": [
-          "08:00-17:30"
-        ],
-        "thursday": [
-          "08:00-17:30"
-        ]
-      },
-      "confidence": 0.82,
-      "status": "expired"
-    },
     "BS-2026-9293-01": {
       "id": "BS-2026-9293-01",
       "source_id": "2861910",
@@ -704,7 +671,7 @@
       "endtime": "2026-12-19T19:00:00+01:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "expired"
     },
     "BS-2026-9441-02": {
       "id": "BS-2026-9441-02",
@@ -724,7 +691,7 @@
       "endtime": "2026-12-19T17:00:00+01:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "expired"
     },
     "BS-2026-9441-03": {
       "id": "BS-2026-9441-03",
@@ -744,7 +711,7 @@
       "endtime": "2026-12-19T17:00:00+01:00",
       "schedule": {},
       "confidence": 0.85,
-      "status": "scheduled"
+      "status": "expired"
     },
     "BS-2026-9441-04": {
       "id": "BS-2026-9441-04",
@@ -764,7 +731,7 @@
       "endtime": "2026-12-19T17:00:00+01:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "expired"
     },
     "BS-2026-9441-05": {
       "id": "BS-2026-9441-05",
@@ -784,7 +751,7 @@
       "endtime": "2026-12-19T17:00:00+01:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "expired"
     },
     "BS-2026-9441-06": {
       "id": "BS-2026-9441-06",
@@ -804,7 +771,7 @@
       "endtime": "2026-12-19T17:00:00+01:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "expired"
     },
     "BS-2026-9441-07": {
       "id": "BS-2026-9441-07",
@@ -824,7 +791,7 @@
       "endtime": "2026-12-19T17:00:00+01:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "expired"
     },
     "BS-2026-9441-08": {
       "id": "BS-2026-9441-08",
@@ -844,7 +811,7 @@
       "endtime": "2026-12-19T17:00:00+01:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "expired"
     }
   }
 }
