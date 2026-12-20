@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-19T07:06:05+01:00",
+  "timestamp": "2026-12-20T07:12:53+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
   "gemini_enabled": false,
   "fetched_candidates": 16,
-  "newly_analyzed": 5,
+  "newly_analyzed": 0,
   "relevant_acts": 0,
-  "accepted_events": 40,
+  "accepted_events": 32,
   "review_needed_count": 0,
-  "closures_count": 34,
+  "closures_count": 26,
   "incidents_count": 6,
   "gemini_model": "Antigravity Agent (Flash)",
   "gemini_calls_succeeded": 0,
@@ -34,7 +34,7 @@
       "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
       "title": "SELEZIONE INTERNA DI PROGRESSIONE VERTICALE TRA LE AREE AI SENSI DELL’ART. 13, COMMI 6, 7 E 8, DEL CCNL FUNZIONI LOCALI ",
       "attachments_count": 4,
-      "pdf_chars": 8824
+      "pdf_chars": 1256
     },
     {
       "source_id": "2871550",
@@ -42,7 +42,7 @@
       "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
       "title": "BO 302/2026 - AFFIDAMENTO DIRETTO ALL’OPERATORE ECONOMICO OFFICINA DELLE IDEE DI CHERUBINI ENNIO PER LA FORNITURA DI NR.",
       "attachments_count": 4,
-      "pdf_chars": 5950
+      "pdf_chars": 1149
     },
     {
       "source_id": "2871497",
@@ -50,7 +50,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA MILANO 99 - PROVVEDIMENTI LIMITATIVI AL TRAFFI",
       "attachments_count": 1,
-      "pdf_chars": 5829
+      "pdf_chars": 904
     },
     {
       "source_id": "2871347",
@@ -58,7 +58,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – C.SO MARTIRI DELLA LIBERTÀ - PROVVEDIMENTI LIMITAT",
       "attachments_count": 1,
-      "pdf_chars": 5858
+      "pdf_chars": 911
     },
     {
       "source_id": "2871345",
@@ -66,7 +66,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – CORSO CAVOUR - PROVVEDIMENTI LIMITATIVI ALA SOSTA ",
       "attachments_count": 1,
-      "pdf_chars": 5798
+      "pdf_chars": 889
     }
   ]
 }
