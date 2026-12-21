@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T07:12:53+01:00",
+  "timestamp": "2026-12-21T07:14:48+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
@@ -7,9 +7,9 @@
   "fetched_candidates": 16,
   "newly_analyzed": 0,
   "relevant_acts": 0,
-  "accepted_events": 32,
+  "accepted_events": 9,
   "review_needed_count": 0,
-  "closures_count": 26,
+  "closures_count": 3,
   "incidents_count": 6,
   "gemini_model": "Antigravity Agent (Flash)",
   "gemini_calls_succeeded": 0,
