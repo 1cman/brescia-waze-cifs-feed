@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<incidents timestamp="2026-12-21T07:14:48+01:00">
+<incidents timestamp="2026-12-22T07:13:49+01:00">
   <incident id="BS-2026-9249-01">
     <creationtime>2026-12-17T16:11:16+01:00</creationtime>
     <updatetime>2026-12-17T16:11:16+01:00</updatetime>
@@ -23,21 +23,6 @@
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-15T08:00:00+01:00</starttime>
     <endtime>2026-12-24T23:59:59+01:00</endtime>
-  </incident>
-  <incident id="BS-2026-9324-01">
-    <creationtime>2026-12-17T16:23:36+01:00</creationtime>
-    <updatetime>2026-12-18T01:21:19+01:00</updatetime>
-    <type>HAZARD</type>
-    <subtype>HAZARD_ON_ROAD_LANE_CLOSED</subtype>
-    <description>Lavori - Ord. 9324/2026</description>
-    <street>Via Gerolamo Rovetta</street>
-    <polyline>45.538592 10.234527 45.538746 10.234195 45.538842 10.233990</polyline>
-    <direction>BOTH_DIRECTIONS</direction>
-    <starttime>2026-12-21T09:00:00+01:00</starttime>
-    <endtime>2026-12-21T18:00:00+01:00</endtime>
-    <schedule>
-      <monday>09:00-18:00</monday>
-    </schedule>
   </incident>
   <incident id="BS-2026-9371-02">
     <creationtime>2026-12-17T16:11:16+01:00</creationtime>
@@ -63,19 +48,33 @@
     <starttime>2026-12-21T08:00:00+01:00</starttime>
     <endtime>2027-07-28T23:59:59+02:00</endtime>
   </incident>
-  <incident id="BS-2026-9383-01">
-    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
-    <updatetime>2026-12-17T16:11:16+01:00</updatetime>
+  <incident id="BS-2026-9505-01">
+    <creationtime>2026-12-22T07:12:29+01:00</creationtime>
+    <updatetime>2026-12-22T07:12:29+01:00</updatetime>
     <type>HAZARD</type>
-    <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
-    <description>Lavori - Ord. 9383/2026</description>
-    <street>Via Panoramica</street>
-    <polyline>45.541659 10.235092 45.541505 10.235411 45.541437 10.235523 45.541353 10.235634 45.541312 10.235675</polyline>
+    <subtype>HAZARD_ON_ROAD_LANE_CLOSED</subtype>
+    <description>Senso unico alternato - Ord. 9505/2026</description>
+    <street>Via Villa Glori</street>
+    <polyline>45.543035 10.192661 45.543100 10.192694 45.543391 10.192843</polyline>
     <direction>BOTH_DIRECTIONS</direction>
     <starttime>2026-12-21T08:00:00+01:00</starttime>
-    <endtime>2026-12-21T18:00:00+01:00</endtime>
+    <endtime>2026-12-28T23:59:59+01:00</endtime>
+  </incident>
+  <incident id="BS-2026-9506-01">
+    <creationtime>2026-12-22T07:12:29+01:00</creationtime>
+    <updatetime>2026-12-22T07:12:29+01:00</updatetime>
+    <type>HAZARD</type>
+    <subtype>HAZARD_ON_ROAD_LANE_CLOSED</subtype>
+    <description>Senso unico alternato - Ord. 9506/2026</description>
+    <street>Via San Faustino</street>
+    <polyline>45.542043 10.219488 45.541944 10.219484 45.541765 10.219486 45.541726 10.219479 45.541666 10.219463</polyline>
+    <direction>BOTH_DIRECTIONS</direction>
+    <starttime>2026-12-21T08:00:00+01:00</starttime>
+    <endtime>2026-12-23T17:00:00+01:00</endtime>
     <schedule>
-      <monday>08:00-18:00</monday>
+      <monday>08:00-17:00</monday>
+      <tuesday>08:00-17:00</tuesday>
+      <wednesday>08:00-17:00</wednesday>
     </schedule>
   </incident>
 </incidents>

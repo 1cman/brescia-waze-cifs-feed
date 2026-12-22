@@ -1,27 +1,29 @@
 {
-  "timestamp": "2026-12-21T07:14:48+01:00",
+  "timestamp": "2026-12-22T07:12:29+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
   "gemini_enabled": false,
-  "fetched_candidates": 16,
-  "newly_analyzed": 0,
-  "relevant_acts": 0,
+  "fetched_candidates": 20,
+  "newly_analyzed": 9,
+  "relevant_acts": 5,
   "accepted_events": 9,
-  "review_needed_count": 0,
+  "review_needed_count": 1,
   "closures_count": 3,
   "incidents_count": 6,
   "gemini_model": "Antigravity Agent (Flash)",
   "gemini_calls_succeeded": 0,
   "gemini_calls_failed": 0,
   "gemini_last_error": null,
-  "osm_ways_loaded": 0,
-  "osm_streets_indexed": 0,
-  "osm_boundary_loaded": false,
-  "osm_cache_hits": 0,
+  "osm_ways_loaded": 701,
+  "osm_streets_indexed": 119,
+  "osm_boundary_loaded": true,
+  "osm_cache_hits": 673,
   "osm_overpass_ways": 0,
-  "osm_nominatim_ways": 0,
-  "osm_errors": [],
+  "osm_nominatim_ways": 28,
+  "osm_errors": [
+    "Overpass unavailable for batch (Francesco, Marziale, Villa)"
+  ],
   "waze_geocoder_enabled": false,
   "waze_api_calls": 0,
   "waze_cache_hits": 0,
@@ -29,44 +31,44 @@
   "waze_errors": [],
   "albo_probe_summary": [
     {
-      "source_id": "2871586",
-      "act": "9488/2026",
+      "source_id": "2873414",
+      "act": "9531/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "DIVIETO DI INTRODURRE PETARDI, GIOCHI PIRICI, BOMBOLETTE SPRAY URTICANTI E OGGETTI POTENZIALMENTE PERICOLOSI NELL’AREA D",
+      "attachments_count": 2,
+      "pdf_chars": 12734
+    },
+    {
+      "source_id": "2873314",
+      "act": "9527/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA L. DA VINCI - PROVVEDIMENTI LIMITATIVI AL TRAF",
+      "attachments_count": 1,
+      "pdf_chars": 6538
+    },
+    {
+      "source_id": "2872439",
+      "act": "9517/2026",
       "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
-      "title": "SELEZIONE INTERNA DI PROGRESSIONE VERTICALE TRA LE AREE AI SENSI DELL’ART. 13, COMMI 6, 7 E 8, DEL CCNL FUNZIONI LOCALI ",
+      "title": "BO 329/2026 - AFFIDAMENTO DIRETTO DELLA FORNITURA DI N. 3 TENDE LANCO A DISPIEGAMENTO RAPIDO MOD. RES 18 E RES 27, COMPL",
       "attachments_count": 4,
-      "pdf_chars": 1256
+      "pdf_chars": 5983
     },
     {
-      "source_id": "2871550",
-      "act": "9476/2026",
+      "source_id": "2872436",
+      "act": "9516/2026",
       "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
-      "title": "BO 302/2026 - AFFIDAMENTO DIRETTO ALL’OPERATORE ECONOMICO OFFICINA DELLE IDEE DI CHERUBINI ENNIO PER LA FORNITURA DI NR.",
+      "title": "BO 312/2026 - AFFIDAMENTO DIRETTO ALL’OPERATORE ECONOMICO PMP ADVERTISING PER LA FORNITURA DI GADGET PROGETTO EDUCASTRAD",
       "attachments_count": 4,
-      "pdf_chars": 1149
+      "pdf_chars": 5986
     },
     {
-      "source_id": "2871497",
-      "act": "9465/2026",
+      "source_id": "2872246",
+      "act": "9510/2026",
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA MILANO 99 - PROVVEDIMENTI LIMITATIVI AL TRAFFI",
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI IN VIA LONATI NE",
       "attachments_count": 1,
-      "pdf_chars": 904
-    },
-    {
-      "source_id": "2871347",
-      "act": "9463/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – C.SO MARTIRI DELLA LIBERTÀ - PROVVEDIMENTI LIMITAT",
-      "attachments_count": 1,
-      "pdf_chars": 911
-    },
-    {
-      "source_id": "2871345",
-      "act": "9462/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – CORSO CAVOUR - PROVVEDIMENTI LIMITATIVI ALA SOSTA ",
-      "attachments_count": 1,
-      "pdf_chars": 889
+      "pdf_chars": 3902
     }
   ]
 }

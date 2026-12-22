@@ -320,6 +320,78 @@
       "status": "ignored",
       "note": "Ordinanza relativa esclusivamente a divieto di sosta con rimozione forzata per uno stallo su Corso Cavour fronte civ. 25, senza modifiche alla circolazione veicolare.",
       "updated_at": "2026-12-19T07:06:05+01:00"
+    },
+    "2873414": {
+      "act_number": "9531",
+      "act_year": 2026,
+      "title": "DIVIETO DI INTRODURRE PETARDI, GIOCHI PIRICI, BOMBOLETTE SPRAY URTICANTI E OGGETTI POTENZIALMENTE PERICOLOSI NELL’AREA DELLA MANIFESTAZIONE “CAPODANNO IN PIAZZA” PRESSO PIAZZA VITTORIA “CAPODANNO IN C",
+      "status": "ignored",
+      "note": "Ordinanza sindacale di divieto di introdurre petardi, giochi pirici e bombolette spray urticanti nelle aree delle manifestazioni di Capodanno; non modifica la circolazione veicolare.",
+      "updated_at": "2026-12-22T07:13:41+01:00"
+    },
+    "2873314": {
+      "act_number": "9527",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA L. DA VINCI - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 21 DICEMBRE 2026, PER UNA DURATA PRESUNTA DI 1 GIORNO. (N. ELIXFORMS 23",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-22T07:13:41+01:00"
+    },
+    "2872439": {
+      "act_number": "9517",
+      "act_year": 2026,
+      "title": "BO 329/2026 - AFFIDAMENTO DIRETTO DELLA FORNITURA DI N. 3 TENDE LANCO A DISPIEGAMENTO RAPIDO MOD. RES 18 E RES 27, COMPLETE DI RELATIVI IMPIANTI E ACCESSORI, IMBALLAGGIO, TRASPORTO E CONSEGNA, PER IL ",
+      "status": "ignored",
+      "note": "Determinazione dirigenziale di affidamento fornitura tende per Protezione Civile; non modifica la viabilità.",
+      "updated_at": "2026-12-22T07:13:41+01:00"
+    },
+    "2872436": {
+      "act_number": "9516",
+      "act_year": 2026,
+      "title": "BO 312/2026 - AFFIDAMENTO DIRETTO ALL’OPERATORE ECONOMICO PMP ADVERTISING PER LA FORNITURA DI GADGET PROGETTO EDUCASTRADA DI NR. 1000 MATITE, NR. 1000 BRACCIALETTI, NR. 1000 ORSETTI PORTACHIAVI PER IL",
+      "status": "ignored",
+      "note": "Determinazione dirigenziale di affidamento fornitura gadget progetto Educastrada; non modifica la viabilità.",
+      "updated_at": "2026-12-22T07:13:41+01:00"
+    },
+    "2872246": {
+      "act_number": "9510",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI IN VIA LONATI NELL’AMBITO DELLA MANIFESTAZIONE “RADUNO AUTO STORICHE” DEL 27.12.2026",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-22T07:13:44+01:00"
+    },
+    "2872014": {
+      "act_number": "9507",
+      "act_year": 2026,
+      "title": "RIF.0512693/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI IN CENTRO STORICO NELL’AMBITO DELLE RIPRESE VIDEO ORGANIZZATE DA VOLKSWAGEN EU",
+      "status": "ignored",
+      "note": "Autorizzazione in deroga al transito e alla sosta per veicoli dell'organizzazione riprese video Volkswagen Eurocar; nessuna chiusura o limitazione al traffico ordinario.",
+      "updated_at": "2026-12-22T07:13:44+01:00"
+    },
+    "2871854": {
+      "act_number": "9506",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA SAN FAUSTINO E VIA RUA CONFETTORA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO E ALLA SOSTA PER I GIORNI 21 - 22 - 23 DICEMBRE 2026,",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-22T07:13:45+01:00"
+    },
+    "2871787": {
+      "act_number": "9505",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI – VIA VILLA GLORI - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DALLE ORE 8,00 DEL 21 DICEMBRE 2026 AL 28 DICEMBRE 2026, PER LA DURATA DI 8",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-22T07:13:47+01:00"
+    },
+    "2871782": {
+      "act_number": "9501",
+      "act_year": 2026,
+      "title": "ORDINANZA DI TEMPORANEI PROVVEDIMENTI VIABILISTICI IN VIA TRIESTE E VIA PAGANORA NELL’AMBITO DELL’ATTIVITÀ DELLA FONDAZIONE DEL TEATRO GRANDE, PREVISTA DA GENNAIO 2027 A DICEMBRE 2027",
+      "status": "review",
+      "note": "",
+      "updated_at": "2026-12-22T07:13:49+01:00"
     }
   }
 }
