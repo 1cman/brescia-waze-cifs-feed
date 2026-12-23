@@ -112,6 +112,24 @@
         "tuesday": "08:00-17:00",
         "wednesday": "08:00-17:00"
       }
+    },
+    {
+      "id": "BS-2026-9548-01",
+      "creationtime": "2026-12-23T07:05:09+01:00",
+      "updatetime": "2026-12-23T07:05:09+01:00",
+      "type": "HAZARD",
+      "subtype": "HAZARD_ON_ROAD_CONSTRUCTION",
+      "description": "Restringimento - Ord. 9548/2026",
+      "street": "Via Costalunga",
+      "polyline": "45.552306 10.232414 45.552484 10.232323 45.552536 10.232325 45.552561 10.232377 45.552563 10.232428 45.552543 10.232501",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via Costalunga",
+        "polyline": "45.552306 10.232414 45.552484 10.232323 45.552536 10.232325 45.552561 10.232377 45.552563 10.232428 45.552543 10.232501",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2026-12-28T08:00:00+01:00",
+      "endtime": "2026-12-28T16:00:00+01:00"
     }
   ]
 }

@@ -392,6 +392,30 @@
       "status": "review",
       "note": "",
       "updated_at": "2026-12-22T07:13:49+01:00"
+    },
+    "2875549": {
+      "act_number": "9549",
+      "act_year": 2026,
+      "title": "RIF.0516179/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI IN CENTRO STORICO NELL’AMBITO DELLE RIPRESE VIDEO ORGANIZZATE PER LA TRASMISSI",
+      "status": "ignored",
+      "note": "Solo divieto di sosta con rimozione forzata e autorizzazione alla sosta per riprese televisive in Piazza Tebaldo Brusato, senza modifiche alla circolazione veicolare.",
+      "updated_at": "2026-12-23T07:05:10+01:00"
+    },
+    "2875462": {
+      "act_number": "9548",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA COSTALUNGA E VIA SAN ROCCHINO - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 28 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 1 GIORNO,",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-23T07:05:10+01:00"
+    },
+    "2874821": {
+      "act_number": "9543",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE SETTORE MOBILITÀ PER L'ISTITUZIONE DI N. 1 SPAZIO PUBBLICO PER LA SOSTA DEI VEICOLI AL SERVIZIO DELLE PERSONE DISABILI IN VIA VIA X GIORNATE (COD. 2576) IN CORRISPONDEN",
+      "status": "ignored",
+      "note": "Istituzione di un solo stallo di sosta riservato alle persone disabili in Via X Giornate civico 89, senza modifiche alla circolazione veicolare.",
+      "updated_at": "2026-12-23T07:05:10+01:00"
     }
   }
 }

@@ -41,30 +41,6 @@
       "confidence": 0.85,
       "status": "active"
     },
-    "BS-2026-9324-01": {
-      "id": "BS-2026-9324-01",
-      "source_id": "2863813",
-      "act_number": "9324",
-      "source_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2863813",
-      "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6373225&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "creationtime": "2026-12-17T16:23:36+01:00",
-      "updatetime": "2026-12-18T01:21:19+01:00",
-      "description": "Lavori - Ord. 9324/2026",
-      "type": "HAZARD",
-      "subtype": "HAZARD_ON_ROAD_LANE_CLOSED",
-      "street": "Via Gerolamo Rovetta",
-      "polyline": "45.538592 10.234527 45.538746 10.234195 45.538842 10.233990",
-      "direction": "BOTH_DIRECTIONS",
-      "starttime": "2026-12-21T09:00:00+01:00",
-      "endtime": "2026-12-21T18:00:00+01:00",
-      "schedule": {
-        "monday": [
-          "09:00-18:00"
-        ]
-      },
-      "confidence": 0.95,
-      "status": "expired"
-    },
     "BS-2026-9354-01": {
       "id": "BS-2026-9354-01",
       "source_id": "2864537",
@@ -84,30 +60,6 @@
       "schedule": {},
       "confidence": 0.9,
       "status": "active"
-    },
-    "BS-2026-9365-01": {
-      "id": "BS-2026-9365-01",
-      "source_id": "2865183",
-      "act_number": "9365",
-      "source_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2865183",
-      "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6376847&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "creationtime": "2026-12-17T16:11:16+01:00",
-      "updatetime": "2026-12-18T01:21:19+01:00",
-      "description": "Lavori fognatura - Ord. 9365/2026",
-      "type": "ROAD_CLOSED",
-      "subtype": "ROAD_CLOSED_CONSTRUCTION",
-      "street": "Via Quinta, Villaggio Badia",
-      "polyline": "45.550197 10.161110 45.550155 10.161432 45.550101 10.161868",
-      "direction": "BOTH_DIRECTIONS",
-      "starttime": "2026-12-21T09:00:00+01:00",
-      "endtime": "2026-12-21T17:00:00+01:00",
-      "schedule": {
-        "sunday": [
-          "09:00-17:00"
-        ]
-      },
-      "confidence": 0.82,
-      "status": "expired"
     },
     "BS-2026-9371-01": {
       "id": "BS-2026-9371-01",
@@ -168,30 +120,6 @@
       "schedule": {},
       "confidence": 0.9,
       "status": "active"
-    },
-    "BS-2026-9383-01": {
-      "id": "BS-2026-9383-01",
-      "source_id": "2866069",
-      "act_number": "9383",
-      "source_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2866069",
-      "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6378931&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "creationtime": "2026-12-17T16:11:16+01:00",
-      "updatetime": "2026-12-17T16:11:16+01:00",
-      "description": "Lavori - Ord. 9383/2026",
-      "type": "HAZARD",
-      "subtype": "HAZARD_ON_ROAD_CONSTRUCTION",
-      "street": "Via Panoramica",
-      "polyline": "45.541659 10.235092 45.541505 10.235411 45.541437 10.235523 45.541353 10.235634 45.541312 10.235675",
-      "direction": "BOTH_DIRECTIONS",
-      "starttime": "2026-12-21T08:00:00+01:00",
-      "endtime": "2026-12-21T18:00:00+01:00",
-      "schedule": {
-        "monday": [
-          "08:00-18:00"
-        ]
-      },
-      "confidence": 0.82,
-      "status": "expired"
     },
     "BS-2026-9505-01": {
       "id": "BS-2026-9505-01",
@@ -263,25 +191,25 @@
       "confidence": 0.82,
       "status": "scheduled"
     },
-    "BS-2026-9527-01": {
-      "id": "BS-2026-9527-01",
-      "source_id": "2873314",
-      "act_number": "9527",
-      "source_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2873314",
-      "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6401141&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "creationtime": "2026-12-22T07:12:29+01:00",
-      "updatetime": "2026-12-22T07:12:29+01:00",
-      "description": "Lavori corsia - Ord. 9527/2026",
+    "BS-2026-9548-01": {
+      "id": "BS-2026-9548-01",
+      "source_id": "2875462",
+      "act_number": "9548",
+      "source_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2875462",
+      "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6406397&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
+      "creationtime": "2026-12-23T07:05:09+01:00",
+      "updatetime": "2026-12-23T07:05:09+01:00",
+      "description": "Restringimento - Ord. 9548/2026",
       "type": "HAZARD",
-      "subtype": "HAZARD_ON_ROAD_LANE_CLOSED",
-      "street": "Via Leonardo da Vinci",
-      "polyline": "45.545369 10.219959 45.545376 10.219905 45.545383 10.219855 45.545390 10.219810 45.545426 10.219606 45.545457 10.219434",
-      "direction": "ONE_DIRECTION",
-      "starttime": "2026-12-21T09:00:00+01:00",
-      "endtime": "2026-12-21T17:00:00+01:00",
+      "subtype": "HAZARD_ON_ROAD_CONSTRUCTION",
+      "street": "Via Costalunga",
+      "polyline": "45.552306 10.232414 45.552484 10.232323 45.552536 10.232325 45.552561 10.232377 45.552563 10.232428 45.552543 10.232501",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-28T08:00:00+01:00",
+      "endtime": "2026-12-28T16:00:00+01:00",
       "schedule": {},
       "confidence": 0.82,
-      "status": "expired"
+      "status": "scheduled"
     }
   }
 }
