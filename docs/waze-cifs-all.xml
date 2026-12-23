@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<incidents timestamp="2026-12-22T07:13:49+01:00">
+<incidents timestamp="2026-12-23T07:05:10+01:00">
   <incident id="BS-2026-9249-01">
     <creationtime>2026-12-17T16:11:16+01:00</creationtime>
     <updatetime>2026-12-17T16:11:16+01:00</updatetime>
@@ -112,5 +112,17 @@
     <direction>ONE_DIRECTION</direction>
     <starttime>2026-12-27T08:00:00+01:00</starttime>
     <endtime>2026-12-27T13:00:00+01:00</endtime>
+  </incident>
+  <incident id="BS-2026-9548-01">
+    <creationtime>2026-12-23T07:05:09+01:00</creationtime>
+    <updatetime>2026-12-23T07:05:09+01:00</updatetime>
+    <type>HAZARD</type>
+    <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
+    <description>Restringimento - Ord. 9548/2026</description>
+    <street>Via Costalunga</street>
+    <polyline>45.552306 10.232414 45.552484 10.232323 45.552536 10.232325 45.552561 10.232377 45.552563 10.232428 45.552543 10.232501</polyline>
+    <direction>BOTH_DIRECTIONS</direction>
+    <starttime>2026-12-28T08:00:00+01:00</starttime>
+    <endtime>2026-12-28T16:00:00+01:00</endtime>
   </incident>
 </incidents>
