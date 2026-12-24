@@ -392,6 +392,94 @@
       "status": "review",
       "note": "",
       "updated_at": "2026-12-22T07:13:49+01:00"
+    },
+    "2878745": {
+      "act_number": "9610",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA C. CATTANEO - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 28 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 1 GIORNO, NELLA FASCIA ORAR",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-24T07:31:06+01:00"
+    },
+    "2878102": {
+      "act_number": "9588",
+      "act_year": 2026,
+      "title": "AREA TRANSIZIONE ECOLOGICA, AMBIENTE E MOBILITÀ. SETTORE MOBILITÀ. APPROVAZIONE INDIRIZZI E CRITERI PER L’AVVIO DELLA CO-PROGETTAZIONE PER LA REALIZZAZIONE DELL’AZIONE 6. “UN MOSAICO PER LE SCUOLE”, N",
+      "status": "ignored",
+      "note": "Delibera di Giunta per indirizzi e criteri di co-progettazione 'Un MOSAICO per le scuole'; nessuna modifica alla circolazione veicolare.",
+      "updated_at": "2026-12-24T07:31:06+01:00"
+    },
+    "2878099": {
+      "act_number": "9587",
+      "act_year": 2026,
+      "title": "AREA TRANSIZIONE ECOLOGICA, AMBIENTE E MOBILITÀ. SETTORE MOBILITÀ. APPROVAZIONE PIANO SPOSTAMENTO CASA LAVORO DEL PERSONALE DIPENDENTE DEL COMUNE DI BRESCIA - ANNO 2026.",
+      "status": "ignored",
+      "note": "Delibera di Giunta di approvazione del Piano Spostamento Casa Lavoro (PSCL) 2026 del personale dipendente; nessuna modifica alla circolazione veicolare.",
+      "updated_at": "2026-12-24T07:31:06+01:00"
+    },
+    "2878093": {
+      "act_number": "9585",
+      "act_year": 2026,
+      "title": "AREA TRANSIZIONE ECOLOGICA, AMBIENTE E MOBILITÀ. SETTORE MOBILITÀ. RINNOVO DELL’ACCORDO CON BRESCIA TRASPORTI S.P.A. PER LA PROMOZIONE DEL TRASPORTO PUBBLICO NEGLI SPOSTAMENTI CASA-LAVORO-CASA PER IL ",
+      "status": "ignored",
+      "note": "Delibera di Giunta di rinnovo accordo con Brescia Trasporti S.p.A. per il trasporto pubblico dei dipendenti; nessuna modifica alla circolazione veicolare.",
+      "updated_at": "2026-12-24T07:31:06+01:00"
+    },
+    "2878039": {
+      "act_number": "9567",
+      "act_year": 2026,
+      "title": "AREA TRANSIZIONE ECOLOGICA, AMBIENTE E MOBILITÀ. SETTORE MOBILITÀ. MOBILITÀ SICURA 2026 - INTERVENTI DI ELIMINAZIONE BARRIERE ARCHITETTONICHE E TRAFFIC CALMING PER IL MIGLIORAMENTO DELL'ACCESSIBILITÀ ",
+      "status": "ignored",
+      "note": "Delibera di Giunta di approvazione progetto esecutivo 'Mobilità sicura 2026' (barriere architettoniche e fermate TPL) senza ordinanze o date di cantiere.",
+      "updated_at": "2026-12-24T07:31:06+01:00"
+    },
+    "2878036": {
+      "act_number": "9566",
+      "act_year": 2026,
+      "title": "AREA TRANSIZIONE ECOLOGICA, AMBIENTE E MOBILITÀ. SETTORE MOBILITÀ. APPROVAZIONE NUOVO PROGETTO DI VIABILITÀ RELATIVO ALL'AMPLIAMENTO DELLA ZONA A TRAFFICO LIMITATO IN VIA SAN FAUSTINO E VIA TOSIO E PR",
+      "status": "ignored",
+      "note": "Delibera di Giunta di approvazione progetto di ampliamento ZTL Via San Faustino e Via Tosio con avvio generico a gennaio previa autorizzazione ministeriale; nessuna ordinanza stradale operativa con date definite.",
+      "updated_at": "2026-12-24T07:31:06+01:00"
+    },
+    "2877340": {
+      "act_number": "9565",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DELLE MANIFESTAZIONI “CAPODANNO IN PIAZZA DELLA VITTORIA”, “CAPODANNO IN CASTELLO” E",
+      "status": "partial_review",
+      "note": "",
+      "updated_at": "2026-12-24T07:31:30+01:00"
+    },
+    "2877005": {
+      "act_number": "9564",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI IN CENTRO STORICO PER IL MANTENIMENTO DELLA CONFIGURAZIONE DEL MERCATO SETTIMANALE EMPORIUM DEL S",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-24T07:31:34+01:00"
+    },
+    "2875549": {
+      "act_number": "9549",
+      "act_year": 2026,
+      "title": "RIF.0516179/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI IN CENTRO STORICO NELL’AMBITO DELLE RIPRESE VIDEO ORGANIZZATE PER LA TRASMISSI",
+      "status": "ignored",
+      "note": "Ordinanza relativa esclusivamente a divieto di sosta con rimozione forzata e autorizzazione alla sosta in Piazza Tebaldo Brusato lato Ovest per riprese televisive 'Best deal'; nessuna limitazione alla circolazione veicolare.",
+      "updated_at": "2026-12-24T07:31:34+01:00"
+    },
+    "2875462": {
+      "act_number": "9548",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA COSTALUNGA E VIA SAN ROCCHINO - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 28 DICEMBRE 2026, PER LA DURATA PRESUNTA DI 1 GIORNO,",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-24T07:31:35+01:00"
+    },
+    "2874821": {
+      "act_number": "9543",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE SETTORE MOBILITÀ PER L'ISTITUZIONE DI N. 1 SPAZIO PUBBLICO PER LA SOSTA DEI VEICOLI AL SERVIZIO DELLE PERSONE DISABILI IN VIA VIA X GIORNATE (COD. 2576) IN CORRISPONDEN",
+      "status": "ignored",
+      "note": "Istituzione di un singolo stallo di sosta per persone disabili in Via Dieci Giornate civ. 89; nessuna modifica alla circolazione veicolare.",
+      "updated_at": "2026-12-24T07:31:35+01:00"
     }
   }
 }

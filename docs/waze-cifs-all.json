@@ -127,29 +127,6 @@
       "endtime": "2026-12-28T23:59:59+01:00"
     },
     {
-      "id": "BS-2026-9506-01",
-      "creationtime": "2026-12-22T07:12:29+01:00",
-      "updatetime": "2026-12-22T07:12:29+01:00",
-      "type": "HAZARD",
-      "subtype": "HAZARD_ON_ROAD_LANE_CLOSED",
-      "description": "Senso unico alternato - Ord. 9506/2026",
-      "street": "Via San Faustino",
-      "polyline": "45.542043 10.219488 45.541944 10.219484 45.541765 10.219486 45.541726 10.219479 45.541666 10.219463",
-      "direction": "BOTH_DIRECTIONS",
-      "location": {
-        "street": "Via San Faustino",
-        "polyline": "45.542043 10.219488 45.541944 10.219484 45.541765 10.219486 45.541726 10.219479 45.541666 10.219463",
-        "direction": "BOTH_DIRECTIONS"
-      },
-      "starttime": "2026-12-21T08:00:00+01:00",
-      "endtime": "2026-12-23T17:00:00+01:00",
-      "schedule": {
-        "monday": "08:00-17:00",
-        "tuesday": "08:00-17:00",
-        "wednesday": "08:00-17:00"
-      }
-    },
-    {
       "id": "BS-2026-9510-01",
       "creationtime": "2026-12-22T07:12:29+01:00",
       "updatetime": "2026-12-22T07:12:29+01:00",
@@ -166,6 +143,657 @@
       },
       "starttime": "2026-12-27T08:00:00+01:00",
       "endtime": "2026-12-27T13:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9548-01",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "HAZARD",
+      "subtype": "HAZARD_ON_ROAD_LANE_CLOSED",
+      "description": "Restringimento - Ord. 9548/2026",
+      "street": "Via Costalunga",
+      "polyline": "45.552306 10.232414 45.552484 10.232323 45.552536 10.232325 45.552561 10.232377 45.552563 10.232428 45.552543 10.232501",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via Costalunga",
+        "polyline": "45.552306 10.232414 45.552484 10.232323 45.552536 10.232325 45.552561 10.232377 45.552563 10.232428 45.552543 10.232501",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2026-12-28T08:00:00+01:00",
+      "endtime": "2026-12-28T16:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9564-01",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Mercato Emporium - Ord. 9564/2026",
+      "street": "Via San Faustino",
+      "polyline": "45.543614 10.219753 45.543581 10.219757 45.543460 10.219782 45.543330 10.219831 45.543194 10.219936 45.543167 10.219952 45.543102 10.219981 45.543007 10.219997 45.542913 10.219995 45.542819 10.219977 45.542718 10.219926 45.542493 10.219755 45.542399 10.219694 45.542274 10.219587 45.542193 10.219539 45.542169 10.219515 45.542067 10.219489 45.541944 10.219484 45.541765 10.219486 45.541726 10.219479 45.541503 10.219420 45.541440 10.219403 45.541348 10.219379 45.541245 10.219382 45.541162 10.219385 45.541083 10.219402 45.540918 10.219442 45.540783 10.219467 45.540605 10.219478 45.540586 10.219482",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via San Faustino",
+        "polyline": "45.543614 10.219753 45.543581 10.219757 45.543460 10.219782 45.543330 10.219831 45.543194 10.219936 45.543167 10.219952 45.543102 10.219981 45.543007 10.219997 45.542913 10.219995 45.542819 10.219977 45.542718 10.219926 45.542493 10.219755 45.542399 10.219694 45.542274 10.219587 45.542193 10.219539 45.542169 10.219515 45.542067 10.219489 45.541944 10.219484 45.541765 10.219486 45.541726 10.219479 45.541503 10.219420 45.541440 10.219403 45.541348 10.219379 45.541245 10.219382 45.541162 10.219385 45.541083 10.219402 45.540918 10.219442 45.540783 10.219467 45.540605 10.219478 45.540586 10.219482",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2027-01-01T07:00:00+01:00",
+      "endtime": "2027-01-15T07:00:00+01:00",
+      "schedule": {
+        "saturday": "07:00-14:00"
+      }
+    },
+    {
+      "id": "BS-2026-9564-02",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Mercato Emporium - Ord. 9564/2026",
+      "street": "Via Quattro Novembre",
+      "polyline": "45.537684 10.219824 45.537723 10.219520 45.537775 10.219125",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via Quattro Novembre",
+        "polyline": "45.537684 10.219824 45.537723 10.219520 45.537775 10.219125",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2027-01-01T07:00:00+01:00",
+      "endtime": "2027-01-15T07:00:00+01:00",
+      "schedule": {
+        "saturday": "07:00-14:00"
+      }
+    },
+    {
+      "id": "BS-2026-9564-03",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Mercato Emporium - Ord. 9564/2026",
+      "street": "Via Dieci Giornate",
+      "polyline": "45.537991 10.220196 45.537734 10.220140 45.537660 10.220098",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Dieci Giornate",
+        "polyline": "45.537991 10.220196 45.537734 10.220140 45.537660 10.220098",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2027-01-01T07:00:00+01:00",
+      "endtime": "2027-01-15T07:00:00+01:00",
+      "schedule": {
+        "saturday": "07:00-14:00"
+      }
+    },
+    {
+      "id": "BS-2026-9564-04",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Mercato Emporium - Ord. 9564/2026",
+      "street": "Via Dieci Giornate",
+      "polyline": "45.539217 10.220450 45.539141 10.220436 45.538991 10.220404 45.538704 10.220340 45.538632 10.220331 45.538414 10.220285 45.538196 10.220240",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Dieci Giornate",
+        "polyline": "45.539217 10.220450 45.539141 10.220436 45.538991 10.220404 45.538704 10.220340 45.538632 10.220331 45.538414 10.220285 45.538196 10.220240",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2027-01-01T07:00:00+01:00",
+      "endtime": "2027-01-15T07:00:00+01:00",
+      "schedule": {
+        "saturday": "07:00-14:00"
+      }
+    },
+    {
+      "id": "BS-2026-9564-05",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Mercato Emporium - Ord. 9564/2026",
+      "street": "Via Trieste",
+      "polyline": "45.537868 10.221758 45.537890 10.221613 45.537909 10.221475 45.537943 10.221251",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via Trieste",
+        "polyline": "45.537868 10.221758 45.537890 10.221613 45.537909 10.221475 45.537943 10.221251",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2027-01-01T07:00:00+01:00",
+      "endtime": "2027-01-15T07:00:00+01:00",
+      "schedule": {
+        "saturday": "07:00-14:00"
+      }
+    },
+    {
+      "id": "BS-2026-9564-06",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Mercato Emporium - Ord. 9564/2026",
+      "street": "Via Paganora",
+      "polyline": "45.537776 10.221442 45.537688 10.221400 45.537509 10.221271 45.537300 10.221178 45.537280 10.221169 45.537296 10.221113 45.537475 10.220607 45.537446 10.220581",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via Paganora",
+        "polyline": "45.537776 10.221442 45.537688 10.221400 45.537509 10.221271 45.537300 10.221178 45.537280 10.221169 45.537296 10.221113 45.537475 10.220607 45.537446 10.220581",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2027-01-01T07:00:00+01:00",
+      "endtime": "2027-01-15T07:00:00+01:00",
+      "schedule": {
+        "saturday": "07:00-14:00"
+      }
+    },
+    {
+      "id": "BS-2026-9564-07",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Mercato Emporium - Ord. 9564/2026",
+      "street": "Via Giuseppe Bertolotti",
+      "polyline": "45.538999 10.220302 45.539022 10.219940 45.539031 10.219826",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Giuseppe Bertolotti",
+        "polyline": "45.538999 10.220302 45.539022 10.219940 45.539031 10.219826",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2027-01-01T07:00:00+01:00",
+      "endtime": "2027-01-15T07:00:00+01:00",
+      "schedule": {
+        "saturday": "07:00-14:00"
+      }
+    },
+    {
+      "id": "BS-2026-9564-08",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Mercato Emporium - Ord. 9564/2026",
+      "street": "Via Alessandro Volta",
+      "polyline": "45.539435 10.219427 45.539434 10.219439 45.539409 10.219780 45.539379 10.220133 45.539365 10.220293",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Alessandro Volta",
+        "polyline": "45.539435 10.219427 45.539434 10.219439 45.539409 10.219780 45.539379 10.220133 45.539365 10.220293",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2027-01-01T07:00:00+01:00",
+      "endtime": "2027-01-15T07:00:00+01:00",
+      "schedule": {
+        "saturday": "07:00-14:00"
+      }
+    },
+    {
+      "id": "BS-2026-9564-09",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Mercato Emporium - Ord. 9564/2026",
+      "street": "Via Ventiquattro Maggio",
+      "polyline": "45.539378 10.219228 45.539049 10.219164",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via Ventiquattro Maggio",
+        "polyline": "45.539378 10.219228 45.539049 10.219164",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2027-01-01T07:00:00+01:00",
+      "endtime": "2027-01-15T07:00:00+01:00",
+      "schedule": {
+        "saturday": "07:00-14:00"
+      }
+    },
+    {
+      "id": "BS-2026-9564-10",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Mercato Emporium - Ord. 9564/2026",
+      "street": "Piazza della Loggia",
+      "polyline": "45.539774 10.218777 45.539727 10.219186",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Piazza della Loggia",
+        "polyline": "45.539774 10.218777 45.539727 10.219186",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2027-01-01T07:00:00+01:00",
+      "endtime": "2027-01-15T07:00:00+01:00",
+      "schedule": {
+        "saturday": "07:00-14:00"
+      }
+    },
+    {
+      "id": "BS-2026-9564-11",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Mercato Emporium - Ord. 9564/2026",
+      "street": "Corsetto Sant'Agata",
+      "polyline": "45.540405 10.218973 45.540194 10.218908 45.540077 10.218865 45.540056 10.218858 45.539884 10.218770",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Corsetto Sant'Agata",
+        "polyline": "45.540405 10.218973 45.540194 10.218908 45.540077 10.218865 45.540056 10.218858 45.539884 10.218770",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2027-01-01T07:00:00+01:00",
+      "endtime": "2027-01-15T07:00:00+01:00",
+      "schedule": {
+        "saturday": "07:00-14:00"
+      }
+    },
+    {
+      "id": "BS-2026-9564-12",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Mercato Emporium - Ord. 9564/2026",
+      "street": "Rua Sovera",
+      "polyline": "45.540653 10.219030 45.540788 10.219069 45.540969 10.219098 45.541059 10.219115 45.541255 10.219150 45.541404 10.219180",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Rua Sovera",
+        "polyline": "45.540653 10.219030 45.540788 10.219069 45.540969 10.219098 45.541059 10.219115 45.541255 10.219150 45.541404 10.219180",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2027-01-01T07:00:00+01:00",
+      "endtime": "2027-01-15T07:00:00+01:00",
+      "schedule": {
+        "saturday": "07:00-14:00"
+      }
+    },
+    {
+      "id": "BS-2026-9564-13",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "HAZARD",
+      "subtype": "HAZARD_ON_ROAD_CONSTRUCTION",
+      "description": "Senso unico merc. - Ord. 9564/2026",
+      "street": "Rua Sovera",
+      "polyline": "45.541653 10.219222 45.541725 10.219231 45.541770 10.219236 45.542138 10.219203 45.542191 10.219211",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Rua Sovera",
+        "polyline": "45.541653 10.219222 45.541725 10.219231 45.541770 10.219236 45.542138 10.219203 45.542191 10.219211",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2027-01-01T07:00:00+01:00",
+      "endtime": "2027-01-15T07:00:00+01:00",
+      "schedule": {
+        "saturday": "07:00-14:00"
+      }
+    },
+    {
+      "id": "BS-2026-9565-02",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Via Alessandro Volta",
+      "polyline": "45.539435 10.219427 45.539434 10.219439 45.539409 10.219780 45.539379 10.220133 45.539365 10.220293",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Alessandro Volta",
+        "polyline": "45.539435 10.219427 45.539434 10.219439 45.539409 10.219780 45.539379 10.220133 45.539365 10.220293",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-03",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Via della Posta",
+      "polyline": "45.539326 10.219766 45.539039 10.219724 45.538940 10.219706",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via della Posta",
+        "polyline": "45.539326 10.219766 45.539039 10.219724 45.538940 10.219706",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-04",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Via Ventiquattro Maggio",
+      "polyline": "45.539378 10.219228 45.539049 10.219164",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via Ventiquattro Maggio",
+        "polyline": "45.539378 10.219228 45.539049 10.219164",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-05",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Piazza della Loggia",
+      "polyline": "45.539774 10.218777 45.539727 10.219186",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Piazza della Loggia",
+        "polyline": "45.539774 10.218777 45.539727 10.219186",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-06",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Corsetto Sant'Agata",
+      "polyline": "45.540440 10.218979 45.540408 10.218974 45.540194 10.218908 45.540077 10.218865 45.540071 10.218863",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Corsetto Sant'Agata",
+        "polyline": "45.540440 10.218979 45.540408 10.218974 45.540194 10.218908 45.540077 10.218865 45.540071 10.218863",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-07",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Via San Faustino",
+      "polyline": "45.541689 10.219469 45.541503 10.219420 45.541440 10.219403 45.541348 10.219379 45.541317 10.219380",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via San Faustino",
+        "polyline": "45.541689 10.219469 45.541503 10.219420 45.541440 10.219403 45.541348 10.219379 45.541317 10.219380",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-08",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Via Giuseppe Verdi",
+      "polyline": "45.538339 10.218377 45.538549 10.218403 45.538695 10.218422 45.538716 10.218425",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via Giuseppe Verdi",
+        "polyline": "45.538339 10.218377 45.538549 10.218403 45.538695 10.218422 45.538716 10.218425",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-09",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Vicolo della Costanza",
+      "polyline": "45.538329 10.218282 45.538348 10.218200 45.538432 10.217903 45.538443 10.217863",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Vicolo della Costanza",
+        "polyline": "45.538329 10.218282 45.538348 10.218200 45.538432 10.217903 45.538443 10.217863",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-10",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Via Quattro Novembre",
+      "polyline": "45.537789 10.219009 45.537792 10.218974 45.537807 10.218863 45.537859 10.218480",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via Quattro Novembre",
+        "polyline": "45.537789 10.219009 45.537792 10.218974 45.537807 10.218863 45.537859 10.218480",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-11",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Via Quattro Novembre",
+      "polyline": "45.537679 10.219861 45.537723 10.219520 45.537748 10.219330",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via Quattro Novembre",
+        "polyline": "45.537679 10.219861 45.537723 10.219520 45.537748 10.219330",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-13",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Via Trieste",
+      "polyline": "45.537943 10.221251 45.537909 10.221475 45.537890 10.221613 45.537868 10.221758",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via Trieste",
+        "polyline": "45.537943 10.221251 45.537909 10.221475 45.537890 10.221613 45.537868 10.221758",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-14",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Via Antonio Gramsci",
+      "polyline": "45.535427 10.218622 45.535517 10.218657 45.535572 10.218649 45.535612 10.218642 45.535575 10.218606 45.535535 10.218569 45.535443 10.218528",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Antonio Gramsci",
+        "polyline": "45.535427 10.218622 45.535517 10.218657 45.535572 10.218649 45.535612 10.218642 45.535575 10.218606 45.535535 10.218569 45.535443 10.218528",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-15",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Via Antonio Gramsci",
+      "polyline": "45.535427 10.218622 45.535517 10.218657 45.535572 10.218649 45.535612 10.218642 45.535575 10.218606 45.535535 10.218569 45.535443 10.218528",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Antonio Gramsci",
+        "polyline": "45.535427 10.218622 45.535517 10.218657 45.535572 10.218649 45.535612 10.218642 45.535575 10.218606 45.535535 10.218569 45.535443 10.218528",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-16",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Via Antonio Gramsci",
+      "polyline": "45.535427 10.218622 45.535517 10.218657 45.535572 10.218649 45.535612 10.218642 45.535575 10.218606 45.535535 10.218569 45.535443 10.218528",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Antonio Gramsci",
+        "polyline": "45.535427 10.218622 45.535517 10.218657 45.535572 10.218649 45.535612 10.218642 45.535575 10.218606 45.535535 10.218569 45.535443 10.218528",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-17",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno - Ord. 9565/2026",
+      "street": "Via Antonio Gramsci",
+      "polyline": "45.534361 10.218043 45.534222 10.217981 45.534165 10.217959 45.534029 10.217912 45.533996 10.217907",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Antonio Gramsci",
+        "polyline": "45.534361 10.218043 45.534222 10.217981 45.534165 10.217959 45.534029 10.217912 45.533996 10.217907",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-18-P1",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno Castello - Ord. 9565/2026",
+      "street": "Via del Castello",
+      "polyline": "45.539464 10.231024 45.539791 10.230967 45.540119 10.230909 45.540446 10.230851 45.540764 10.230795 45.541081 10.230738 45.541399 10.230682 45.541714 10.230627 45.541760 10.230590 45.541778 10.230518 45.541846 10.230013 45.541857 10.229981 45.541871 10.229963 45.541891 10.229960 45.541909 10.229972 45.541924 10.230004 45.541933 10.230049 45.541944 10.230148 45.541974 10.230560 45.541986 10.230611 45.542011 10.230628 45.542044 10.230619 45.542077 10.230577 45.542085 10.230496 45.542102 10.230256 45.542113 10.230199 45.542123 10.230184 45.542142 10.230152 45.542191 10.230141 45.542229 10.230154 45.542264 10.230197 45.542284 10.230262 45.542330 10.230689 45.542343 10.230753 45.542358 10.230803 45.542382 10.230824 45.542408 10.230817 45.542428 10.230793 45.542439 10.230753 45.542445 10.230702 45.542448 10.230681 45.542476 10.230165 45.542483 10.230046 45.542498 10.229839 45.542515 10.229591 45.542518 10.229333 45.542465 10.229022 45.542399 10.228845 45.542314 10.228692 45.542106 10.228359 45.542100 10.228349",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via del Castello",
+        "polyline": "45.539464 10.231024 45.539791 10.230967 45.540119 10.230909 45.540446 10.230851 45.540764 10.230795 45.541081 10.230738 45.541399 10.230682 45.541714 10.230627 45.541760 10.230590 45.541778 10.230518 45.541846 10.230013 45.541857 10.229981 45.541871 10.229963 45.541891 10.229960 45.541909 10.229972 45.541924 10.230004 45.541933 10.230049 45.541944 10.230148 45.541974 10.230560 45.541986 10.230611 45.542011 10.230628 45.542044 10.230619 45.542077 10.230577 45.542085 10.230496 45.542102 10.230256 45.542113 10.230199 45.542123 10.230184 45.542142 10.230152 45.542191 10.230141 45.542229 10.230154 45.542264 10.230197 45.542284 10.230262 45.542330 10.230689 45.542343 10.230753 45.542358 10.230803 45.542382 10.230824 45.542408 10.230817 45.542428 10.230793 45.542439 10.230753 45.542445 10.230702 45.542448 10.230681 45.542476 10.230165 45.542483 10.230046 45.542498 10.229839 45.542515 10.229591 45.542518 10.229333 45.542465 10.229022 45.542399 10.228845 45.542314 10.228692 45.542106 10.228359 45.542100 10.228349",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2026-12-31T21:00:00+01:00",
+      "endtime": "2027-01-01T04:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-18-P2",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno Castello - Ord. 9565/2026",
+      "street": "Via del Castello",
+      "polyline": "45.541947 10.228034 45.541936 10.228006 45.541901 10.227918 45.541725 10.227580 45.541593 10.227340 45.541460 10.227100 45.541303 10.226806 45.541199 10.226583 45.541120 10.226335 45.541095 10.226073",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via del Castello",
+        "polyline": "45.541947 10.228034 45.541936 10.228006 45.541901 10.227918 45.541725 10.227580 45.541593 10.227340 45.541460 10.227100 45.541303 10.226806 45.541199 10.226583 45.541120 10.226335 45.541095 10.226073",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2026-12-31T21:00:00+01:00",
+      "endtime": "2027-01-01T04:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9565-19",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Capodanno Castello - Ord. 9565/2026",
+      "street": "Via Brigida Avogadro",
+      "polyline": "45.536455 10.231187 45.536470 10.231188 45.536535 10.231193 45.536722 10.231268 45.536859 10.231304 45.537224 10.231305 45.537589 10.231306 45.537892 10.231306 45.537988 10.231293 45.538173 10.231268 45.538500 10.231210 45.538679 10.231179 45.538803 10.231157 45.538898 10.231138 45.538971 10.231126 45.538988 10.231122 45.539112 10.231097 45.539176 10.231084 45.539330 10.231048 45.539355 10.230967 45.539573 10.230924 45.539792 10.230881 45.540086 10.230829 45.540380 10.230776",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via Brigida Avogadro",
+        "polyline": "45.536455 10.231187 45.536470 10.231188 45.536535 10.231193 45.536722 10.231268 45.536859 10.231304 45.537224 10.231305 45.537589 10.231306 45.537892 10.231306 45.537988 10.231293 45.538173 10.231268 45.538500 10.231210 45.538679 10.231179 45.538803 10.231157 45.538898 10.231138 45.538971 10.231126 45.538988 10.231122 45.539112 10.231097 45.539176 10.231084 45.539330 10.231048 45.539355 10.230967 45.539573 10.230924 45.539792 10.230881 45.540086 10.230829 45.540380 10.230776",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2026-12-31T21:00:00+01:00",
+      "endtime": "2027-01-01T04:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9610-01",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_CONSTRUCTION",
+      "description": "Lavori - Ord. 9610/2026",
+      "street": "Via Carlo Cattaneo",
+      "polyline": "45.538236 10.226712 45.538265 10.226465 45.538287 10.226121 45.538310 10.225776 45.538323 10.225711 45.538339 10.225468 45.538367 10.225250 45.538376 10.225189 45.538481 10.224843 45.538508 10.224693",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Carlo Cattaneo",
+        "polyline": "45.538236 10.226712 45.538265 10.226465 45.538287 10.226121 45.538310 10.225776 45.538323 10.225711 45.538339 10.225468 45.538367 10.225250 45.538376 10.225189 45.538481 10.224843 45.538508 10.224693",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2026-12-28T09:00:00+01:00",
+      "endtime": "2026-12-28T17:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9610-02",
+      "creationtime": "2026-12-24T07:27:23+01:00",
+      "updatetime": "2026-12-24T07:27:23+01:00",
+      "type": "HAZARD",
+      "subtype": "HAZARD_ON_ROAD_LANE_CLOSED",
+      "description": "Senso unico alt. - Ord. 9610/2026",
+      "street": "Via Carlo Cattaneo",
+      "polyline": "45.538520 10.224601 45.538528 10.224537 45.538532 10.224503 45.538559 10.224282 45.538577 10.224215 45.538595 10.224120",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Carlo Cattaneo",
+        "polyline": "45.538520 10.224601 45.538528 10.224537 45.538532 10.224503 45.538559 10.224282 45.538577 10.224215 45.538595 10.224120",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2026-12-28T09:00:00+01:00",
+      "endtime": "2026-12-28T17:00:00+01:00"
     }
   ]
 }
