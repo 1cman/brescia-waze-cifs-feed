@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<incidents timestamp="2026-12-22T07:13:49+01:00">
+<incidents timestamp="2026-12-24T07:31:35+01:00">
   <incident id="BS-2026-9249-01">
     <creationtime>2026-12-17T16:11:16+01:00</creationtime>
     <updatetime>2026-12-17T16:11:16+01:00</updatetime>
@@ -60,21 +60,43 @@
     <starttime>2026-12-21T08:00:00+01:00</starttime>
     <endtime>2026-12-28T23:59:59+01:00</endtime>
   </incident>
-  <incident id="BS-2026-9506-01">
-    <creationtime>2026-12-22T07:12:29+01:00</creationtime>
-    <updatetime>2026-12-22T07:12:29+01:00</updatetime>
+  <incident id="BS-2026-9548-01">
+    <creationtime>2026-12-24T07:27:23+01:00</creationtime>
+    <updatetime>2026-12-24T07:27:23+01:00</updatetime>
     <type>HAZARD</type>
     <subtype>HAZARD_ON_ROAD_LANE_CLOSED</subtype>
-    <description>Senso unico alternato - Ord. 9506/2026</description>
-    <street>Via San Faustino</street>
-    <polyline>45.542043 10.219488 45.541944 10.219484 45.541765 10.219486 45.541726 10.219479 45.541666 10.219463</polyline>
+    <description>Restringimento - Ord. 9548/2026</description>
+    <street>Via Costalunga</street>
+    <polyline>45.552306 10.232414 45.552484 10.232323 45.552536 10.232325 45.552561 10.232377 45.552563 10.232428 45.552543 10.232501</polyline>
     <direction>BOTH_DIRECTIONS</direction>
-    <starttime>2026-12-21T08:00:00+01:00</starttime>
-    <endtime>2026-12-23T17:00:00+01:00</endtime>
+    <starttime>2026-12-28T08:00:00+01:00</starttime>
+    <endtime>2026-12-28T16:00:00+01:00</endtime>
+  </incident>
+  <incident id="BS-2026-9564-13">
+    <creationtime>2026-12-24T07:27:23+01:00</creationtime>
+    <updatetime>2026-12-24T07:27:23+01:00</updatetime>
+    <type>HAZARD</type>
+    <subtype>HAZARD_ON_ROAD_CONSTRUCTION</subtype>
+    <description>Senso unico merc. - Ord. 9564/2026</description>
+    <street>Rua Sovera</street>
+    <polyline>45.541653 10.219222 45.541725 10.219231 45.541770 10.219236 45.542138 10.219203 45.542191 10.219211</polyline>
+    <direction>ONE_DIRECTION</direction>
+    <starttime>2027-01-01T07:00:00+01:00</starttime>
+    <endtime>2027-01-15T07:00:00+01:00</endtime>
     <schedule>
-      <monday>08:00-17:00</monday>
-      <tuesday>08:00-17:00</tuesday>
-      <wednesday>08:00-17:00</wednesday>
+      <saturday>07:00-14:00</saturday>
     </schedule>
+  </incident>
+  <incident id="BS-2026-9610-02">
+    <creationtime>2026-12-24T07:27:23+01:00</creationtime>
+    <updatetime>2026-12-24T07:27:23+01:00</updatetime>
+    <type>HAZARD</type>
+    <subtype>HAZARD_ON_ROAD_LANE_CLOSED</subtype>
+    <description>Senso unico alt. - Ord. 9610/2026</description>
+    <street>Via Carlo Cattaneo</street>
+    <polyline>45.538520 10.224601 45.538528 10.224537 45.538532 10.224503 45.538559 10.224282 45.538577 10.224215 45.538595 10.224120</polyline>
+    <direction>ONE_DIRECTION</direction>
+    <starttime>2026-12-28T09:00:00+01:00</starttime>
+    <endtime>2026-12-28T17:00:00+01:00</endtime>
   </incident>
 </incidents>
