@@ -1,29 +1,27 @@
 {
-  "timestamp": "2026-12-22T07:12:29+01:00",
+  "timestamp": "2026-12-26T16:53:19+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
   "gemini_enabled": false,
-  "fetched_candidates": 20,
-  "newly_analyzed": 9,
-  "relevant_acts": 5,
-  "accepted_events": 9,
-  "review_needed_count": 1,
-  "closures_count": 3,
-  "incidents_count": 6,
+  "fetched_candidates": 24,
+  "newly_analyzed": 14,
+  "relevant_acts": 6,
+  "accepted_events": 37,
+  "review_needed_count": 2,
+  "closures_count": 29,
+  "incidents_count": 8,
   "gemini_model": "Antigravity Agent (Flash)",
   "gemini_calls_succeeded": 0,
   "gemini_calls_failed": 0,
   "gemini_last_error": null,
-  "osm_ways_loaded": 701,
-  "osm_streets_indexed": 119,
+  "osm_ways_loaded": 1255,
+  "osm_streets_indexed": 266,
   "osm_boundary_loaded": true,
-  "osm_cache_hits": 673,
-  "osm_overpass_ways": 0,
-  "osm_nominatim_ways": 28,
-  "osm_errors": [
-    "Overpass unavailable for batch (Francesco, Marziale, Villa)"
-  ],
+  "osm_cache_hits": 701,
+  "osm_overpass_ways": 608,
+  "osm_nominatim_ways": 15,
+  "osm_errors": [],
   "waze_geocoder_enabled": false,
   "waze_api_calls": 0,
   "waze_cache_hits": 0,
@@ -31,44 +29,44 @@
   "waze_errors": [],
   "albo_probe_summary": [
     {
-      "source_id": "2873414",
-      "act": "9531/2026",
+      "source_id": "2879814",
+      "act": "9626/2026",
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "DIVIETO DI INTRODURRE PETARDI, GIOCHI PIRICI, BOMBOLETTE SPRAY URTICANTI E OGGETTI POTENZIALMENTE PERICOLOSI NELL’AREA D",
-      "attachments_count": 2,
-      "pdf_chars": 12734
-    },
-    {
-      "source_id": "2873314",
-      "act": "9527/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA L. DA VINCI - PROVVEDIMENTI LIMITATIVI AL TRAF",
+      "title": "RIF.0518826/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVE-DIMENTI VIABILISTI",
       "attachments_count": 1,
-      "pdf_chars": 6538
+      "pdf_chars": 7698
     },
     {
-      "source_id": "2872439",
-      "act": "9517/2026",
-      "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
-      "title": "BO 329/2026 - AFFIDAMENTO DIRETTO DELLA FORNITURA DI N. 3 TENDE LANCO A DISPIEGAMENTO RAPIDO MOD. RES 18 E RES 27, COMPL",
-      "attachments_count": 4,
-      "pdf_chars": 5983
-    },
-    {
-      "source_id": "2872436",
-      "act": "9516/2026",
-      "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
-      "title": "BO 312/2026 - AFFIDAMENTO DIRETTO ALL’OPERATORE ECONOMICO PMP ADVERTISING PER LA FORNITURA DI GADGET PROGETTO EDUCASTRAD",
-      "attachments_count": 4,
-      "pdf_chars": 5986
-    },
-    {
-      "source_id": "2872246",
-      "act": "9510/2026",
+      "source_id": "2879708",
+      "act": "9625/2026",
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI IN VIA LONATI NE",
+      "title": "RIF.0518751/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTIC",
       "attachments_count": 1,
-      "pdf_chars": 3902
+      "pdf_chars": 4148
+    },
+    {
+      "source_id": "2879601",
+      "act": "9624/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA V. GIOBERTI - PROVVEDIMENTI LIMITATIVI AL TRAF",
+      "attachments_count": 1,
+      "pdf_chars": 6253
+    },
+    {
+      "source_id": "2878745",
+      "act": "9610/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA C. CATTANEO - PROVVEDIMENTI LIMITATIVI AL TRAF",
+      "attachments_count": 1,
+      "pdf_chars": 9012
+    },
+    {
+      "source_id": "2878102",
+      "act": "9588/2026",
+      "category": "ATTI AMMINISTRATIVI / DELIBERA DI GIUNTA",
+      "title": "AREA TRANSIZIONE ECOLOGICA, AMBIENTE E MOBILITÀ. SETTORE MOBILITÀ. APPROVAZIONE INDIRIZZI E CRITERI PER L’AVVIO DELLA CO",
+      "attachments_count": 8,
+      "pdf_chars": 16311
     }
   ]
 }

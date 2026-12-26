@@ -1,17 +1,28 @@
 {
-  "updated_at": "2026-12-22T07:12:29+01:00",
-  "count": 1,
+  "updated_at": "2026-12-26T16:53:19+01:00",
+  "count": 2,
   "items": [
     {
-      "source_id": "2871782",
-      "act_number": "9501/2026",
-      "title": "ORDINANZA DI TEMPORANEI PROVVEDIMENTI VIABILISTICI IN VIA TRIESTE E VIA PAGANORA NELL’AMBITO DELL’ATTIVITÀ DELLA FONDAZIONE DEL TEATRO GRANDE, PREVISTA DA GENNAIO 2027 A DICEMBRE 2027",
-      "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2871782",
-      "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6393575&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "reason": "Confidenza insufficiente (0.45 < 0.75)",
-      "extracted_street": "Via Paganora",
-      "confidence": 0.45,
-      "created_at": "2026-12-22T07:12:29+01:00"
+      "source_id": "2879814",
+      "act_number": "9626/2026",
+      "title": "RIF.0518826/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVE-DIMENTI VIABILISTICI NELL’AMBITO DELLA MANIFESTAZIONE “AUGURI ALLA CITTÀ DI BRESCIA” DEL 06.01.2027",
+      "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2879814",
+      "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6418432&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
+      "reason": "Chiusure temporanee 'al passaggio della sfilata' del 06/01/2027 dalle 14:00 senza orario di fine esplicito né tratti esatti ('vie o tratti di esse') su percorso in centro storico; richiede verifica manuale.",
+      "extracted_street": null,
+      "confidence": 0.0,
+      "created_at": "2026-12-26T16:53:19+01:00"
+    },
+    {
+      "source_id": "2877340",
+      "act_number": "9565/2026",
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DELLE MANIFESTAZIONI “CAPODANNO IN PIAZZA DELLA VITTORIA”, “CAPODANNO IN CASTELLO” E “CAPODANNO 2026 IN S. BARNABA” DEL 31.12.2026",
+      "detail_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2877340",
+      "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6411677&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
+      "reason": "Confidenza insufficiente (0.60 < 0.75)",
+      "extracted_street": "Via Quattro Novembre",
+      "confidence": 0.6,
+      "created_at": "2026-12-26T16:53:19+01:00"
     }
   ]
 }
