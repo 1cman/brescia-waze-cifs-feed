@@ -9,7 +9,7 @@ Usa questa skill per eseguire in autonomia l'aggiornamento giornaliero dei feed 
 
 ## Regole inviolabili
 
-1. **Non scrivere mai a mano** i file in `docs/` (`waze-cifs-*.xml`, `waze-cifs-*.json`, `status.json`, `review_needed.json`, `index.html`) né `state/events.json` o `state/processed_acts.json`. Tutto deve passare attraverso `python3 -m brescia_waze.cli apply-analyses` per preservare ID, `starttime` congelati su chiusure attive, polilinee OSM e conformità a `schemas/cifsv2.xsd`.
+1. **Non scrivere mai a mano** i file in `docs/` (`waze-cifs-*.xml`, `waze-cifs-*.json`, `wme-closures-draft.json`, `status.json`, `review_needed.json`, `index.html`) né `state/events.json` o `state/processed_acts.json`. Tutto deve passare attraverso `python3 -m brescia_waze.cli apply-analyses` per preservare ID, `starttime` congelati su chiusure attive, polilinee OSM e conformità a `schemas/cifsv2.xsd`. Eventuali eccezioni persistenti (strade pedonali su WME o soppressioni/correzioni puntuali) si gestiscono solo in `state/manual_overrides.json`.
 2. **Non inventare mai** date, orari, numeri civici o intersezioni non presenti nel testo dell'ordinanza. Se un dato essenziale manca o è ambiguo, assegna `confidence < 0.70` (o lascia la misura senza estremi inventati) in modo che finisca in `docs/review_needed.json`.
 3. **Non inserire `[skip ci]`** nel messaggio di commit: il workflow `.github/workflows/deploy-pages.yml` si attiva su `push` in `docs/**` su `main` per pubblicare GitHub Pages.
 

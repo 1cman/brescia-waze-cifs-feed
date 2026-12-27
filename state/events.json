@@ -19,7 +19,11 @@
       "endtime": "2026-12-29T12:00:00+01:00",
       "schedule": {},
       "confidence": 0.82,
-      "status": "active"
+      "status": "active",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9354-01": {
       "id": "BS-2026-9354-01",
@@ -39,7 +43,11 @@
       "endtime": "2026-12-31T23:59:59+01:00",
       "schedule": {},
       "confidence": 0.9,
-      "status": "active"
+      "status": "active",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9371-01": {
       "id": "BS-2026-9371-01",
@@ -59,7 +67,11 @@
       "endtime": "2027-07-28T23:59:59+02:00",
       "schedule": {},
       "confidence": 0.9,
-      "status": "active"
+      "status": "active",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9371-02": {
       "id": "BS-2026-9371-02",
@@ -79,7 +91,11 @@
       "endtime": "2027-07-28T23:59:59+02:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "active"
+      "status": "active",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9371-03": {
       "id": "BS-2026-9371-03",
@@ -99,7 +115,11 @@
       "endtime": "2027-07-28T23:59:59+02:00",
       "schedule": {},
       "confidence": 0.9,
-      "status": "active"
+      "status": "active",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9505-01": {
       "id": "BS-2026-9505-01",
@@ -119,7 +139,11 @@
       "endtime": "2026-12-28T23:59:59+01:00",
       "schedule": {},
       "confidence": 0.82,
-      "status": "active"
+      "status": "active",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9510-01": {
       "id": "BS-2026-9510-01",
@@ -139,7 +163,11 @@
       "endtime": "2026-12-27T13:00:00+01:00",
       "schedule": {},
       "confidence": 0.82,
-      "status": "expired"
+      "status": "expired",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9548-01": {
       "id": "BS-2026-9548-01",
@@ -163,7 +191,11 @@
         ]
       },
       "confidence": 0.85,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9564-01": {
       "id": "BS-2026-9564-01",
@@ -187,7 +219,11 @@
         ]
       },
       "confidence": 0.9,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9564-02": {
       "id": "BS-2026-9564-02",
@@ -211,7 +247,11 @@
         ]
       },
       "confidence": 0.9,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9564-03": {
       "id": "BS-2026-9564-03",
@@ -235,7 +275,11 @@
         ]
       },
       "confidence": 0.9,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9564-04": {
       "id": "BS-2026-9564-04",
@@ -259,7 +303,11 @@
         ]
       },
       "confidence": 0.9,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9564-05": {
       "id": "BS-2026-9564-05",
@@ -283,7 +331,11 @@
         ]
       },
       "confidence": 0.9,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9564-06": {
       "id": "BS-2026-9564-06",
@@ -307,7 +359,11 @@
         ]
       },
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9564-07": {
       "id": "BS-2026-9564-07",
@@ -331,7 +387,11 @@
         ]
       },
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9564-08": {
       "id": "BS-2026-9564-08",
@@ -355,7 +415,11 @@
         ]
       },
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9564-09": {
       "id": "BS-2026-9564-09",
@@ -379,7 +443,11 @@
         ]
       },
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9564-10": {
       "id": "BS-2026-9564-10",
@@ -403,7 +471,11 @@
         ]
       },
       "confidence": 0.9,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9564-11": {
       "id": "BS-2026-9564-11",
@@ -427,7 +499,11 @@
         ]
       },
       "confidence": 0.9,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9564-12": {
       "id": "BS-2026-9564-12",
@@ -451,7 +527,11 @@
         ]
       },
       "confidence": 0.9,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9564-13": {
       "id": "BS-2026-9564-13",
@@ -475,7 +555,11 @@
         ]
       },
       "confidence": 0.88,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9565-02": {
       "id": "BS-2026-9565-02",
@@ -495,7 +579,11 @@
       "endtime": "2027-01-01T02:00:00+01:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9565-03": {
       "id": "BS-2026-9565-03",
@@ -515,7 +603,11 @@
       "endtime": "2027-01-01T02:00:00+01:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9565-04": {
       "id": "BS-2026-9565-04",
@@ -535,7 +627,11 @@
       "endtime": "2027-01-01T02:00:00+01:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9565-05": {
       "id": "BS-2026-9565-05",
@@ -555,7 +651,11 @@
       "endtime": "2027-01-01T02:00:00+01:00",
       "schedule": {},
       "confidence": 0.9,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9565-06": {
       "id": "BS-2026-9565-06",
@@ -575,7 +675,11 @@
       "endtime": "2027-01-01T02:00:00+01:00",
       "schedule": {},
       "confidence": 0.85,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9565-07": {
       "id": "BS-2026-9565-07",
@@ -595,27 +699,59 @@
       "endtime": "2027-01-01T02:00:00+01:00",
       "schedule": {},
       "confidence": 0.88,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
-    "BS-2026-9565-08": {
-      "id": "BS-2026-9565-08",
+    "BS-2026-9565-08-P1": {
+      "id": "BS-2026-9565-08-P1",
       "source_id": "2877340",
       "act_number": "9565",
       "source_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2877340",
       "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6411677&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
       "creationtime": "2026-12-26T16:53:19+01:00",
-      "updatetime": "2026-12-26T16:53:19+01:00",
+      "updatetime": "2026-12-27T16:19:15+01:00",
       "description": "Capodanno - Ord. 9565/2026",
       "type": "ROAD_CLOSED",
       "subtype": "ROAD_CLOSED_EVENT",
       "street": "Via Antonio Gramsci",
-      "polyline": "45.535495 10.218551 45.535278 10.218454 45.535061 10.218357 45.534866 10.218269 45.534670 10.218182 45.534309 10.218020",
+      "polyline": "45.533686 10.218101 45.533719 10.218103 45.533968 10.218137 45.534039 10.218130 45.534137 10.218121 45.534192 10.218131 45.534416 10.218224 45.534641 10.218317 45.534838 10.218394 45.535035 10.218470 45.535257 10.218556 45.535479 10.218642",
       "direction": "ONE_DIRECTION",
       "starttime": "2026-12-31T14:00:00+01:00",
       "endtime": "2027-01-01T02:00:00+01:00",
       "schedule": {},
       "confidence": 0.88,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": "direzione nord verso Piazza della Vittoria",
+      "notes": "Corretto: carreggiata nord + tratto nord a doppio senso orientato nord (Ord. 9565/2026)"
+    },
+    "BS-2026-9565-08-P2": {
+      "id": "BS-2026-9565-08-P2",
+      "source_id": "2877340",
+      "act_number": "9565",
+      "source_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2877340",
+      "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6411677&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
+      "creationtime": "2026-12-26T16:53:19+01:00",
+      "updatetime": "2026-12-27T16:19:15+01:00",
+      "description": "Capodanno - Ord. 9565/2026",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "Via Antonio Gramsci",
+      "polyline": "45.535746 10.218664 45.535878 10.218685 45.536234 10.218741 45.536508 10.218783 45.536552 10.218789 45.536905 10.218837 45.536978 10.218851",
+      "direction": "ONE_DIRECTION",
+      "starttime": "2026-12-31T14:00:00+01:00",
+      "endtime": "2027-01-01T02:00:00+01:00",
+      "schedule": {},
+      "confidence": 0.88,
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": "direzione nord verso Piazza della Vittoria",
+      "notes": "Corretto: carreggiata nord + tratto nord a doppio senso orientato nord (Ord. 9565/2026)"
     },
     "BS-2026-9565-09": {
       "id": "BS-2026-9565-09",
@@ -635,7 +771,11 @@
       "endtime": "2027-01-01T02:00:00+01:00",
       "schedule": {},
       "confidence": 0.85,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9565-10": {
       "id": "BS-2026-9565-10",
@@ -655,7 +795,11 @@
       "endtime": "2027-01-01T02:00:00+01:00",
       "schedule": {},
       "confidence": 0.8,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9565-11": {
       "id": "BS-2026-9565-11",
@@ -675,7 +819,11 @@
       "endtime": "2027-01-01T02:00:00+01:00",
       "schedule": {},
       "confidence": 0.8,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9565-12-P1": {
       "id": "BS-2026-9565-12-P1",
@@ -695,7 +843,11 @@
       "endtime": "2027-01-01T04:00:00+01:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9565-12-P2": {
       "id": "BS-2026-9565-12-P2",
@@ -715,7 +867,11 @@
       "endtime": "2027-01-01T04:00:00+01:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9565-13": {
       "id": "BS-2026-9565-13",
@@ -735,7 +891,11 @@
       "endtime": "2027-01-01T04:00:00+01:00",
       "schedule": {},
       "confidence": 0.78,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9610-01": {
       "id": "BS-2026-9610-01",
@@ -759,7 +919,11 @@
         ]
       },
       "confidence": 0.92,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9610-02": {
       "id": "BS-2026-9610-02",
@@ -783,7 +947,11 @@
         ]
       },
       "confidence": 0.9,
-      "status": "scheduled"
+      "status": "scheduled",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     },
     "BS-2026-9624-01": {
       "id": "BS-2026-9624-01",
@@ -803,7 +971,11 @@
       "endtime": "2027-01-06T09:00:00+01:00",
       "schedule": {},
       "confidence": 0.85,
-      "status": "active"
+      "status": "active",
+      "from_landmark": null,
+      "to_landmark": null,
+      "direction_description": null,
+      "notes": ""
     }
   }
 }

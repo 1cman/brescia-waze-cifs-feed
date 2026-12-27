@@ -124,6 +124,10 @@ class CifsEvent(BaseModel):
     schedule: dict[str, list[str]] = Field(default_factory=dict)
     confidence: float = 1.0
     status: EventStatus = "scheduled"
+    from_landmark: Optional[str] = None
+    to_landmark: Optional[str] = None
+    direction_description: Optional[str] = None
+    notes: str = ""
 
 
 class ReviewItem(BaseModel):
@@ -136,6 +140,32 @@ class ReviewItem(BaseModel):
     extracted_street: Optional[str] = None
     confidence: float = 0.0
     created_at: str = ""
+
+
+class WmeDraftItem(BaseModel):
+    id: str
+    source_id: str
+    act_number: str
+    source_url: str = ""
+    pdf_url: Optional[str] = None
+    status: Literal["active", "scheduled", "review", "suppressed"]
+    in_cifs_feed: bool = True
+    type: Optional[MeasureType] = None
+    subtype: Optional[str] = None
+    street: str
+    from_landmark: Optional[str] = None
+    to_landmark: Optional[str] = None
+    direction: Optional[DirectionType] = None
+    direction_description: Optional[str] = None
+    description: str = ""
+    starttime: Optional[str] = None
+    endtime: Optional[str] = None
+    schedule: dict[str, list[str]] = Field(default_factory=dict)
+    polyline: Optional[str] = None
+    center: Optional[list[float]] = None
+    confidence: float = 0.0
+    reason: str = ""
+    notes: str = ""
 
 
 class PendingOrdinanceItem(BaseModel):

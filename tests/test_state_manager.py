@@ -134,6 +134,64 @@ class TestStateManager(unittest.TestCase):
             self.assertFalse(mgr.is_act_processed("101"))
             self.assertTrue(mgr.is_act_processed("102"))
 
+    def test_manual_overrides_suppress_reverse_direction_and_pedestrian(self) -> None:
+        import json
+
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir = Path(tmp)
+            (state_dir / "manual_overrides.json").write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "wme_pedestrian_streets": ["Via Dieci Giornate"],
+                        "event_overrides": {
+                            "BS-2026-10-01": {"suppress": True, "reason": "Errata"},
+                            "BS-2026-11-01": {
+                                "reverse_polyline": True,
+                                "direction": "ONE_DIRECTION",
+                                "reason": "Invertito verso",
+                            },
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            mgr = StateManager(state_dir)
+            o1 = RawOrdinance(source_id="1", act_number="10", act_year=2026)
+            o2 = RawOrdinance(source_id="2", act_number="11", act_year=2026)
+            o3 = RawOrdinance(source_id="3", act_number="12", act_year=2026)
+            m_base = RoadMeasure(
+                street_name="Via Solferino",
+                measure_type="ROAD_CLOSED",
+                subtype="ROAD_CLOSED_CONSTRUCTION",
+                start_datetime="2026-12-20T08:00:00+01:00",
+                end_datetime="2026-12-30T18:00:00+01:00",
+                short_description="Lavori",
+                confidence=0.9,
+            )
+            now_dt = datetime(2026, 12, 21, 9, 0, tzinfo=ROME)
+            mgr.upsert_measure(o1, m_base, [self._sample_segment()], 1, 0.9, now=now_dt)
+            mgr.upsert_measure(o2, m_base, [self._sample_segment()], 1, 0.9, now=now_dt)
+            ped_seg = ResolvedSegment(
+                street_name="Via Dieci Giornate",
+                polyline=self._sample_segment().polyline,
+                coords=self._sample_segment().coords,
+                direction="ONE_DIRECTION",
+                length_meters=140.0,
+            )
+            mgr.upsert_measure(o3, m_base.model_copy(update={"street_name": "Via Dieci Giornate"}), [ped_seg], 1, 0.9, now=now_dt)
+
+            active = mgr.active_feed_events(now=now_dt)
+            self.assertEqual([e.id for e in active], ["BS-2026-11-01"])
+            self.assertEqual(active[0].direction, "ONE_DIRECTION")
+            self.assertTrue(active[0].polyline.startswith("45.534890 10.216840"))
+
+            statuses = {e.id: sup for e, sup, _ in mgr.non_expired_events_with_override_status(now=now_dt)}
+            self.assertEqual(
+                statuses,
+                {"BS-2026-10-01": True, "BS-2026-11-01": False, "BS-2026-12-01": True},
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

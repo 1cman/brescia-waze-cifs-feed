@@ -48,9 +48,30 @@ Una volta pubblicato il sito su GitHub Pages (`https://1cman.github.io/brescia-w
   - XML: `https://1cman.github.io/brescia-waze-cifs-feed/waze-cifs-all.xml`
   - JSON: `https://1cman.github.io/brescia-waze-cifs-feed/waze-cifs-all.json`
 
-### Mappa di anteprima e coda di revisione
-- Mappa visiva Leaflet: `https://1cman.github.io/brescia-waze-cifs-feed/`
-- Coda revisione manuale (ordinanze ambigue o con confidenza bassa): `https://1cman.github.io/brescia-waze-cifs-feed/review_needed.json`
+### Mappa di anteprima, bozze WME e coda di revisione
+- Mappa visiva Leaflet (con frecce direzionali e link **"Apri in WME"**): `https://1cman.github.io/brescia-waze-cifs-feed/`
+- Coda revisione manuale (ordinanze ambigue o con confidenza bassa, persistente fino a 14 giorni): `https://1cman.github.io/brescia-waze-cifs-feed/review_needed.json`
+- Bozze arricchite per l'assistente WME SDK: `https://1cman.github.io/brescia-waze-cifs-feed/wme-closures-draft.json`
+
+## Assistente WME SDK (Tampermonkey) & Override manuali
+
+Per verificare e applicare le chiusure direttamente sui **veri segmenti e sensi di marcia di WME** (conforme al WME JavaScript SDK ufficiale e alla categoria *Closure Assistance*):
+
+1. Installa in Tampermonkey lo userscript open-source:
+   `https://raw.githubusercontent.com/1cman/brescia-waze-cifs-feed/main/wme-userscript/brescia-albo-closures.user.js`
+2. Apri il **Waze Map Editor** (`https://www.waze.com/editor`) → tab laterale **"Brescia Albo"**.
+3. Clicca **"Centra e trova segmenti WME"** su un'ordinanza per evidenziare i segmenti reali, rilevare eventuali strade pedonali in WME o chiusure già presenti e scegliere il verso (`A → B`, `B → A`, `Entrambi`).
+4. Premi **"Applica chiusura in WME"** e verifica visivamente prima di cliccare **Salva** in WME (nessun salvataggio automatico).
+
+Per escludere permanentemente dal feed `ROAD_CLOSED` strade mappate come pedonali su WME (es. `Via Dieci Giornate`, `Via della Posta`) o sopprimere/correggere singoli `event_id`, modifica [`state/manual_overrides.json`](state/manual_overrides.json) (`wme_pedestrian_streets` ed `event_overrides`).
+
+### Configurare `WAZE_REVERSE_GEOCODING_TOKEN`
+
+1. Recupera il token da **Waze Partner Hub → Toolbox → Partner feed**.
+2. **Antigravity (automazione giornaliera)**: vai su **Settings → Environment** e aggiungi la variabile d'ambiente `WAZE_REVERSE_GEOCODING_TOKEN`.
+3. **GitHub Actions (fallback manuale `daily-feed.yml`)**: vai su **Settings → Secrets and variables → Actions → New repository secret** con nome `WAZE_REVERSE_GEOCODING_TOKEN`.
+
+Con il token attivo, la pipeline verifica anche i punti intermedi delle polilinee lunghe (> 500 m) e invia in `docs/review_needed.json` i segmenti non riconosciuti da Waze (`WAZE_STRICT_MATCH = True`).
 
 ## Sviluppo e test locali
 
@@ -61,4 +82,3 @@ pytest -v
 # oppure senza pytest:
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
-

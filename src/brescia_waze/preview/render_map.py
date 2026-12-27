@@ -10,6 +10,17 @@ from brescia_waze.config import BRESCIA_CENTER
 from brescia_waze.models import CifsEvent, ReviewItem
 
 
+def _polyline_midpoint(polyline: str) -> tuple[float, float] | None:
+    parts = (polyline or "").strip().split()
+    if len(parts) < 4 or len(parts) % 2 != 0:
+        return None
+    try:
+        pts = [(float(parts[i]), float(parts[i + 1])) for i in range(0, len(parts), 2)]
+    except ValueError:
+        return None
+    return pts[len(pts) // 2]
+
+
 def render_preview_html(
     events: list[CifsEvent],
     review_items: list[ReviewItem],
@@ -22,6 +33,8 @@ def render_preview_html(
     incidents_xml = f"{base_url}/waze-cifs-incidents.xml"
     all_xml = f"{base_url}/waze-cifs-all.xml"
     all_json = f"{base_url}/waze-cifs-all.json"
+    wme_draft_json = f"{base_url}/wme-closures-draft.json"
+    wme_userscript_url = "https://raw.githubusercontent.com/1cman/brescia-waze-cifs-feed/main/wme-userscript/brescia-albo-closures.user.js"
 
     closures_count = sum(1 for e in events if e.type == "ROAD_CLOSED")
     incidents_count = sum(1 for e in events if e.type != "ROAD_CLOSED")
@@ -62,6 +75,17 @@ def render_preview_html(
         row_parts = []
         for ev in events:
             badge_cls = "badge-closed" if ev.type == "ROAD_CLOSED" else "badge-hazard"
+            dir_badge = (
+                '<span class="badge badge-dir">→ Senso unico</span>'
+                if ev.direction == "ONE_DIRECTION"
+                else '<span class="badge badge-dir">⇄ Doppio senso</span>'
+            )
+            mid = _polyline_midpoint(ev.polyline)
+            wme_link = (
+                f' · <a href="https://www.waze.com/editor?env=row&amp;lat={mid[0]:.6f}&amp;lon={mid[1]:.6f}&amp;zoomLevel=17" target="_blank" rel="noopener">Apri in WME</a>'
+                if mid
+                else ""
+            )
             pdf_link = (
                 f'<a href="{html.escape(ev.pdf_url)}" target="_blank" rel="noopener">PDF</a>'
                 if ev.pdf_url
@@ -75,11 +99,11 @@ def render_preview_html(
             row_parts.append(
                 f"<tr>"
                 f"<td><code>{html.escape(ev.id)}</code></td>"
-                f"<td><strong>{html.escape(ev.street)}</strong><br><small>{html.escape(ev.description)}</small></td>"
+                f"<td><strong>{html.escape(ev.street)}</strong> {dir_badge}<br><small>{html.escape(ev.description)}</small></td>"
                 f'<td><span class="badge {badge_cls}">{html.escape(ev.type)}</span><br><small>{html.escape(ev.subtype)}</small></td>'
                 f"<td><small>{html.escape(ev.starttime)}<br>→ {html.escape(ev.endtime)}</small></td>"
                 f"<td>{html.escape(ev.status)} ({ev.confidence:.2f})</td>"
-                f"<td>{pdf_link} · {detail_link}</td>"
+                f"<td>{pdf_link} · {detail_link}{wme_link}</td>"
                 f"</tr>"
             )
         event_rows_html = "\n".join(row_parts)
@@ -236,6 +260,10 @@ def render_preview_html(
     }}
     .badge-closed {{ background: var(--closed); }}
     .badge-hazard {{ background: var(--hazard); }}
+    .badge-dir {{ background: #334155; font-weight: 600; margin-left: 0.35rem; }}
+    @media (prefers-color-scheme: dark) {{
+      .badge-dir {{ background: #475569; }}
+    }}
     a {{ color: var(--accent); }}
     .sr-status {{ font-size: 0.85rem; color: var(--muted); margin-top: 0.35rem; min-height: 1.2em; }}
   </style>
@@ -289,6 +317,16 @@ def render_preview_html(
         <label>Feed Combinato (JSON):</label>
         <code>{html.escape(all_json)}</code>
         <button class="copy-btn" type="button" data-copy="{html.escape(all_json)}">Copia URL</button>
+      </div>
+      <div class="feed-row">
+        <label>Bozze WME / Revisione (JSON):</label>
+        <code>{html.escape(wme_draft_json)}</code>
+        <button class="copy-btn" type="button" data-copy="{html.escape(wme_draft_json)}">Copia URL</button>
+      </div>
+      <div class="feed-row">
+        <label>Userscript WME SDK (Tampermonkey):</label>
+        <code>{html.escape(wme_userscript_url)}</code>
+        <a href="{html.escape(wme_userscript_url)}" target="_blank" rel="noopener" style="font-weight:600;font-size:0.86rem;">Installa / Apri script</a>
       </div>
       <div class="sr-status" id="copy-status" aria-live="polite"></div>
     </section>
@@ -360,6 +398,15 @@ def render_preview_html(
       if (typeof L === "undefined") {{
         return;
       }}
+      function bearingDeg(a, b) {{
+        var rad = Math.PI / 180;
+        var lat1 = a[0] * rad, lat2 = b[0] * rad;
+        var dlon = (b[1] - a[1]) * rad;
+        var y = Math.sin(dlon) * Math.cos(lat2);
+        var x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dlon);
+        return (Math.atan2(y, x) / rad + 360) % 360;
+      }}
+
       var map = L.map("map").setView([{BRESCIA_CENTER[0]}, {BRESCIA_CENTER[1]}], 13);
       L.tileLayer("https://{{s}}.tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png", {{
         maxZoom: 19,
@@ -380,13 +427,42 @@ def render_preview_html(
         if (latlngs.length >= 2) {{
           var color = ev.type === "ROAD_CLOSED" ? "#dc2626" : "#d97706";
           var line = L.polyline(latlngs, {{ color: color, weight: 6, opacity: 0.85 }}).addTo(map);
+          var midIdx = Math.floor(latlngs.length / 2);
+          var midPt = latlngs[midIdx];
+
+          if (ev.direction === "ONE_DIRECTION") {{
+            var a = latlngs[Math.max(0, midIdx - 1)];
+            var b = latlngs[Math.min(latlngs.length - 1, midIdx === 0 ? 1 : midIdx)];
+            if (a[0] === b[0] && a[1] === b[1] && latlngs.length >= 2) {{
+              a = latlngs[0];
+              b = latlngs[latlngs.length - 1];
+            }}
+            var angle = bearingDeg(a, b);
+            var arrowIcon = L.divIcon({{
+              className: "",
+              iconSize: [22, 22],
+              iconAnchor: [11, 11],
+              html: '<svg width="22" height="22" viewBox="0 0 24 24" style="transform: rotate(' + angle.toFixed(1) + 'deg); pointer-events:none;" aria-hidden="true">' +
+                    '<polygon points="12,2 20,20 12,15 4,20" fill="' + color + '" stroke="#ffffff" stroke-width="1.8"/></svg>'
+            }});
+            L.marker(midPt, {{ icon: arrowIcon, interactive: false, keyboard: false }}).addTo(map);
+          }}
+
           var box = document.createElement("div");
           var strong = document.createElement("strong");
           strong.textContent = ev.street + " (" + ev.type + ")";
           box.appendChild(strong);
           box.appendChild(document.createElement("br"));
-          var desc = document.createTextNode(ev.description + " | " + ev.starttime + " -> " + ev.endtime);
+          var dirTxt = ev.direction === "ONE_DIRECTION" ? "→ Senso unico" : "⇄ Doppio senso";
+          var desc = document.createTextNode(ev.description + " | " + dirTxt + " | " + ev.starttime + " -> " + ev.endtime);
           box.appendChild(desc);
+          box.appendChild(document.createElement("br"));
+          var wmeA = document.createElement("a");
+          wmeA.href = "https://www.waze.com/editor?env=row&lat=" + midPt[0].toFixed(6) + "&lon=" + midPt[1].toFixed(6) + "&zoomLevel=17";
+          wmeA.target = "_blank";
+          wmeA.rel = "noopener";
+          wmeA.textContent = "Apri in WME";
+          box.appendChild(wmeA);
           line.bindPopup(box);
         }}
       }});

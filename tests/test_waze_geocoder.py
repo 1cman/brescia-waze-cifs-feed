@@ -441,6 +441,29 @@ class TestWazeGeocoder(unittest.TestCase):
             self.assertEqual(loaded.candidates[0].primary_name, "Galleria Tito Speri")
             self.assertEqual(geo_cached.cache_hits, 1)
 
+    def test_interior_probing_detects_mid_street_mismatch_on_long_polyline(self) -> None:
+        def mid_mismatch_get(url: str, timeout: float) -> dict:
+            lat, _ = _coords_from_url(url)
+            if 45.5425 <= lat <= 45.5445:
+                return {
+                    "radius": 50,
+                    "result": [{"names": ["Via Altra Strada"], "distance": 1.0}],
+                }
+            return {
+                "radius": 50,
+                "result": [{"names": ["Via Lunga Test"], "distance": 1.0}],
+            }
+
+        # ~667m north-south polyline (> 500m threshold)
+        coords = [(45.5400 + i * 0.001, 10.2200) for i in range(7)]
+        geo = WazeReverseGeocoder("tok", pace_seconds=0.0, http_get_fn=mid_mismatch_get)
+        res = geo.align_polyline("Via Lunga Test", coords)
+        self.assertFalse(res.aligned)
+        self.assertTrue(res.mismatch_detected)
+        self.assertIn("Via Altra Strada", res.observed_waze_streets)
+        self.assertIn("Via Altra Strada", res.note)
+        self.assertGreater(geo.api_calls, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

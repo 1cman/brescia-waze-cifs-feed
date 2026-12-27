@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "wme_pedestrian_streets": [
+    "Via Dieci Giornate",
+    "Via della Posta"
+  ],
+  "event_overrides": {
+    "BS-2026-9371-01": {
+      "suppress": true,
+      "reason": "Chiusura controstrada applicata erroneamente sulla carreggiata principale di Via Divisione Acqui; rimossa nel WME"
+    }
+  }
+}

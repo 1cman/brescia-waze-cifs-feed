@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<incidents timestamp="2026-12-27T15:42:36+01:00">
+<incidents timestamp="2026-12-27T16:19:25+01:00">
   <incident id="BS-2026-9354-01">
     <creationtime>2026-12-17T16:11:16+01:00</creationtime>
     <updatetime>2026-12-17T16:11:16+01:00</updatetime>
@@ -11,18 +11,6 @@
     <direction>ONE_DIRECTION</direction>
     <starttime>2026-12-16T10:00:00+01:00</starttime>
     <endtime>2026-12-31T23:59:59+01:00</endtime>
-  </incident>
-  <incident id="BS-2026-9371-01">
-    <creationtime>2026-12-17T16:11:16+01:00</creationtime>
-    <updatetime>2026-12-17T23:51:26+01:00</updatetime>
-    <type>ROAD_CLOSED</type>
-    <subtype>ROAD_CLOSED_CONSTRUCTION</subtype>
-    <description>Chiusura controstrada - Ord. 9371/2026</description>
-    <street>Via Divisione Acqui</street>
-    <polyline>45.537216 10.194609 45.537313 10.194153 45.537410 10.193697 45.537493 10.193306 45.537576 10.192916 45.537659 10.192525 45.537665 10.192500</polyline>
-    <direction>BOTH_DIRECTIONS</direction>
-    <starttime>2026-12-21T08:00:00+01:00</starttime>
-    <endtime>2027-07-28T23:59:59+02:00</endtime>
   </incident>
   <incident id="BS-2026-9564-01">
     <creationtime>2026-12-26T16:53:19+01:00</creationtime>
@@ -48,36 +36,6 @@
     <street>Via Quattro Novembre</street>
     <polyline>45.537684 10.219824 45.537723 10.219520 45.537775 10.219125</polyline>
     <direction>BOTH_DIRECTIONS</direction>
-    <starttime>2027-01-01T07:00:00+01:00</starttime>
-    <endtime>2027-01-15T07:00:00+01:00</endtime>
-    <schedule>
-      <saturday>07:00-14:00</saturday>
-    </schedule>
-  </incident>
-  <incident id="BS-2026-9564-03">
-    <creationtime>2026-12-26T16:53:19+01:00</creationtime>
-    <updatetime>2026-12-26T16:53:19+01:00</updatetime>
-    <type>ROAD_CLOSED</type>
-    <subtype>ROAD_CLOSED_EVENT</subtype>
-    <description>Mercato Emporium - Ord. 9564/2026</description>
-    <street>Via Dieci Giornate</street>
-    <polyline>45.537991 10.220196 45.537734 10.220140 45.537660 10.220098</polyline>
-    <direction>ONE_DIRECTION</direction>
-    <starttime>2027-01-01T07:00:00+01:00</starttime>
-    <endtime>2027-01-15T07:00:00+01:00</endtime>
-    <schedule>
-      <saturday>07:00-14:00</saturday>
-    </schedule>
-  </incident>
-  <incident id="BS-2026-9564-04">
-    <creationtime>2026-12-26T16:53:19+01:00</creationtime>
-    <updatetime>2026-12-26T16:53:19+01:00</updatetime>
-    <type>ROAD_CLOSED</type>
-    <subtype>ROAD_CLOSED_EVENT</subtype>
-    <description>Mercato Emporium - Ord. 9564/2026</description>
-    <street>Via Dieci Giornate</street>
-    <polyline>45.539217 10.220450 45.539141 10.220436 45.538991 10.220404 45.538704 10.220340 45.538632 10.220331 45.538414 10.220285 45.538196 10.220240</polyline>
-    <direction>ONE_DIRECTION</direction>
     <starttime>2027-01-01T07:00:00+01:00</starttime>
     <endtime>2027-01-15T07:00:00+01:00</endtime>
     <schedule>
@@ -216,18 +174,6 @@
     <starttime>2026-12-31T14:00:00+01:00</starttime>
     <endtime>2027-01-01T02:00:00+01:00</endtime>
   </incident>
-  <incident id="BS-2026-9565-03">
-    <creationtime>2026-12-26T16:53:19+01:00</creationtime>
-    <updatetime>2026-12-26T16:53:19+01:00</updatetime>
-    <type>ROAD_CLOSED</type>
-    <subtype>ROAD_CLOSED_EVENT</subtype>
-    <description>Capodanno - Ord. 9565/2026</description>
-    <street>Via della Posta</street>
-    <polyline>45.539326 10.219766 45.539039 10.219724 45.538940 10.219706</polyline>
-    <direction>BOTH_DIRECTIONS</direction>
-    <starttime>2026-12-31T14:00:00+01:00</starttime>
-    <endtime>2027-01-01T02:00:00+01:00</endtime>
-  </incident>
   <incident id="BS-2026-9565-04">
     <creationtime>2026-12-26T16:53:19+01:00</creationtime>
     <updatetime>2026-12-26T16:53:19+01:00</updatetime>
@@ -276,14 +222,26 @@
     <starttime>2026-12-31T14:00:00+01:00</starttime>
     <endtime>2027-01-01T02:00:00+01:00</endtime>
   </incident>
-  <incident id="BS-2026-9565-08">
+  <incident id="BS-2026-9565-08-P1">
     <creationtime>2026-12-26T16:53:19+01:00</creationtime>
-    <updatetime>2026-12-26T16:53:19+01:00</updatetime>
+    <updatetime>2026-12-27T16:19:15+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_EVENT</subtype>
     <description>Capodanno - Ord. 9565/2026</description>
     <street>Via Antonio Gramsci</street>
-    <polyline>45.535495 10.218551 45.535278 10.218454 45.535061 10.218357 45.534866 10.218269 45.534670 10.218182 45.534309 10.218020</polyline>
+    <polyline>45.533686 10.218101 45.533719 10.218103 45.533968 10.218137 45.534039 10.218130 45.534137 10.218121 45.534192 10.218131 45.534416 10.218224 45.534641 10.218317 45.534838 10.218394 45.535035 10.218470 45.535257 10.218556 45.535479 10.218642</polyline>
+    <direction>ONE_DIRECTION</direction>
+    <starttime>2026-12-31T14:00:00+01:00</starttime>
+    <endtime>2027-01-01T02:00:00+01:00</endtime>
+  </incident>
+  <incident id="BS-2026-9565-08-P2">
+    <creationtime>2026-12-26T16:53:19+01:00</creationtime>
+    <updatetime>2026-12-27T16:19:15+01:00</updatetime>
+    <type>ROAD_CLOSED</type>
+    <subtype>ROAD_CLOSED_EVENT</subtype>
+    <description>Capodanno - Ord. 9565/2026</description>
+    <street>Via Antonio Gramsci</street>
+    <polyline>45.535746 10.218664 45.535878 10.218685 45.536234 10.218741 45.536508 10.218783 45.536552 10.218789 45.536905 10.218837 45.536978 10.218851</polyline>
     <direction>ONE_DIRECTION</direction>
     <starttime>2026-12-31T14:00:00+01:00</starttime>
     <endtime>2027-01-01T02:00:00+01:00</endtime>

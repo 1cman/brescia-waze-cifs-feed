@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta
 import difflib
 import json
 import logging
@@ -13,14 +13,16 @@ from typing import Any, Callable, Optional
 from zoneinfo import ZoneInfo
 
 from brescia_waze.cifs.builder import write_feed_files
-from brescia_waze.cifs.state_manager import StateManager
+from brescia_waze.cifs.state_manager import StateManager, parse_iso_rome
 from brescia_waze.cifs.validator import parse_polyline_coords, validate_feed_directory
+from brescia_waze.cifs.wme_draft import write_wme_draft_file
 from brescia_waze.config import (
     DEFAULT_DOCS_DIR,
     DEFAULT_SCHEMA_PATH,
     DEFAULT_STATE_DIR,
     MAX_DESCRIPTION_LEN,
     MIN_CONFIDENCE,
+    REVIEW_RETENTION_DAYS,
     TIMEZONE_NAME,
 )
 from brescia_waze.fetchers.albo_brescia import (
@@ -178,6 +180,51 @@ def fetch_pending_ordinances(
     )
 
 
+def _merge_persistent_review_items(
+    review_path: Path,
+    new_items: list[ReviewItem],
+    pending_source_ids: set[str],
+    state_mgr: StateManager,
+    now_dt: datetime,
+) -> list[ReviewItem]:
+    """Keep recent unresolved review items from previous runs when their act is not re-analyzed."""
+    merged: list[ReviewItem] = list(new_items)
+    seen = {
+        (it.source_id, it.extracted_street or "", it.reason)
+        for it in merged
+    }
+    if not review_path.exists():
+        return merged
+    try:
+        raw = json.loads(review_path.read_text(encoding="utf-8"))
+        prev_items = [ReviewItem.model_validate(x) for x in raw.get("items", [])]
+    except Exception as exc:
+        logger.warning("Failed reading existing %s: %s", review_path, exc)
+        return merged
+
+    cutoff = now_dt - timedelta(days=REVIEW_RETENTION_DAYS)
+    for item in prev_items:
+        if item.source_id in pending_source_ids:
+            continue
+        act_entry = state_mgr.processed_acts.get(item.source_id)
+        if act_entry is not None and act_entry.get("status") not in (
+            "review",
+            "partial_review",
+        ):
+            continue
+        if item.created_at:
+            try:
+                if parse_iso_rome(item.created_at) < cutoff:
+                    continue
+            except Exception:
+                pass
+        key = (item.source_id, item.extracted_street or "", item.reason)
+        if key not in seen:
+            seen.add(key)
+            merged.append(item)
+    return merged
+
+
 def apply_precomputed_analyses(
     pending_batch: PendingBatch,
     analyses_by_source_id: dict[str, OrdinanceAnalysis],
@@ -332,7 +379,9 @@ def apply_precomputed_analyses(
 
         any_accepted = False
         any_review = False
+        any_ped_ignored = False
         review_reasons_for_act: list[str] = []
+        wme_ped_norms = state_mgr.wme_pedestrian_street_norms()
         for m_idx, measure in enumerate(analysis.measures, start=1):
             if measure.action_type in ("REVOCATION", "EXTENSION"):
                 res_evs = state_mgr.upsert_measure(
@@ -359,8 +408,28 @@ def apply_precomputed_analyses(
 
             assert osm_index is not None
             segments, combined_conf, snap_note = osm_index.resolve_measure(
-                measure, waze_geocoder=waze_geocoder
+                measure,
+                waze_geocoder=waze_geocoder,
+                wme_pedestrian_streets=wme_ped_norms,
             )
+            if not segments and snap_note.startswith("Strada editata come pedonale su WME"):
+                any_ped_ignored = True
+                resolutions.append(
+                    {
+                        "source_id": ord_obj.source_id,
+                        "act_number": f"{ord_obj.act_number}/{ord_obj.act_year}",
+                        "measure_index": m_idx,
+                        "action_type": measure.action_type,
+                        "street_name": measure.street_name,
+                        "from_landmark": measure.from_landmark,
+                        "to_landmark": measure.to_landmark,
+                        "status": "ignored_wme_pedestrian",
+                        "confidence": combined_conf,
+                        "reason": snap_note,
+                        "matched_streets": [],
+                    }
+                )
+                continue
             if not segments or combined_conf < min_confidence:
                 any_review = True
                 reason_msg = snap_note or (
@@ -425,6 +494,8 @@ def apply_precomputed_analyses(
             status_label = "accepted"
         elif any_accepted:
             status_label = "partial_review"
+        elif any_ped_ignored and not any_review:
+            status_label = "ignored"
         elif (
             review_reasons_for_act
             and osm_index.had_network_errors
@@ -437,6 +508,11 @@ def apply_precomputed_analyses(
 
     state_mgr.refresh_and_prune(now=now_dt)
     active_events = state_mgr.active_feed_events(now=now_dt)
+    pending_sids = {item.ordinance.source_id for item in pending_batch.pending_items}
+    review_path = docs_dir / "review_needed.json"
+    merged_review_items = _merge_persistent_review_items(
+        review_path, review_items, pending_sids, state_mgr, now_dt
+    )
 
     telemetry = gemini_telemetry or {
         "calls_succeeded": 0,
@@ -461,7 +537,7 @@ def apply_precomputed_analyses(
         "newly_analyzed": len(pending_batch.pending_items),
         "relevant_acts": relevant_acts,
         "accepted_events": len(active_events),
-        "review_needed_count": len(review_items),
+        "review_needed_count": len(merged_review_items),
         "closures_count": sum(1 for e in active_events if e.type == "ROAD_CLOSED"),
         "incidents_count": sum(1 for e in active_events if e.type != "ROAD_CLOSED"),
         "gemini_model": telemetry.get("model_used", analyzer_model),
@@ -483,7 +559,7 @@ def apply_precomputed_analyses(
         return {
             "dry_run": True,
             "stats": stats,
-            "review_items": [item.model_dump() for item in review_items],
+            "review_items": [item.model_dump() for item in merged_review_items],
             "resolutions": resolutions,
         }
 
@@ -505,15 +581,22 @@ def apply_precomputed_analyses(
     if waze_geocoder_override is None and waze_geocoder is not None:
         waze_geocoder.save_cache()
 
-    review_path = docs_dir / "review_needed.json"
     review_payload = {
         "updated_at": now_dt.isoformat(timespec="seconds"),
-        "count": len(review_items),
-        "items": [item.model_dump() for item in review_items],
+        "count": len(merged_review_items),
+        "items": [item.model_dump() for item in merged_review_items],
     }
     review_path.write_text(
         json.dumps(review_payload, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
+    )
+
+    write_wme_draft_file(
+        docs_dir,
+        state_mgr,
+        merged_review_items,
+        now_dt,
+        osm_index=osm_index if osm_index.total_ways > 0 else None,
     )
 
     status_path = docs_dir / "status.json"
@@ -524,7 +607,7 @@ def apply_precomputed_analyses(
 
     preview_html = render_preview_html(
         events=active_events,
-        review_items=review_items,
+        review_items=merged_review_items,
         status=stats,
         base_pages_url=base_pages_url,
     )
@@ -645,6 +728,8 @@ def refine_scheduled_geometries(
     for eid, ev in list(state_mgr.events.items()):
         if ev.status != "scheduled":
             continue
+        if state_mgr.is_event_suppressed(ev)[0]:
+            continue
         coords = parse_polyline_coords(ev.polyline)
         parts = osm_index.refine_event_polyline(
             ev.street, coords, ev.direction, waze_geocoder=waze_geocoder
@@ -741,6 +826,14 @@ def refine_scheduled_geometries(
     if rev_path.exists():
         raw_rev = json.loads(rev_path.read_text(encoding="utf-8"))
         review_items = [ReviewItem.model_validate(x) for x in raw_rev.get("items", [])]
+
+    write_wme_draft_file(
+        docs_dir,
+        state_mgr,
+        review_items,
+        now_dt,
+        osm_index=osm_index if osm_index.total_ways > 0 else None,
+    )
 
     preview_html = render_preview_html(
         events=active_events,

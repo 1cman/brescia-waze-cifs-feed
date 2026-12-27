@@ -252,6 +252,17 @@ def _cmd_render_preview(args: argparse.Namespace) -> int:
         review_items = [ReviewItem.model_validate(x) for x in raw.get("items", [])]
     status_path = docs_dir / "status.json"
     status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from brescia_waze.cifs.wme_draft import write_wme_draft_file
+    from brescia_waze.config import TIMEZONE_NAME
+
+    write_wme_draft_file(
+        docs_dir,
+        state_mgr,
+        review_items,
+        datetime.now(ZoneInfo(TIMEZONE_NAME)),
+    )
     html_out = render_preview_html(
         events=events,
         review_items=review_items,

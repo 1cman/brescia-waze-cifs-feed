@@ -423,6 +423,10 @@ class TestAgentWorkflow(unittest.TestCase):
             pending_path = tmp_path / "pending.json"
             pending_path.write_text(batch.model_dump_json(indent=2), encoding="utf-8")
             analyses_path = tmp_path / "analyses.json"
+            from datetime import timedelta
+
+            fut_start = (datetime.now(ROME) + timedelta(days=1)).replace(microsecond=0).isoformat()
+            fut_end = (datetime.now(ROME) + timedelta(days=5)).replace(microsecond=0).isoformat()
             analyses_path.write_text(
                 json.dumps(
                     {
@@ -437,8 +441,8 @@ class TestAgentWorkflow(unittest.TestCase):
                                     "measure_type": "ROAD_CLOSED",
                                     "subtype": "ROAD_CLOSED_CONSTRUCTION",
                                     "direction_hint": "BOTH_DIRECTIONS",
-                                    "start_datetime": "2026-12-18T08:30:00+01:00",
-                                    "end_datetime": "2026-12-22T17:30:00+01:00",
+                                    "start_datetime": fut_start,
+                                    "end_datetime": fut_end,
                                     "short_description": "Lavori - Ord. 9501/2026",
                                     "confidence": 0.95,
                                 }
@@ -1249,6 +1253,159 @@ class TestAgentWorkflow(unittest.TestCase):
             self.assertEqual(res2["updated_events"], 0)
             self.assertEqual(res2["split_events"], 0)
             self.assertEqual(res2["accepted_events"], 3)
+
+    def test_wme_draft_export_and_persistent_review_items(self) -> None:
+        now_dt = datetime(2026, 12, 27, 10, 0, tzinfo=ROME)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            state_dir = tmp_path / "state"
+            docs_dir = tmp_path / "docs"
+            state_dir.mkdir(parents=True, exist_ok=True)
+            (state_dir / "manual_overrides.json").write_text(
+                json.dumps(
+                    {
+                        "wme_pedestrian_streets": ["Via Dieci Giornate"],
+                        "event_overrides": {
+                            "BS-2026-8800-01": {
+                                "suppress": True,
+                                "reason": "Controstrada errata rimossa in WME",
+                            }
+                        },
+                    },
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+
+            mgr = StateManager(state_dir)
+            mgr.events["BS-2026-8800-01"] = CifsEvent(
+                id="BS-2026-8800-01",
+                source_id="8800001",
+                act_number="8800",
+                source_url="https://albopretorio.comune.brescia.it/",
+                creationtime="2026-12-26T10:00:00+01:00",
+                updatetime="2026-12-26T10:00:00+01:00",
+                description="Chiusura controstrada - Ord. 8800/2026",
+                type="ROAD_CLOSED",
+                subtype="ROAD_CLOSED_CONSTRUCTION",
+                street="Via Divisione Acqui",
+                polyline="45.534120 10.215430 45.535200 10.217400",
+                direction="BOTH_DIRECTIONS",
+                starttime="2026-12-27T08:00:00+01:00",
+                endtime="2026-12-30T18:00:00+01:00",
+                status="active",
+            )
+            mgr.save()
+
+            ord_ok = _sample_ordinance("8801001", "8801")
+            ord_rev = RawOrdinance(
+                source_id="8802001",
+                act_number="8802",
+                act_year=2026,
+                title="ORDINANZA VIA INESISTENTE - LAVORI",
+                raw_text="ORDINA chiusura di Via Fantasma dal 28/12/2026 al 29/12/2026.",
+            )
+            batch1 = fetch_pending_ordinances(
+                state_dir=state_dir,
+                ordinances_override=[ord_ok, ord_rev],
+                now=now_dt,
+            )
+            analyses1 = {
+                "8801001": OrdinanceAnalysis(
+                    relevant=True,
+                    reason="Chiusura Via Solferino",
+                    measures=[
+                        RoadMeasure(
+                            street_name="Via Solferino",
+                            from_landmark="Via Romanino",
+                            to_landmark="Via XX Settembre",
+                            measure_type="ROAD_CLOSED",
+                            subtype="ROAD_CLOSED_CONSTRUCTION",
+                            direction_hint="BOTH_DIRECTIONS",
+                            start_datetime="2026-12-28T08:00:00+01:00",
+                            end_datetime="2026-12-30T18:00:00+01:00",
+                            short_description="Lavori - Ord. 8801/2026",
+                            confidence=0.95,
+                        )
+                    ],
+                ),
+                "8802001": OrdinanceAnalysis(
+                    relevant=True,
+                    reason="Strada non trovata",
+                    measures=[
+                        RoadMeasure(
+                            street_name="Via Fantasma",
+                            measure_type="ROAD_CLOSED",
+                            subtype="ROAD_CLOSED_CONSTRUCTION",
+                            direction_hint="BOTH_DIRECTIONS",
+                            start_datetime="2026-12-28T08:00:00+01:00",
+                            end_datetime="2026-12-29T18:00:00+01:00",
+                            short_description="Lavori - Ord. 8802/2026",
+                            confidence=0.90,
+                        )
+                    ],
+                ),
+            }
+
+            stats1 = apply_precomputed_analyses(
+                batch1,
+                analyses1,
+                docs_dir=docs_dir,
+                state_dir=state_dir,
+                xsd_path=None,
+                osm_index_override=_extended_osm_index(),
+                use_waze_geocoder=False,
+                dry_run=False,
+                now=now_dt,
+            )
+            self.assertEqual(stats1["accepted_events"], 1)
+            self.assertEqual(stats1["review_needed_count"], 1)
+
+            draft_path = docs_dir / "wme-closures-draft.json"
+            self.assertTrue(draft_path.exists())
+            draft1 = json.loads(draft_path.read_text(encoding="utf-8"))
+            self.assertEqual(draft1["schema_version"], 1)
+            self.assertEqual(draft1["wme_pedestrian_streets"], ["Via Dieci Giornate"])
+            by_status1: dict[str, list[dict]] = {}
+            for item in draft1["items"]:
+                by_status1.setdefault(item["status"], []).append(item)
+            self.assertEqual(len(by_status1.get("scheduled", [])), 1)
+            self.assertEqual(len(by_status1.get("suppressed", [])), 1)
+            self.assertEqual(len(by_status1.get("review", [])), 1)
+            self.assertIsNotNone(by_status1["scheduled"][0]["center"])
+            self.assertFalse(by_status1["suppressed"][0]["in_cifs_feed"])
+            self.assertFalse(by_status1["review"][0]["in_cifs_feed"])
+            self.assertEqual(by_status1["review"][0]["source_id"], "8802001")
+
+            # Subsequent empty run must persist recent unresolved review items
+            batch2 = fetch_pending_ordinances(
+                state_dir=state_dir,
+                ordinances_override=[],
+                now=datetime(2026, 12, 28, 9, 0, tzinfo=ROME),
+            )
+            self.assertEqual(batch2.pending_items, [])
+            stats2 = apply_precomputed_analyses(
+                batch2,
+                {},
+                docs_dir=docs_dir,
+                state_dir=state_dir,
+                xsd_path=None,
+                osm_index_override=_extended_osm_index(),
+                use_waze_geocoder=False,
+                dry_run=False,
+                now=datetime(2026, 12, 28, 9, 0, tzinfo=ROME),
+            )
+            self.assertEqual(stats2["review_needed_count"], 1)
+            review_data = json.loads(
+                (docs_dir / "review_needed.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(review_data["count"], 1)
+            self.assertEqual(review_data["items"][0]["source_id"], "8802001")
+
+            draft2 = json.loads(draft_path.read_text(encoding="utf-8"))
+            self.assertTrue(
+                any(it["status"] == "review" and it["source_id"] == "8802001" for it in draft2["items"])
+            )
 
 
 if __name__ == "__main__":

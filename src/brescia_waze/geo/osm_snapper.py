@@ -20,16 +20,22 @@ import urllib.request
 from brescia_waze.config import (
     BRESCIA_BBOX,
     DEFAULT_EXPAND_MIN_METERS,
+    DISJOINT_COMPONENT_MAX_SPAN_METERS,
+    DUAL_CARRIAGEWAY_MAX_OFFSET_METERS,
     ENDPOINT_INSET_METERS,
+    HIGHWAY_RANK,
     LOOP_SPLIT_MAX_GAP_METERS,
     LOOP_SPLIT_MIN_METERS,
+    MAX_LANDMARK_SNAP_DISTANCE_METERS,
     MAX_POLYLINE_HOP_METERS,
     MAX_POLYLINE_METERS,
     MIN_POLYLINE_METERS,
     NOMINATIM_ENDPOINT,
+    NON_PUBLIC_ACCESS_VALUES,
     ONEWAY_BRIDGE_MAX_METERS,
     OVERPASS_ENDPOINTS,
     USER_AGENT,
+    WAZE_STRICT_MATCH,
 )
 from brescia_waze.models import DirectionType, RoadMeasure
 
@@ -319,6 +325,10 @@ class OsmWay:
     coords: list[tuple[float, float]]
     oneway: Optional[str] = None
     junction: Optional[str] = None
+    access: Optional[str] = None
+    vehicle: Optional[str] = None
+    motor_vehicle: Optional[str] = None
+    motorcar: Optional[str] = None
 
     @property
     def is_drivable(self) -> bool:
@@ -327,6 +337,9 @@ class OsmWay:
             return False
         if (self.junction or "").lower() == "roundabout":
             return False
+        for tag_val in (self.access, self.vehicle, self.motor_vehicle, self.motorcar):
+            if (tag_val or "").strip().lower() in NON_PUBLIC_ACCESS_VALUES:
+                return False
         return hw in ALLOWED_HIGHWAYS or not hw
 
     @property
@@ -663,10 +676,245 @@ def _split_chain_by_oneway(
     return [(_chain_coords(chain), fallback_dir)]
 
 
+def _bearing_deg(a: tuple[float, float], b: tuple[float, float]) -> float:
+    """Initial compass bearing in degrees [0, 360) from (lat, lon) a to b."""
+    lat1, lon1 = math.radians(a[0]), math.radians(a[1])
+    lat2, lon2 = math.radians(b[0]), math.radians(b[1])
+    dlon = lon2 - lon1
+    y = math.sin(dlon) * math.cos(lat2)
+    x = math.cos(lat1) * math.sin(lat2) - math.sin(lat1) * math.cos(lat2) * math.cos(dlon)
+    return (math.degrees(math.atan2(y, x)) + 360.0) % 360.0
+
+
+def _angle_diff_deg(a: float, b: float) -> float:
+    """Smallest angular difference in degrees [0, 180]."""
+    return abs((a - b + 180.0) % 360.0 - 180.0)
+
+
+def _min_distance_to_ways(pt: tuple[float, float], ways: list[OsmWay]) -> float:
+    """Minimum perpendicular/projected distance in meters from pt to any way in ways."""
+    best = float("inf")
+    for w in ways:
+        if not w.coords:
+            continue
+        _, proj = project_point_onto_polyline(pt, w.coords)
+        d = haversine_meters(pt[0], pt[1], proj[0], proj[1])
+        if d < best:
+            best = d
+    return best
+
+
+_CONTROSTRADA_RE = re.compile(r"\b(?:controstrad[ae]|controvial[ei])\b", re.IGNORECASE)
+_CARDINAL_BEARINGS = (
+    ("nord-est", 45.0),
+    ("nordest", 45.0),
+    ("sud-est", 135.0),
+    ("sudest", 135.0),
+    ("sud-ovest", 225.0),
+    ("sudovest", 225.0),
+    ("nord-ovest", 315.0),
+    ("nordovest", 315.0),
+    ("est-ovest", 270.0),
+    ("ovest-est", 90.0),
+    ("nord-sud", 180.0),
+    ("sud-nord", 0.0),
+    ("nord", 0.0),
+    ("est", 90.0),
+    ("sud", 180.0),
+    ("ovest", 270.0),
+)
+_DIR_FROM_TO_RE = re.compile(
+    r"\bda\s+([^,.;]+?)\s+(?:verso|a|fino\s+a)\s+([^,.;]+)",
+    re.IGNORECASE,
+)
+_DIR_TOWARD_RE = re.compile(
+    r"\b(?:in\s+direzione|direzione|verso)\s+([^,.;]+)",
+    re.IGNORECASE,
+)
+
+
+def _is_controstrada_request(measure: RoadMeasure) -> bool:
+    haystack = " ".join(
+        p
+        for p in (
+            measure.street_name,
+            measure.short_description,
+            measure.direction_description or "",
+            measure.notes or "",
+        )
+        if p
+    )
+    return bool(_CONTROSTRADA_RE.search(haystack))
+
+
+def _filter_controstrada_ways(ways: list[OsmWay]) -> tuple[list[OsmWay], str]:
+    """Select secondary/service carriageway ways when an ordinance explicitly targets a controstrada."""
+    if not ways:
+        return [], "Controstrada non trovata su OSM"
+    ranks = {HIGHWAY_RANK.get((w.highway or "").lower(), 4) for w in ways}
+    if len(ranks) < 2:
+        return (
+            [],
+            "Controstrada non distinguibile dalla carreggiata principale su OSM (verificare su WME)",
+        )
+    service_ways = [w for w in ways if (w.highway or "").lower() == "service"]
+    if sum(polyline_length_meters(w.coords) for w in service_ways) >= MIN_POLYLINE_METERS:
+        return service_ways, ""
+    max_rank = max(ranks)
+    lower = [w for w in ways if HIGHWAY_RANK.get((w.highway or "").lower(), 4) < max_rank]
+    if lower:
+        return lower, ""
+    return (
+        [],
+        "Controstrada non distinguibile dalla carreggiata principale su OSM (verificare su WME)",
+    )
+
+
+def _way_coords_min_distance(c1: list[tuple[float, float]], c2: list[tuple[float, float]]) -> float:
+    best = float("inf")
+    for pt in c1:
+        _, proj = project_point_onto_polyline(pt, c2)
+        d = haversine_meters(pt[0], pt[1], proj[0], proj[1])
+        if d < best:
+            best = d
+    for pt in c2:
+        _, proj = project_point_onto_polyline(pt, c1)
+        d = haversine_meters(pt[0], pt[1], proj[0], proj[1])
+        if d < best:
+            best = d
+    return best
+
+
+def _build_directed_oneway_chains(ways: list[OsmWay]) -> list[list[OsmWay]]:
+    """Build direction-coherent chains of oneway ways without making U-turns at split/merge nodes."""
+    ow = [_normalize_way_direction(w) for w in ways if w.is_oneway and len(w.node_ids) >= 2]
+    if not ow:
+        return []
+    out_by_node: dict[int, list[int]] = {}
+    in_by_node: dict[int, list[int]] = {}
+    for idx, w in enumerate(ow):
+        out_by_node.setdefault(w.node_ids[0], []).append(idx)
+        in_by_node.setdefault(w.node_ids[-1], []).append(idx)
+
+    # Prefer starting from source nodes (no compatible incoming oneway)
+    def _has_smooth_pred(idx: int) -> bool:
+        w = ow[idx]
+        b_cur = _bearing_deg(w.coords[0], w.coords[-1])
+        for p_idx in in_by_node.get(w.node_ids[0], []):
+            if p_idx == idx:
+                continue
+            pw = ow[p_idx]
+            if _angle_diff_deg(_bearing_deg(pw.coords[0], pw.coords[-1]), b_cur) <= 100.0:
+                return True
+        return False
+
+    order = [i for i in range(len(ow)) if not _has_smooth_pred(i)]
+    order.extend(i for i in range(len(ow)) if i not in order)
+
+    used: set[int] = set()
+    chains: list[list[OsmWay]] = []
+    for start_idx in order:
+        if start_idx in used:
+            continue
+        chain: list[OsmWay] = [ow[start_idx]]
+        used.add(start_idx)
+        while True:
+            tail = chain[-1]
+            tail_b = _bearing_deg(tail.coords[0], tail.coords[-1])
+            tail_nid = tail.node_ids[-1]
+            best_nxt: Optional[int] = None
+            best_diff = 100.01
+            for n_idx in out_by_node.get(tail_nid, []):
+                if n_idx in used:
+                    continue
+                nw = ow[n_idx]
+                diff = _angle_diff_deg(tail_b, _bearing_deg(nw.coords[0], nw.coords[-1]))
+                if diff < best_diff:
+                    best_diff = diff
+                    best_nxt = n_idx
+            if best_nxt is None:
+                break
+            chain.append(ow[best_nxt])
+            used.add(best_nxt)
+        chains.append(chain)
+    return chains
+
+
+def _detect_parallel_opposite_oneway_groups(
+    ways: list[OsmWay],
+) -> Optional[tuple[list[OsmWay], list[OsmWay]]]:
+    """Detect a dual carriageway made of parallel opposite oneway chains within DUAL_CARRIAGEWAY_MAX_OFFSET_METERS."""
+    chains = _build_directed_oneway_chains(ways)
+    scored_chains: list[tuple[float, float, list[OsmWay], list[tuple[float, float]]]] = []
+    for ch in chains:
+        c = _chain_coords(ch)
+        clen = polyline_length_meters(c)
+        if clen >= MIN_POLYLINE_METERS and len(c) >= 2:
+            scored_chains.append((clen, _bearing_deg(c[0], c[-1]), ch, c))
+    if len(scored_chains) < 2:
+        return None
+    scored_chains.sort(key=lambda item: item[0], reverse=True)
+    for i in range(len(scored_chains)):
+        _, bi, chi, ci = scored_chains[i]
+        for j in range(i + 1, len(scored_chains)):
+            _, bj, chj, cj = scored_chains[j]
+            if _angle_diff_deg(bi, bj) < 140.0:
+                continue
+            if _way_coords_min_distance(ci, cj) <= DUAL_CARRIAGEWAY_MAX_OFFSET_METERS:
+                return chi, chj
+    return None
+
+
+def _parse_direction_target_bearing(
+    index: "BresciaOsmIndex",
+    direction_description: Optional[str],
+    street_centroid: tuple[float, float],
+) -> Optional[float]:
+    """Infer target compass bearing from Italian direction_description text."""
+    text = " ".join((direction_description or "").strip().split())
+    if not text:
+        return None
+
+    m_ft = _DIR_FROM_TO_RE.search(text)
+    if m_ft:
+        from_txt = m_ft.group(1).strip()
+        to_txt = m_ft.group(2).strip()
+        _, w_from = index.find_street_ways(from_txt)
+        _, w_to = index.find_street_ways(to_txt)
+        if w_from and w_to:
+            p_from = _component_centroid(w_from)
+            p_to = _component_centroid(w_to)
+            if haversine_meters(p_from[0], p_from[1], p_to[0], p_to[1]) >= 10.0:
+                return _bearing_deg(p_from, p_to)
+
+    low = text.lower()
+    for token, deg in _CARDINAL_BEARINGS:
+        if re.search(rf"(?<![a-z]){re.escape(token)}(?![a-z])", low):
+            return deg
+
+    m_tw = _DIR_TOWARD_RE.search(text)
+    if m_tw:
+        target_txt = m_tw.group(1).strip()
+        _, w_target = index.find_street_ways(target_txt)
+        if w_target:
+            p_target = _component_centroid(w_target)
+            if (
+                haversine_meters(
+                    street_centroid[0], street_centroid[1], p_target[0], p_target[1]
+                )
+                >= 10.0
+            ):
+                return _bearing_deg(street_centroid, p_target)
+
+    return None
+
+
 def _split_coords_by_oneway(
     coords: list[tuple[float, float]],
     ways: list[OsmWay],
     default_direction: DirectionType,
+    *,
+    target_bearing: Optional[float] = None,
 ) -> list[tuple[list[tuple[float, float]], DirectionType]]:
     """Split an arbitrary street coordinate sequence into homogeneous directional oneway/two-way runs."""
     if len(coords) < 2 or not ways:
@@ -677,23 +925,32 @@ def _split_coords_by_oneway(
         a, b = coords[i], coords[i + 1]
         mid = ((a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0)
         best_w: Optional[OsmWay] = None
-        best_err = 25.0
+        best_score = float("inf")
+        best_aligned = 0.0
         for w in nways:
             _, proj = project_point_onto_polyline(mid, w.coords)
             err = haversine_meters(mid[0], mid[1], proj[0], proj[1])
-            if err < best_err:
-                best_err = err
+            if err >= 25.0:
+                continue
+            aligned_cand = 0.0
+            penalty = 0.0
+            if w.is_oneway:
+                da, _ = project_point_onto_polyline(a, w.coords)
+                db, _ = project_point_onto_polyline(b, w.coords)
+                aligned_cand = db - da
+                if aligned_cand < -0.5:
+                    penalty = 40.0
+            score = err + penalty
+            if score < best_score:
+                best_score = score
                 best_w = w
+                best_aligned = aligned_cand
         is_ow = (
             bool(best_w.is_oneway)
             if best_w is not None
             else (default_direction == "ONE_DIRECTION")
         )
-        aligned = 0.0
-        if best_w is not None and best_w.is_oneway:
-            da, _ = project_point_onto_polyline(a, best_w.coords)
-            db, _ = project_point_onto_polyline(b, best_w.coords)
-            aligned = db - da
+        aligned = best_aligned if (best_w is not None and best_w.is_oneway) else 0.0
         hop_info.append((is_ow, aligned))
 
     hop_keys: list[tuple[bool, int]] = []
@@ -747,6 +1004,14 @@ def _split_coords_by_oneway(
         if polyline_length_meters(pts) >= MIN_POLYLINE_METERS:
             if is_ow and (sign < 0 or align_sum < 0):
                 pts = list(reversed(pts))
+            elif (
+                not is_ow
+                and default_direction == "ONE_DIRECTION"
+                and target_bearing is not None
+                and len(pts) >= 2
+                and _angle_diff_deg(_bearing_deg(pts[0], pts[-1]), target_bearing) > 90.0
+            ):
+                pts = list(reversed(pts))
             out.append((pts, "ONE_DIRECTION" if is_ow else default_direction))
     return out or [(list(coords), default_direction)]
 
@@ -762,6 +1027,10 @@ def _normalize_way_direction(way: OsmWay) -> OsmWay:
             coords=list(reversed(way.coords)),
             oneway="yes",
             junction=way.junction,
+            access=way.access,
+            vehicle=way.vehicle,
+            motor_vehicle=way.motor_vehicle,
+            motorcar=way.motorcar,
         )
     return way
 
@@ -796,6 +1065,10 @@ def _stitch_single_chain(
                         coords=list(reversed(cand.coords)),
                         oneway=cand.oneway,
                         junction=cand.junction,
+                        access=cand.access,
+                        vehicle=cand.vehicle,
+                        motor_vehicle=cand.motor_vehicle,
+                        motorcar=cand.motorcar,
                     )
                 )
                 used.add(idx)
@@ -825,6 +1098,10 @@ def _stitch_single_chain(
                         coords=list(reversed(cand.coords)),
                         oneway=cand.oneway,
                         junction=cand.junction,
+                        access=cand.access,
+                        vehicle=cand.vehicle,
+                        motor_vehicle=cand.motor_vehicle,
+                        motorcar=cand.motorcar,
                     ),
                 )
                 used.add(idx)
@@ -1328,6 +1605,10 @@ class BresciaOsmIndex:
                         coords=[(float(pt[0]), float(pt[1])) for pt in item["coords"]],
                         oneway=item.get("oneway"),
                         junction=item.get("junction"),
+                        access=item.get("access"),
+                        vehicle=item.get("vehicle"),
+                        motor_vehicle=item.get("motor_vehicle"),
+                        motorcar=item.get("motorcar"),
                     )
                 )
             except Exception:
@@ -1349,17 +1630,20 @@ class BresciaOsmIndex:
                 if w.way_id in seen:
                     continue
                 seen.add(w.way_id)
-                all_ways.append(
-                    {
-                        "way_id": w.way_id,
-                        "name": w.name,
-                        "highway": w.highway,
-                        "oneway": w.oneway,
-                        "junction": w.junction,
-                        "node_ids": w.node_ids,
-                        "coords": [[round(lat, 6), round(lon, 6)] for lat, lon in w.coords],
-                    }
-                )
+                entry: dict[str, Any] = {
+                    "way_id": w.way_id,
+                    "name": w.name,
+                    "highway": w.highway,
+                    "oneway": w.oneway,
+                    "junction": w.junction,
+                    "node_ids": w.node_ids,
+                    "coords": [[round(lat, 6), round(lon, 6)] for lat, lon in w.coords],
+                }
+                for field_name in ("access", "vehicle", "motor_vehicle", "motorcar"):
+                    val = getattr(w, field_name)
+                    if val is not None:
+                        entry[field_name] = val
+                all_ways.append(entry)
         payload = {
             "schema_version": 2,
             "scope": "comune_di_brescia_admin8",
@@ -1442,6 +1726,10 @@ class BresciaOsmIndex:
                 coords=coords,
                 oneway=tags.get("oneway"),
                 junction=tags.get("junction"),
+                access=tags.get("access"),
+                vehicle=tags.get("vehicle"),
+                motor_vehicle=tags.get("motor_vehicle"),
+                motorcar=tags.get("motorcar"),
             )
             if not way.name or not way.is_drivable:
                 continue
@@ -1754,6 +2042,10 @@ class BresciaOsmIndex:
                         coords=coords,
                         oneway=oneway,
                         junction=junction,
+                        access=extratags.get("access"),
+                        vehicle=extratags.get("vehicle"),
+                        motor_vehicle=extratags.get("motor_vehicle"),
+                        motorcar=extratags.get("motorcar"),
                     )
                     if way.is_drivable:
                         found.append(way)
@@ -1822,7 +2114,15 @@ class BresciaOsmIndex:
             civic = re.sub(r"\s+", "", m_civ.group(1))
             pt = self._geocode_nominatim(f"{street_name} {civic}")
             if pt is not None:
-                return None, pt
+                if _min_distance_to_ways(pt, street_ways) <= MAX_LANDMARK_SNAP_DISTANCE_METERS:
+                    return None, pt
+                logger.info(
+                    "Discarding Nominatim civic point for '%s %s': > %.0fm from %s",
+                    street_name,
+                    civic,
+                    MAX_LANDMARK_SNAP_DISTANCE_METERS,
+                    street_name,
+                )
 
         # 2. Check intersection with another street in OSM index
         _, lm_ways = self.find_street_ways(lm_clean)
@@ -1856,17 +2156,86 @@ class BresciaOsmIndex:
             if best_nid is not None:
                 return best_nid, best_pt
 
-        # 3. Last resort: Nominatim lookup of landmark strictly inside Brescia
+        # 3. Last resort: Nominatim lookup of landmark strictly inside Brescia and close to street
         pt = self._geocode_nominatim(lm_clean)
-        return None, pt
+        if pt is not None:
+            if _min_distance_to_ways(pt, street_ways) <= MAX_LANDMARK_SNAP_DISTANCE_METERS:
+                return None, pt
+            logger.info(
+                "Discarding Nominatim landmark point for '%s': > %.0fm from %s",
+                lm_clean,
+                MAX_LANDMARK_SNAP_DISTANCE_METERS,
+                street_name,
+            )
+        return None, None
+
+    def _finalize_runs_to_segments(
+        self,
+        canonical_name: str,
+        raw_runs: list[tuple[list[tuple[float, float]], DirectionType]],
+        waze_geocoder: Optional[Any],
+        strict_waze: bool,
+    ) -> tuple[list[ResolvedSegment], str]:
+        resolved: list[ResolvedSegment] = []
+        waze_mismatch_note = ""
+        for run_coords, run_dir in raw_runs:
+            for lpart in _split_closed_loop_polyline(run_coords):
+                chunks = split_polyline_max_length(
+                    lpart, max_len=MAX_POLYLINE_METERS - 1000.0
+                )
+                for chunk in chunks:
+                    chunk = inset_polyline_endpoints(chunk)
+                    chunk = densify_polyline(chunk)
+                    seg_street = canonical_name
+                    if waze_geocoder is not None and waze_geocoder.enabled:
+                        aligned = waze_geocoder.align_polyline(canonical_name, chunk)
+                        if (
+                            aligned.aligned
+                            and polyline_length_meters(aligned.coords) >= MIN_POLYLINE_METERS
+                        ):
+                            chunk = aligned.coords
+                            seg_street = aligned.street_name
+                        elif strict_waze and getattr(aligned, "mismatch_detected", False):
+                            waze_mismatch_note = aligned.note
+                            continue
+                    clen = polyline_length_meters(chunk)
+                    if clen < MIN_POLYLINE_METERS:
+                        continue
+                    if self.boundary is not None and not self.boundary.contains_way(chunk):
+                        logger.warning("Dropping out-of-boundary segment for %s", seg_street)
+                        continue
+                    resolved.append(
+                        ResolvedSegment(
+                            street_name=seg_street,
+                            polyline=format_polyline(chunk),
+                            coords=chunk,
+                            direction=run_dir,
+                            length_meters=clen,
+                        )
+                    )
+        return resolved, waze_mismatch_note
 
     def resolve_measure(
         self,
         measure: RoadMeasure,
         *,
         waze_geocoder: Optional[Any] = None,
+        wme_pedestrian_streets: Optional[set[str]] = None,
+        strict_waze: bool = WAZE_STRICT_MATCH,
     ) -> tuple[list[ResolvedSegment], float, str]:
-        """Snap a RoadMeasure to Brescia OSM street geometry."""
+        """Snap a RoadMeasure to Brescia OSM street geometry with topology and direction guards."""
+        req_norm = normalize_street_name(measure.street_name)
+        if (
+            wme_pedestrian_streets
+            and measure.measure_type == "ROAD_CLOSED"
+            and req_norm in wme_pedestrian_streets
+        ):
+            return (
+                [],
+                0.0,
+                f"Strada editata come pedonale su WME (chiusura feed non applicabile): {measure.street_name}",
+            )
+
         canonical_name, ways, ambig_err = self.find_street_ways_checked(measure.street_name)
         if ambig_err:
             return [], 0.0, ambig_err
@@ -1879,8 +2248,36 @@ class BresciaOsmIndex:
         if not ways or not canonical_name:
             return [], 0.0, f"Strada non trovata su OpenStreetMap Brescia: {measure.street_name}"
 
+        canon_norm = normalize_street_name(canonical_name)
+        if (
+            wme_pedestrian_streets
+            and measure.measure_type == "ROAD_CLOSED"
+            and canon_norm in wme_pedestrian_streets
+        ):
+            return (
+                [],
+                0.0,
+                f"Strada editata come pedonale su WME (chiusura feed non applicabile): {canonical_name}",
+            )
+
+        if _is_controstrada_request(measure):
+            filtered_ways, cs_err = _filter_controstrada_ways(ways)
+            if cs_err or not filtered_ways:
+                return [], 0.45, cs_err or f"Controstrada non trovata su OSM per {canonical_name}"
+            ways = filtered_ways
+
         has_landmarks = bool(measure.from_landmark or measure.to_landmark)
         components = _connected_way_components(ways)
+        significant_components = [
+            c
+            for c in components
+            if sum(polyline_length_meters(w.coords) for w in c) >= MIN_POLYLINE_METERS
+        ]
+        if len(significant_components) == 1:
+            components = significant_components
+            ways = significant_components[0]
+        elif len(significant_components) >= 2:
+            components = significant_components
         if not has_landmarks and len(components) >= 2:
             centroids = [_component_centroid(c) for c in components]
             max_span = max(
@@ -1888,7 +2285,7 @@ class BresciaOsmIndex:
                 for i in range(len(centroids))
                 for j in range(i + 1, len(centroids))
             )
-            if max_span > 2500.0:
+            if max_span > DISJOINT_COMPONENT_MAX_SPAN_METERS:
                 return (
                     [],
                     0.45,
@@ -1914,23 +2311,164 @@ class BresciaOsmIndex:
 
         active_ways = ways
         if len(components) >= 2:
-            ref_pts = [pt for pt in (p1, p2, p_single) if pt is not None]
-            if ref_pts:
-                ref_lat = sum(pt[0] for pt in ref_pts) / len(ref_pts)
-                ref_lon = sum(pt[1] for pt in ref_pts) / len(ref_pts)
+            if measure.from_landmark and measure.to_landmark and p1 is not None and p2 is not None:
                 best_comp = None
-                best_dist = 300.0
+                best_sum = float("inf")
                 for comp in components:
-                    d_min = min(
-                        haversine_meters(ref_lat, ref_lon, pt[0], pt[1])
-                        for w in comp
-                        for pt in w.coords
-                    )
-                    if d_min < best_dist:
-                        best_dist = d_min
+                    d1 = _min_distance_to_ways(p1, comp)
+                    d2 = _min_distance_to_ways(p2, comp)
+                    if (
+                        d1 <= MAX_LANDMARK_SNAP_DISTANCE_METERS
+                        and d2 <= MAX_LANDMARK_SNAP_DISTANCE_METERS
+                        and (d1 + d2) < best_sum
+                    ):
+                        best_sum = d1 + d2
                         best_comp = comp
-                if best_comp is not None:
+                if best_comp is None:
+                    return (
+                        [],
+                        0.45,
+                        f"Gli estremi '{measure.from_landmark}' e '{measure.to_landmark}' ricadono su tratti disgiunti di {canonical_name}",
+                    )
+                active_ways = best_comp
+            else:
+                ref_pts = [pt for pt in (p1, p2, p_single) if pt is not None]
+                if ref_pts:
+                    ref_pt = ref_pts[0]
+                    best_comp = None
+                    best_dist = MAX_LANDMARK_SNAP_DISTANCE_METERS
+                    for comp in components:
+                        d_min = _min_distance_to_ways(ref_pt, comp)
+                        if d_min <= best_dist:
+                            best_dist = d_min
+                            best_comp = comp
+                    if best_comp is None:
+                        return (
+                            [],
+                            0.45,
+                            f"Nessun tratto di {canonical_name} entro {MAX_LANDMARK_SNAP_DISTANCE_METERS:.0f} m dal riferimento specificato",
+                        )
                     active_ways = best_comp
+
+        street_centroid = _component_centroid(active_ways)
+        target_bearing = _parse_direction_target_bearing(
+            self, measure.direction_description, street_centroid
+        )
+        if (
+            target_bearing is None
+            and measure.direction_hint == "ONE_DIRECTION"
+            and p1 is not None
+            and p2 is not None
+            and haversine_meters(p1[0], p1[1], p2[0], p2[1]) >= 10.0
+        ):
+            target_bearing = _bearing_deg(p1, p2)
+
+        dual = _detect_parallel_opposite_oneway_groups(active_ways)
+        if dual is not None:
+            group_a, group_b = dual
+            ca, cb = _chain_coords(group_a), _chain_coords(group_b)
+            ba, bb = _bearing_deg(ca[0], ca[-1]), _bearing_deg(cb[0], cb[-1])
+
+            if measure.direction_hint == "ONE_DIRECTION":
+                if target_bearing is None:
+                    return (
+                        [],
+                        0.50,
+                        f"Strada a doppia carreggiata ({canonical_name}) con chiusura a senso unico senza direzione chiara",
+                    )
+                da = _angle_diff_deg(ba, target_bearing)
+                db = _angle_diff_deg(bb, target_bearing)
+                if min(da, db) >= 90.0:
+                    return (
+                        [],
+                        0.50,
+                        f"Direzione richiesta non coerente con le carreggiate di {canonical_name}",
+                    )
+                _, opp_group = (group_a, group_b) if da <= db else (group_b, group_a)
+                opp_ids = {w.way_id for w in opp_group}
+                active_ways = [w for w in active_ways if w.way_id not in opp_ids]
+                # Re-resolve landmarks strictly on the kept carriageway + connected two-way stretches
+                if measure.from_landmark and measure.to_landmark:
+                    n1, p1 = self._resolve_landmark_node_or_point(
+                        canonical_name, active_ways, measure.from_landmark
+                    )
+                    n2, p2 = self._resolve_landmark_node_or_point(
+                        canonical_name, active_ways, measure.to_landmark
+                    )
+                    if (
+                        p1 is not None
+                        and p2 is not None
+                        and haversine_meters(p1[0], p1[1], p2[0], p2[1]) >= 10.0
+                        and _angle_diff_deg(_bearing_deg(p1, p2), target_bearing) > 90.0
+                    ):
+                        n1, n2 = n2, n1
+                        p1, p2 = p2, p1
+                elif measure.from_landmark or measure.to_landmark:
+                    single_lm = measure.from_landmark or measure.to_landmark or ""
+                    _, p_single = self._resolve_landmark_node_or_point(
+                        canonical_name, active_ways, single_lm
+                    )
+            else:
+                # BOTH_DIRECTIONS on a dual carriageway: emit one ONE_DIRECTION run per carriageway
+                # plus any connected two-way stretch as BOTH_DIRECTIONS.
+                dual_ids = {w.way_id for w in group_a} | {w.way_id for w in group_b}
+                other_twoway = [
+                    w for w in active_ways if w.way_id not in dual_ids and not w.is_oneway
+                ]
+                sub_targets: list[tuple[list[tuple[float, float]], DirectionType]] = [
+                    (ca, "ONE_DIRECTION"),
+                    (cb, "ONE_DIRECTION"),
+                ]
+                if other_twoway:
+                    ot_chain = _stitch_ways_longest_chain(other_twoway)
+                    ot_coords = _chain_coords(ot_chain)
+                    if len(ot_coords) >= 2 and polyline_length_meters(ot_coords) >= MIN_POLYLINE_METERS:
+                        sub_targets.append((ot_coords, "BOTH_DIRECTIONS"))
+
+                sliced_runs: list[tuple[list[tuple[float, float]], DirectionType]] = []
+                geo_conf = 0.78 if not has_landmarks else 0.90
+                for sub_coords, sub_dir in sub_targets:
+                    if len(sub_coords) < 2:
+                        continue
+                    chosen_coords: Optional[list[tuple[float, float]]] = None
+                    if p1 is not None and p2 is not None:
+                        d1, _ = project_point_onto_polyline(p1, sub_coords)
+                        d2, _ = project_point_onto_polyline(p2, sub_coords)
+                        if sub_dir == "ONE_DIRECTION" and d1 > d2:
+                            d1, d2 = d2, d1
+                        sl = slice_polyline_by_distance(sub_coords, d1, d2)
+                        if len(sl) >= 2 and polyline_length_meters(sl) >= MIN_POLYLINE_METERS:
+                            chosen_coords = sl
+                    elif p_single is not None:
+                        cd, cp = project_point_onto_polyline(p_single, sub_coords)
+                        if (
+                            haversine_meters(p_single[0], p_single[1], cp[0], cp[1])
+                            <= MAX_LANDMARK_SNAP_DISTANCE_METERS
+                        ):
+                            chosen_coords = ensure_min_length(sub_coords, cd, min_len=60.0)
+                    elif not has_landmarks and polyline_length_meters(sub_coords) <= 1200.0:
+                        chosen_coords = sub_coords
+                    if chosen_coords and polyline_length_meters(chosen_coords) >= MIN_POLYLINE_METERS:
+                        sliced_runs.append((chosen_coords, sub_dir))
+
+                if sliced_runs:
+                    resolved, waze_note = self._finalize_runs_to_segments(
+                        canonical_name, sliced_runs, waze_geocoder, strict_waze
+                    )
+                    if not resolved:
+                        if waze_note:
+                            return (
+                                [],
+                                0.45,
+                                f"Verifica Waze fallita per {canonical_name}: {waze_note}",
+                            )
+                        return [], 0.40, f"Nessun segmento valido prodotto per {canonical_name}"
+                    note = (
+                        "Chiusura applicata su entrambe le carreggiate separate"
+                        if has_landmarks
+                        else "Chiusura applicata sull'intera via a doppia carreggiata (lunghezza <= 1.2 km)"
+                    )
+                    return resolved, round(min(measure.confidence, geo_conf), 3), note
 
         chain = _stitch_ways_longest_chain(active_ways)
         full_coords = _chain_coords(chain)
@@ -1938,11 +2476,19 @@ class BresciaOsmIndex:
             return [], 0.0, f"Geometria OSM insufficiente per {canonical_name}"
 
         has_oneway = all(w.is_oneway for w in active_ways)
+        any_oneway = any(w.is_oneway for w in active_ways)
         full_len = polyline_length_meters(full_coords)
         coords_to_use: Optional[list[tuple[float, float]]] = None
         geo_confidence = 0.0
         note = ""
         used_whole_street = False
+
+        if measure.direction_hint == "ONE_DIRECTION" and not any_oneway and target_bearing is None:
+            return (
+                [],
+                0.55,
+                f"Chiusura a senso unico su strada a doppio senso ({canonical_name}) senza direzione specificata",
+            )
 
         if measure.from_landmark and measure.to_landmark:
             if n1 is not None and n2 is not None and n1 != n2:
@@ -1954,6 +2500,15 @@ class BresciaOsmIndex:
                 d1, _ = project_point_onto_polyline(p1, full_coords)
                 d2, _ = project_point_onto_polyline(p2, full_coords)
                 if has_oneway and d1 > d2:
+                    if (
+                        measure.direction_hint == "ONE_DIRECTION"
+                        and haversine_meters(p1[0], p1[1], p2[0], p2[1]) >= 10.0
+                    ):
+                        return (
+                            [],
+                            0.55,
+                            f"Conflitto tra direzione ordinanza e senso unico OSM su {canonical_name} (verificare su WME)",
+                        )
                     d1, d2 = d2, d1
                 sliced = slice_polyline_by_distance(full_coords, d1, d2)
                 if len(sliced) >= 2 and polyline_length_meters(sliced) >= MIN_POLYLINE_METERS:
@@ -1989,6 +2544,20 @@ class BresciaOsmIndex:
                     f"Impossibile individuare il tratto '{measure.from_landmark}' -> '{measure.to_landmark}' su {canonical_name}",
                 )
 
+        if (
+            has_oneway
+            and measure.direction_hint == "ONE_DIRECTION"
+            and target_bearing is not None
+            and len(coords_to_use) >= 2
+            and _angle_diff_deg(_bearing_deg(coords_to_use[0], coords_to_use[-1]), target_bearing)
+            > 135.0
+        ):
+            return (
+                [],
+                0.55,
+                f"Conflitto tra direzione ordinanza e senso unico OSM su {canonical_name} (verificare su WME)",
+            )
+
         # Ensure minimum 30 m recommendation (expand symmetrically if short)
         seg_len = polyline_length_meters(coords_to_use)
         if seg_len < MIN_POLYLINE_METERS:
@@ -2002,46 +2571,35 @@ class BresciaOsmIndex:
 
         if used_whole_street:
             raw_runs = _split_chain_by_oneway(chain, measure.direction_hint)
+            if measure.direction_hint == "ONE_DIRECTION" and target_bearing is not None:
+                oriented_runs: list[tuple[list[tuple[float, float]], DirectionType]] = []
+                for rc, rd in raw_runs:
+                    if (
+                        len(rc) >= 2
+                        and not has_oneway
+                        and _angle_diff_deg(_bearing_deg(rc[0], rc[-1]), target_bearing) > 90.0
+                    ):
+                        rc = list(reversed(rc))
+                    oriented_runs.append((rc, rd))
+                raw_runs = oriented_runs
         else:
             raw_runs = _split_coords_by_oneway(
-                coords_to_use, active_ways, measure.direction_hint
+                coords_to_use,
+                active_ways,
+                measure.direction_hint,
+                target_bearing=target_bearing,
             )
 
-        resolved: list[ResolvedSegment] = []
-        for run_coords, run_dir in raw_runs:
-            for lpart in _split_closed_loop_polyline(run_coords):
-                chunks = split_polyline_max_length(
-                    lpart, max_len=MAX_POLYLINE_METERS - 1000.0
-                )
-                for chunk in chunks:
-                    chunk = inset_polyline_endpoints(chunk)
-                    chunk = densify_polyline(chunk)
-                    seg_street = canonical_name
-                    if waze_geocoder is not None and waze_geocoder.enabled:
-                        aligned = waze_geocoder.align_polyline(canonical_name, chunk)
-                        if (
-                            aligned.aligned
-                            and polyline_length_meters(aligned.coords) >= MIN_POLYLINE_METERS
-                        ):
-                            chunk = aligned.coords
-                            seg_street = aligned.street_name
-                    clen = polyline_length_meters(chunk)
-                    if clen < MIN_POLYLINE_METERS:
-                        continue
-                    if self.boundary is not None and not self.boundary.contains_way(chunk):
-                        logger.warning("Dropping out-of-boundary segment for %s", seg_street)
-                        continue
-                    resolved.append(
-                        ResolvedSegment(
-                            street_name=seg_street,
-                            polyline=format_polyline(chunk),
-                            coords=chunk,
-                            direction=run_dir,
-                            length_meters=clen,
-                        )
-                    )
-
+        resolved, waze_mismatch_note = self._finalize_runs_to_segments(
+            canonical_name, raw_runs, waze_geocoder, strict_waze
+        )
         if not resolved:
+            if waze_mismatch_note:
+                return (
+                    [],
+                    0.45,
+                    f"Verifica Waze fallita per {canonical_name}: {waze_mismatch_note}",
+                )
             return [], 0.40, f"Nessun segmento valido prodotto per {canonical_name}"
 
         final_conf = round(min(measure.confidence, geo_confidence), 3)
@@ -2134,6 +2692,10 @@ def _parse_overpass_elements(data: dict[str, Any]) -> list[OsmWay]:
                 coords=coords,
                 oneway=tags.get("oneway"),
                 junction=tags.get("junction"),
+                access=tags.get("access"),
+                vehicle=tags.get("vehicle"),
+                motor_vehicle=tags.get("motor_vehicle"),
+                motorcar=tags.get("motorcar"),
             )
         )
     return ways

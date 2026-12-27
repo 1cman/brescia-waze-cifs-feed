@@ -872,6 +872,279 @@ class TestOsmSnapper(unittest.TestCase):
         self.assertEqual(ways[0].node_ids, [595839072, 3253432844, 595839068])
         self.assertGreater(ways[0].coords[0][0], ways[0].coords[-1][0])
 
+    def test_private_access_tags_excluded_from_is_drivable(self) -> None:
+        w_dieci = OsmWay(
+            way_id=342487194,
+            name="Via Dieci Giornate",
+            highway="residential",
+            node_ids=[1, 2],
+            coords=[(45.53935, 10.220479), (45.538063, 10.220212)],
+            oneway="yes",
+            motorcar="private",
+        )
+        w_posta = OsmWay(
+            way_id=168430460,
+            name="Via della Posta",
+            highway="residential",
+            node_ids=[3, 4],
+            coords=[(45.539409, 10.21978), (45.538857, 10.219692)],
+            motor_vehicle="private",
+        )
+        w_ok = OsmWay(
+            way_id=999,
+            name="Via Solferino",
+            highway="residential",
+            node_ids=[5, 6],
+            coords=[(45.534, 10.215), (45.535, 10.216)],
+        )
+        self.assertFalse(w_dieci.is_drivable)
+        self.assertFalse(w_posta.is_drivable)
+        self.assertTrue(w_ok.is_drivable)
+        idx = BresciaOsmIndex.from_ways([w_dieci, w_posta, w_ok], allow_network_geocode=False)
+        self.assertEqual(idx.find_street_ways("Via Dieci Giornate")[1], [])
+        self.assertEqual(idx.find_street_ways("Via della Posta")[1], [])
+
+    def test_controstrada_selects_lower_rank_or_reviews_when_indistinguishable(self) -> None:
+        main_way = OsmWay(
+            way_id=25910970,
+            name="Via Divisione Acqui",
+            highway="unclassified",
+            node_ids=[1, 2],
+            coords=[(45.536958, 10.195825), (45.537727, 10.192332)],
+            oneway="no",
+        )
+        side_way = OsmWay(
+            way_id=279238650,
+            name="Via Divisione Acqui",
+            highway="residential",
+            node_ids=[3, 4],
+            coords=[(45.537748, 10.192502), (45.537335, 10.19668)],
+            oneway="no",
+        )
+        measure = RoadMeasure(
+            street_name="Via Divisione Acqui",
+            measure_type="ROAD_CLOSED",
+            subtype="ROAD_CLOSED_CONSTRUCTION",
+            direction_hint="BOTH_DIRECTIONS",
+            start_datetime="2026-12-21T08:00:00+01:00",
+            end_datetime="2027-07-28T23:59:59+02:00",
+            short_description="Chiusura controstrada - Ord. 9371/2026",
+            confidence=0.90,
+        )
+        idx = BresciaOsmIndex.from_ways([main_way, side_way], allow_network_geocode=False)
+        segs, conf, _ = idx.resolve_measure(measure)
+        self.assertEqual(len(segs), 1)
+        self.assertGreaterEqual(conf, 0.75)
+        # Must stay close to side_way (lat ~45.53754) rather than main_way (lat ~45.53712 at east end)
+        east_pt = max(segs[0].coords, key=lambda p: p[1])
+        self.assertGreater(east_pt[0], 45.53725)
+
+        # Same highway rank -> indistinguishable -> review
+        same_rank = OsmWay(
+            way_id=2,
+            name="Via Divisione Acqui",
+            highway="unclassified",
+            node_ids=[3, 4],
+            coords=[(45.537748, 10.192502), (45.537335, 10.19668)],
+        )
+        idx_same = BresciaOsmIndex.from_ways([main_way, same_rank], allow_network_geocode=False)
+        segs_s, conf_s, note_s = idx_same.resolve_measure(measure)
+        self.assertEqual(segs_s, [])
+        self.assertLess(conf_s, 0.70)
+        self.assertIn("Controstrada non distinguibile", note_s)
+
+    def test_dual_carriageway_gramsci_northbound_and_both_directions(self) -> None:
+        ways = [
+            OsmWay(
+                way_id=46628227,
+                name="Via Antonio Gramsci",
+                highway="unclassified",
+                node_ids=[595821740, 644616131],
+                coords=[(45.533552, 10.218084), (45.533672, 10.2181)],
+                oneway="yes",
+            ),
+            OsmWay(
+                way_id=119584587,
+                name="Via Antonio Gramsci",
+                highway="unclassified",
+                node_ids=[644616131, 595821738],
+                coords=[(45.533672, 10.2181), (45.534137, 10.218121)],
+                oneway="yes",
+            ),
+            OsmWay(
+                way_id=154054684,
+                name="Via Antonio Gramsci",
+                highway="unclassified",
+                node_ids=[595821738, 349891113],
+                coords=[(45.534137, 10.218121), (45.535612, 10.218642)],
+                oneway="yes",
+            ),
+            OsmWay(
+                way_id=46628228,
+                name="Via Antonio Gramsci",
+                highway="unclassified",
+                node_ids=[349891113, 257464615],
+                coords=[(45.535612, 10.218642), (45.534165, 10.217959)],
+                oneway="yes",
+            ),
+            OsmWay(
+                way_id=136164972,
+                name="Via Antonio Gramsci",
+                highway="unclassified",
+                node_ids=[257464615, 724678809],
+                coords=[(45.534165, 10.217959), (45.533903, 10.217893)],
+                oneway="yes",
+            ),
+            OsmWay(
+                way_id=150593167,
+                name="Via Antonio Gramsci",
+                highway="unclassified",
+                node_ids=[724678809, 644616130],
+                coords=[(45.533903, 10.217893), (45.533711, 10.217903)],
+                oneway="yes",
+            ),
+            OsmWay(
+                way_id=962668466,
+                name="Via Antonio Gramsci",
+                highway="unclassified",
+                node_ids=[349273532, 349891113],
+                coords=[(45.537112, 10.218877), (45.535612, 10.218642)],
+            ),
+            # 17m disjoint stub must be ignored
+            OsmWay(
+                way_id=266388105,
+                name="Via Antonio Gramsci",
+                highway="service",
+                node_ids=[733086590, 729144557],
+                coords=[(45.537947, 10.219004), (45.537792, 10.218974)],
+                oneway="no",
+            ),
+        ]
+        idx = BresciaOsmIndex.from_ways(ways, allow_network_geocode=False)
+
+        m_north = RoadMeasure(
+            street_name="Via Antonio Gramsci",
+            measure_type="ROAD_CLOSED",
+            subtype="ROAD_CLOSED_EVENT",
+            direction_hint="ONE_DIRECTION",
+            direction_description="direzione nord",
+            start_datetime="2026-12-31T14:00:00+01:00",
+            end_datetime="2027-01-01T02:00:00+01:00",
+            short_description="Capodanno - Ord. 9565/2026",
+            confidence=0.88,
+        )
+        segs_n, conf_n, _ = idx.resolve_measure(m_north)
+        self.assertEqual(len(segs_n), 2)
+        self.assertGreaterEqual(conf_n, 0.75)
+        for seg in segs_n:
+            self.assertEqual(seg.direction, "ONE_DIRECTION")
+            self.assertGreater(seg.coords[-1][0], seg.coords[0][0])  # strictly northbound
+
+        m_both = m_north.model_copy(
+            update={"direction_hint": "BOTH_DIRECTIONS", "direction_description": None}
+        )
+        segs_b, _, _ = idx.resolve_measure(m_both)
+        self.assertEqual(len(segs_b), 3)
+        self.assertEqual(sum(1 for s in segs_b if s.direction == "ONE_DIRECTION"), 2)
+        self.assertEqual(sum(1 for s in segs_b if s.direction == "BOTH_DIRECTIONS"), 1)
+
+    def test_disjoint_components_over_250m_and_distant_landmark_rejected(self) -> None:
+        w1 = OsmWay(
+            way_id=10,
+            name="Via Spezzata",
+            highway="residential",
+            node_ids=[1, 2],
+            coords=[(45.5400, 10.2200), (45.5410, 10.2200)],
+        )
+        w2 = OsmWay(
+            way_id=11,
+            name="Via Spezzata",
+            highway="residential",
+            node_ids=[3, 4],
+            coords=[(45.5440, 10.2200), (45.5450, 10.2200)],
+        )
+        idx = BresciaOsmIndex.from_ways([w1, w2], allow_network_geocode=False)
+        # Span is ~445m (> 250m, < 2500m) -> must go to review without landmarks
+        m_no_lm = RoadMeasure(
+            street_name="Via Spezzata",
+            measure_type="ROAD_CLOSED",
+            subtype="ROAD_CLOSED_CONSTRUCTION",
+            start_datetime="2026-12-20T08:00:00+01:00",
+            short_description="Lavori - Ord. 1/2026",
+            confidence=0.90,
+        )
+        segs, conf, note = idx.resolve_measure(m_no_lm)
+        self.assertEqual(segs, [])
+        self.assertLess(conf, 0.70)
+        self.assertIn("disgiunti", note)
+
+        # Distant Nominatim landmark (> 80m from street) must be discarded
+        idx_single = BresciaOsmIndex.from_ways([w1], allow_network_geocode=True)
+        idx_single._geocode_nominatim = lambda _q: (45.5500, 10.2500)  # type: ignore[method-assign]
+        self.assertEqual(
+            idx_single._resolve_landmark_node_or_point("Via Spezzata", [w1], "civico 99"),
+            (None, None),
+        )
+
+    def test_oneway_conflict_wme_pedestrian_and_strict_waze_mismatch(self) -> None:
+        w_ow = OsmWay(
+            way_id=20,
+            name="Via Senso Unico",
+            highway="residential",
+            node_ids=[1, 2],
+            coords=[(45.5350, 10.2200), (45.5370, 10.2200)],  # northbound
+            oneway="yes",
+        )
+        idx = BresciaOsmIndex.from_ways([w_ow], allow_network_geocode=False)
+
+        # 1. Explicit southbound ordinance conflicts with northbound OSM oneway -> review
+        m_conflict = RoadMeasure(
+            street_name="Via Senso Unico",
+            measure_type="ROAD_CLOSED",
+            subtype="ROAD_CLOSED_CONSTRUCTION",
+            direction_hint="ONE_DIRECTION",
+            direction_description="direzione sud",
+            start_datetime="2026-12-20T08:00:00+01:00",
+            short_description="Lavori - Ord. 2/2026",
+            confidence=0.90,
+        )
+        segs_c, conf_c, note_c = idx.resolve_measure(m_conflict)
+        self.assertEqual(segs_c, [])
+        self.assertLess(conf_c, 0.70)
+        self.assertIn("Conflitto", note_c)
+
+        # 2. WME pedestrian street blocks ROAD_CLOSED
+        m_ok = m_conflict.model_copy(update={"direction_description": "direzione nord"})
+        segs_p, conf_p, note_p = idx.resolve_measure(
+            m_ok, wme_pedestrian_streets={"via senso unico"}
+        )
+        self.assertEqual(segs_p, [])
+        self.assertEqual(conf_p, 0.0)
+        self.assertIn("pedonale su WME", note_p)
+
+        # 3. Strict Waze mismatch sends segment to review
+        class _MismatchGeo:
+            enabled = True
+
+            def align_polyline(self, street_name: str, coords: list[tuple[float, float]]):
+                from brescia_waze.geo.waze_geocoder import WazeAlignmentResult
+
+                return WazeAlignmentResult(
+                    coords=list(coords),
+                    street_name=street_name,
+                    aligned=False,
+                    note=f"Waze vede Via Diversa invece di {street_name}",
+                    mismatch_detected=True,
+                    observed_waze_streets=("Via Diversa",),
+                )
+
+        segs_w, conf_w, note_w = idx.resolve_measure(
+            m_ok, waze_geocoder=_MismatchGeo(), strict_waze=True
+        )
+        self.assertEqual(segs_w, [])
+        self.assertLess(conf_w, 0.70)
+        self.assertIn("Verifica Waze fallita", note_w)
+
 
 if __name__ == "__main__":
     unittest.main()

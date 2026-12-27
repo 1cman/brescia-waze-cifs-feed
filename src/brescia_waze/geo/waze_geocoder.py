@@ -23,6 +23,8 @@ from brescia_waze.config import (
     WAZE_AMBIGUITY_MARGIN_METERS,
     WAZE_BINARY_SEARCH_TOL_METERS,
     WAZE_BOUNDARY_BUFFER_METERS,
+    WAZE_INTERMEDIATE_PROBE_MIN_LENGTH_METERS,
+    WAZE_INTERMEDIATE_PROBE_STEP_METERS,
     WAZE_REVERSE_GEOCODING_ENV,
     WAZE_REVERSE_GEOCODING_URL,
     WAZE_SNAP_MAX_METERS,
@@ -96,6 +98,8 @@ class WazeAlignmentResult:
     trimmed_end: bool = False
     renamed: bool = False
     note: str = ""
+    mismatch_detected: bool = False
+    observed_waze_streets: tuple[str, ...] = ()
 
 
 def sanitize_token_in_text(text: str, token: str = "") -> str:
@@ -562,7 +566,11 @@ class WazeReverseGeocoder:
         return None
 
     def align_polyline(
-        self, street_name: str, coords: list[tuple[float, float]]
+        self,
+        street_name: str,
+        coords: list[tuple[float, float]],
+        *,
+        verify_interior: Optional[bool] = None,
     ) -> WazeAlignmentResult:
         """Align polyline endpoints to Waze's street-name boundaries via binary search."""
         if (
@@ -601,24 +609,6 @@ class WazeReverseGeocoder:
                 note="Waze endpoints unavailable",
             )
 
-        # Fast path: both endpoints cleanly share Waze street name within strict margin
-        fast_match = self._find_fast_shared_target(street_name, res_start, res_end)
-        if fast_match is not None:
-            _, display = fast_match
-            renamed = display != street_name
-            if renamed:
-                self.alignments_applied += 1
-            return WazeAlignmentResult(
-                coords=list(coords),
-                street_name=display,
-                aligned=True,
-                trimmed_start=False,
-                trimmed_end=False,
-                renamed=renamed,
-                note="Waze endpoints verified",
-            )
-
-        # Slow path: probe interior points to locate matching street extent
         osm_norm = normalize_street_name(street_name)
 
         def _is_street_compatible(res: Optional[WazeReverseResult]) -> bool:
@@ -632,6 +622,46 @@ class WazeReverseGeocoder:
                 for s in nearest.street_names
             )
 
+        # Fast path: both endpoints cleanly share Waze street name within strict margin
+        interior_mismatch = False
+        fast_match = self._find_fast_shared_target(street_name, res_start, res_end)
+        if fast_match is not None:
+            fast_norm, display = fast_match
+            should_probe_interior = (
+                verify_interior
+                if verify_interior is not None
+                else (total > WAZE_INTERMEDIATE_PROBE_MIN_LENGTH_METERS)
+            )
+            if should_probe_interior:
+                step = max(WAZE_INTERMEDIATE_PROBE_STEP_METERS, total / 9.0)
+                d = step
+                probes_done = 0
+                while d < total - 15.0 and probes_done < 8:
+                    r_mid = probe(d)
+                    probes_done += 1
+                    if r_mid is not None and not (
+                        matches_waze_point(
+                            r_mid, fast_norm, min_margin_meters=0.0
+                        )
+                        or _is_street_compatible(r_mid)
+                    ):
+                        interior_mismatch = True
+                    d += step
+            if not interior_mismatch:
+                renamed = display != street_name
+                if renamed:
+                    self.alignments_applied += 1
+                return WazeAlignmentResult(
+                    coords=list(coords),
+                    street_name=display,
+                    aligned=True,
+                    trimmed_start=False,
+                    trimmed_end=False,
+                    renamed=renamed,
+                    note="Waze endpoints verified",
+                )
+
+        # Slow path: probe interior points to locate matching street extent
         for frac in (0.5, 0.25, 0.75):
             probe(total * frac)
         if not any(_is_street_compatible(r) for r in probed.values()):
@@ -736,6 +766,8 @@ class WazeReverseGeocoder:
 
             if (hi - lo) < MIN_POLYLINE_METERS:
                 continue
+            if interior_mismatch and not (trimmed_start or trimmed_end):
+                continue
 
             if trimmed_start or trimmed_end:
                 new_coords = densify_polyline(slice_polyline_by_distance(coords, lo, hi))
@@ -774,6 +806,38 @@ class WazeReverseGeocoder:
                 ),
             )
 
+        non_none_responses = [r for r in probed.values() if r is not None]
+        if non_none_responses:
+            observed_non_compat: list[str] = []
+            observed_any: list[str] = []
+            for r in non_none_responses:
+                if not r.candidates:
+                    continue
+                pname = r.candidates[0].primary_name
+                if not pname:
+                    continue
+                if pname not in observed_any:
+                    observed_any.append(pname)
+                pnorm = normalize_street_name(pname)
+                if (
+                    pnorm != osm_norm
+                    and not names_compatible(street_name, pname)
+                    and pname not in observed_non_compat
+                ):
+                    observed_non_compat.append(pname)
+            observed = (observed_non_compat or observed_any)[:3]
+            obs_label = ", ".join(observed) if observed else "nessuna via compatibile"
+            note = f"Waze vede {obs_label} invece di {street_name}"
+            logger.warning("Waze mismatch for '%s': %s", street_name, note)
+            return WazeAlignmentResult(
+                coords=list(coords),
+                street_name=street_name,
+                aligned=False,
+                note=note,
+                mismatch_detected=True,
+                observed_waze_streets=tuple(observed),
+            )
+
         logger.warning(
             "Waze reverse geocode fallback to OSM for '%s': no valid aligned segment >= %.0fm",
             street_name,
@@ -784,4 +848,5 @@ class WazeReverseGeocoder:
             street_name=street_name,
             aligned=False,
             note="Waze alignment fallback to OSM",
+            mismatch_detected=False,
         )

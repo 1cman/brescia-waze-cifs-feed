@@ -55,4 +55,30 @@ WAZE_SNAP_MAX_METERS = 25.0
 WAZE_AMBIGUITY_MARGIN_METERS = 1.0
 WAZE_BOUNDARY_BUFFER_METERS = 8.0
 WAZE_BINARY_SEARCH_TOL_METERS = 5.0
+WAZE_INTERMEDIATE_PROBE_MIN_LENGTH_METERS = 500.0
+WAZE_INTERMEDIATE_PROBE_STEP_METERS = 150.0
+WAZE_STRICT_MATCH = True
 
+DISJOINT_COMPONENT_MAX_SPAN_METERS = 250.0
+MAX_LANDMARK_SNAP_DISTANCE_METERS = 80.0
+DUAL_CARRIAGEWAY_MAX_OFFSET_METERS = 55.0
+REVIEW_RETENTION_DAYS = 14
+
+NON_PUBLIC_ACCESS_VALUES = frozenset({"no", "private"})
+
+HIGHWAY_RANK: dict[str, int] = {
+    "motorway": 10,
+    "trunk": 9,
+    "motorway_link": 9,
+    "primary": 8,
+    "trunk_link": 8,
+    "secondary": 7,
+    "primary_link": 7,
+    "tertiary": 6,
+    "secondary_link": 6,
+    "unclassified": 5,
+    "tertiary_link": 5,
+    "residential": 4,
+    "living_street": 3,
+    "service": 2,
+}
