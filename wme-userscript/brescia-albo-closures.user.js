@@ -1,14 +1,17 @@
 // ==UserScript==
 // @name         Brescia Albo Closures Assistant (WME SDK)
 // @namespace    https://github.com/1cman/brescia-waze-cifs-feed
-// @version      1.0.0
+// @version      1.0.1
 // @description  Assistente WME SDK ufficiale (Closure Assistance) per ispezionare e applicare in WME le ordinanze stradali dell'Albo Pretorio di Brescia sui veri segmenti Waze.
 // @author       1cman
 // @match        https://www.waze.com/editor*
 // @match        https://www.waze.com/*/editor*
+// @match        https://waze.com/editor*
+// @match        https://waze.com/*/editor*
 // @match        https://beta.waze.com/editor*
 // @match        https://beta.waze.com/*/editor*
 // @grant        GM_xmlhttpRequest
+// @grant        unsafeWindow
 // @connect      1cman.github.io
 // @connect      raw.githubusercontent.com
 // @updateURL    https://raw.githubusercontent.com/1cman/brescia-waze-cifs-feed/main/wme-userscript/brescia-albo-closures.user.js
@@ -18,6 +21,7 @@
 (function () {
   "use strict";
 
+  const PAGE_WINDOW = typeof unsafeWindow !== "undefined" ? unsafeWindow : window;
   const DRAFT_URL = "https://1cman.github.io/brescia-waze-cifs-feed/wme-closures-draft.json";
   const OVERLAY_LAYER_NAME = "brescia_albo_closures_overlay";
   const PEDESTRIAN_ROAD_TYPES = new Set([5, 10, 16, 19]);
@@ -363,7 +367,7 @@
         dist,
         existingClosures: closuresBySeg.get(seg.id) || [],
       };
-      if (PEDESTRIAN_ROAD_TYPES.has(Number(seg.roadType))) {
+      if (seg.isDrivable === false || PEDESTRIAN_ROAD_TYPES.has(Number(seg.roadType))) {
         pedestrian.push(info);
       } else {
         drivable.push(info);
@@ -506,7 +510,7 @@
     let errors = 0;
     segIds.forEach((segId) => {
       const seg = wmeSDK.DataModel.Segments.getById({ segmentId: segId });
-      if (!seg || PEDESTRIAN_ROAD_TYPES.has(Number(seg.roadType))) return;
+      if (!seg || seg.isDrivable === false || PEDESTRIAN_ROAD_TYPES.has(Number(seg.roadType))) return;
       const dirs = decideClosureDirectionsForSegment(seg, selectedItem, poly, overrideMode);
       dirs.forEach((isForward) => {
         windows.forEach((w) => {
@@ -519,6 +523,7 @@
               description: desc,
               fromNodeClosed,
               isPermanent,
+              trafficEventId: null,
             });
             added += 1;
           } catch (err) {
@@ -623,29 +628,54 @@
 
   function fetchDraft() {
     if (ui.meta) ui.meta.textContent = "Caricamento bozze Brescia...";
-    GM_xmlhttpRequest({
-      method: "GET",
-      url: `${DRAFT_URL}?t=${Date.now()}`,
-      onload(resp) {
-        if (resp.status >= 200 && resp.status < 300) {
-          try {
-            draftData = JSON.parse(resp.responseText);
-            renderList();
+    const url = `${DRAFT_URL}?t=${Date.now()}`;
+    const handleJson = (text) => {
+      try {
+        draftData = JSON.parse(text);
+        renderList();
+      } catch (err) {
+        console.error("[Brescia Albo] Invalid JSON", err);
+        if (ui.meta) ui.meta.textContent = "Errore parsing JSON bozze.";
+      }
+    };
+
+    if (typeof GM_xmlhttpRequest === "function") {
+      GM_xmlhttpRequest({
+        method: "GET",
+        url,
+        onload(resp) {
+          if (resp.status >= 200 && resp.status < 300) {
+            handleJson(resp.responseText);
             return;
-          } catch (err) {
-            console.error("[Brescia Albo] Invalid JSON", err);
           }
-        }
-        if (ui.meta) ui.meta.textContent = `Errore HTTP ${resp.status} caricando draft JSON.`;
-      },
-      onerror() {
+          if (ui.meta) ui.meta.textContent = `Errore HTTP ${resp.status} caricando draft JSON.`;
+        },
+        onerror() {
+          fetch(url)
+            .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status}`))))
+            .then(handleJson)
+            .catch(() => {
+              if (ui.meta) ui.meta.textContent = "Errore di rete caricando draft JSON.";
+            });
+        },
+      });
+      return;
+    }
+
+    fetch(url)
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then(handleJson)
+      .catch(() => {
         if (ui.meta) ui.meta.textContent = "Errore di rete caricando draft JSON.";
-      },
-    });
+      });
   }
 
   async function init(sdk) {
     wmeSDK = sdk;
+    if (wmeSDK.State && typeof wmeSDK.State.isReady === "function" && !wmeSDK.State.isReady()) {
+      await wmeSDK.Events.once({ eventName: "wme-ready" });
+    }
+
     const { tabLabel, tabPane } = await wmeSDK.Sidebar.registerScriptTab();
     tabLabel.textContent = "Brescia Albo";
     tabLabel.title = "Ordinanze Albo Pretorio Brescia (WME SDK)";
@@ -762,15 +792,56 @@
 
     renderMatchStatus();
     fetchDraft();
+    console.info("[Brescia Albo] Tab WME SDK registrata con successo.");
   }
 
-  if (window.SDK_INITIALIZED && typeof window.SDK_INITIALIZED.then === "function") {
-    window.SDK_INITIALIZED.then(() => {
-      const sdk = getWmeSdk({
-        scriptId: "brescia-albo-closures",
-        scriptName: "Brescia Albo Closures",
-      });
-      init(sdk);
-    });
+  function bootstrap(attempt = 0) {
+    const sdkReadyPromise = PAGE_WINDOW.SDK_INITIALIZED || window.SDK_INITIALIZED;
+    const getSdkFn = PAGE_WINDOW.getWmeSdk || window.getWmeSdk;
+
+    if (sdkReadyPromise && typeof sdkReadyPromise.then === "function") {
+      sdkReadyPromise
+        .then(() => {
+          const factory = PAGE_WINDOW.getWmeSdk || window.getWmeSdk;
+          if (typeof factory !== "function") {
+            console.error("[Brescia Albo] getWmeSdk non trovato dopo SDK_INITIALIZED.");
+            return;
+          }
+          const sdk = factory({
+            scriptId: "brescia-albo-closures",
+            scriptName: "Brescia Albo Closures",
+          });
+          return init(sdk);
+        })
+        .catch((err) => {
+          console.error("[Brescia Albo] Errore inizializzazione WME SDK:", err);
+        });
+      return;
+    }
+
+    if (typeof getSdkFn === "function") {
+      try {
+        const sdk = getSdkFn({
+          scriptId: "brescia-albo-closures",
+          scriptName: "Brescia Albo Closures",
+        });
+        init(sdk).catch((err) => {
+          console.error("[Brescia Albo] Errore inizializzazione WME SDK:", err);
+        });
+      } catch (err) {
+        console.error("[Brescia Albo] Errore chiamata getWmeSdk:", err);
+      }
+      return;
+    }
+
+    if (attempt < 150) {
+      setTimeout(() => bootstrap(attempt + 1), 200);
+    } else {
+      console.error(
+        "[Brescia Albo] Timeout attesa WME SDK (SDK_INITIALIZED / getWmeSdk non trovati)."
+      );
+    }
   }
+
+  bootstrap();
 })();
