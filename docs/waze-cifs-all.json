@@ -109,24 +109,6 @@
       "endtime": "2026-12-28T23:59:59+01:00"
     },
     {
-      "id": "BS-2026-9510-01",
-      "creationtime": "2026-12-22T07:12:29+01:00",
-      "updatetime": "2026-12-22T07:12:29+01:00",
-      "type": "ROAD_CLOSED",
-      "subtype": "ROAD_CLOSED_EVENT",
-      "description": "Raduno auto storiche - Ord. 9510/2026",
-      "street": "Via Francesco Lonati",
-      "polyline": "45.526154 10.247752 45.526233 10.247997 45.526272 10.248143 45.526289 10.248253",
-      "direction": "ONE_DIRECTION",
-      "location": {
-        "street": "Via Francesco Lonati",
-        "polyline": "45.526154 10.247752 45.526233 10.247997 45.526272 10.248143 45.526289 10.248253",
-        "direction": "ONE_DIRECTION"
-      },
-      "starttime": "2026-12-27T08:00:00+01:00",
-      "endtime": "2026-12-27T13:00:00+01:00"
-    },
-    {
       "id": "BS-2026-9548-01",
       "creationtime": "2026-12-26T16:53:19+01:00",
       "updatetime": "2026-12-26T16:53:19+01:00",

@@ -1,26 +1,26 @@
 {
-  "timestamp": "2026-12-26T16:53:19+01:00",
+  "timestamp": "2026-12-27T15:42:36+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
   "gemini_enabled": false,
   "fetched_candidates": 24,
-  "newly_analyzed": 14,
-  "relevant_acts": 6,
-  "accepted_events": 37,
-  "review_needed_count": 2,
-  "closures_count": 29,
+  "newly_analyzed": 0,
+  "relevant_acts": 0,
+  "accepted_events": 36,
+  "review_needed_count": 0,
+  "closures_count": 28,
   "incidents_count": 8,
   "gemini_model": "Antigravity Agent (Flash)",
   "gemini_calls_succeeded": 0,
   "gemini_calls_failed": 0,
   "gemini_last_error": null,
-  "osm_ways_loaded": 1255,
-  "osm_streets_indexed": 266,
-  "osm_boundary_loaded": true,
-  "osm_cache_hits": 701,
-  "osm_overpass_ways": 608,
-  "osm_nominatim_ways": 15,
+  "osm_ways_loaded": 0,
+  "osm_streets_indexed": 0,
+  "osm_boundary_loaded": false,
+  "osm_cache_hits": 0,
+  "osm_overpass_ways": 0,
+  "osm_nominatim_ways": 0,
   "osm_errors": [],
   "waze_geocoder_enabled": false,
   "waze_api_calls": 0,
@@ -34,7 +34,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "RIF.0518826/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVE-DIMENTI VIABILISTI",
       "attachments_count": 1,
-      "pdf_chars": 7698
+      "pdf_chars": 801
     },
     {
       "source_id": "2879708",
@@ -42,7 +42,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "RIF.0518751/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTIC",
       "attachments_count": 1,
-      "pdf_chars": 4148
+      "pdf_chars": 782
     },
     {
       "source_id": "2879601",
@@ -50,7 +50,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA V. GIOBERTI - PROVVEDIMENTI LIMITATIVI AL TRAF",
       "attachments_count": 1,
-      "pdf_chars": 6253
+      "pdf_chars": 943
     },
     {
       "source_id": "2878745",
@@ -58,7 +58,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA C. CATTANEO - PROVVEDIMENTI LIMITATIVI AL TRAF",
       "attachments_count": 1,
-      "pdf_chars": 9012
+      "pdf_chars": 914
     },
     {
       "source_id": "2878102",
@@ -66,7 +66,7 @@
       "category": "ATTI AMMINISTRATIVI / DELIBERA DI GIUNTA",
       "title": "AREA TRANSIZIONE ECOLOGICA, AMBIENTE E MOBILITÀ. SETTORE MOBILITÀ. APPROVAZIONE INDIRIZZI E CRITERI PER L’AVVIO DELLA CO",
       "attachments_count": 8,
-      "pdf_chars": 16311
+      "pdf_chars": 1114
     }
   ]
 }

@@ -139,7 +139,7 @@
       "endtime": "2026-12-27T13:00:00+01:00",
       "schedule": {},
       "confidence": 0.82,
-      "status": "scheduled"
+      "status": "expired"
     },
     "BS-2026-9548-01": {
       "id": "BS-2026-9548-01",
@@ -803,7 +803,7 @@
       "endtime": "2027-01-06T09:00:00+01:00",
       "schedule": {},
       "confidence": 0.85,
-      "status": "scheduled"
+      "status": "active"
     }
   }
 }
