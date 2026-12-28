@@ -1,6 +1,315 @@
 {
   "schema_version": 1,
   "entries": {
+    "45.522171,10.270951": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Indipendenza"
+          ],
+          "distance": 0.07002442045308555
+        },
+        {
+          "names": [
+            "Via Indipendenza"
+          ],
+          "distance": 0.14308156919448917
+        },
+        {
+          "names": [
+            "Via Indipendenza"
+          ],
+          "distance": 0.16153211381650512
+        },
+        {
+          "names": [
+            "Via Indipendenza"
+          ],
+          "distance": 34.732839324002924
+        },
+        {
+          "names": [
+            "Via Giovanni Sega"
+          ],
+          "distance": 34.732839324002924
+        }
+      ]
+    },
+    "45.522416,10.271165": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Indipendenza"
+          ],
+          "distance": 0.10798906411835828
+        },
+        {
+          "names": [
+            "Via Indipendenza"
+          ],
+          "distance": 28.84866602750136
+        },
+        {
+          "names": [
+            "Via Indipendenza"
+          ],
+          "distance": 28.869505912155685
+        },
+        {
+          "names": [
+            "Via Giovanni Sega"
+          ],
+          "distance": 35.34975841471466
+        },
+        {
+          "names": [
+            "Via Indipendenza"
+          ],
+          "distance": 44.369523455491255
+        }
+      ]
+    },
+    "45.523162,10.269057": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via 28 Marzo 1849"
+          ],
+          "distance": 0.424258695077918
+        },
+        {
+          "names": [
+            "Via Indipendenza"
+          ],
+          "distance": 13.607517564583043
+        },
+        {
+          "names": [
+            "Via Indipendenza"
+          ],
+          "distance": 14.330591050574542
+        },
+        {
+          "names": [
+            "Via Lucio Fiorentini"
+          ],
+          "distance": 19.1384707643954
+        },
+        {
+          "names": [
+            "Via Indipendenza"
+          ],
+          "distance": 19.1384707643954
+        }
+      ]
+    },
+    "45.523388,10.274030": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Thesauro Amedeo De Rege"
+          ],
+          "distance": 0.33141651296013336
+        },
+        {
+          "names": [
+            "Via Giovanni Ontini"
+          ],
+          "distance": 15.84457406338036
+        },
+        {
+          "names": [
+            "Via Thesauro Amedeo De Rege"
+          ],
+          "distance": 15.847002441021663
+        },
+        {
+          "names": [
+            "Via Thesauro Amedeo De Rege"
+          ],
+          "distance": 34.76519350006655
+        },
+        {
+          "names": [
+            "Via Antonio Corsetti"
+          ],
+          "distance": 34.76519350006655
+        }
+      ]
+    },
+    "45.523486,10.272725": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Thesauro Amedeo De Rege"
+          ],
+          "distance": 0.7619868822753043
+        },
+        {
+          "names": [
+            "Via San Gaetano"
+          ],
+          "distance": 11.135134045095608
+        },
+        {
+          "names": [
+            "Via Pila"
+          ],
+          "distance": 11.924125946670562
+        },
+        {
+          "names": [
+            "Via Pila"
+          ],
+          "distance": 11.924125946670562
+        }
+      ]
+    },
+    "45.523509,10.274247": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Giovanni Ontini"
+          ],
+          "distance": 2.008217405237168
+        },
+        {
+          "names": [
+            "Via Thesauro Amedeo De Rege"
+          ],
+          "distance": 13.83218132590414
+        },
+        {
+          "names": [
+            "Via Thesauro Amedeo De Rege"
+          ],
+          "distance": 14.063715352335937
+        },
+        {
+          "names": [
+            "Via Cesare Guerini"
+          ],
+          "distance": 48.10788137226666
+        },
+        {
+          "names": [
+            "Via Antonio Corsetti"
+          ],
+          "distance": 48.209520130985254
+        }
+      ]
+    },
+    "45.523563,10.272365": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pila"
+          ],
+          "distance": 2.1234318265343215
+        },
+        {
+          "names": [
+            "Via San Gaetano"
+          ],
+          "distance": 14.712262038109351
+        },
+        {
+          "names": [
+            "Via Thesauro Amedeo De Rege"
+          ],
+          "distance": 14.712262038401226
+        },
+        {
+          "names": [
+            "Via Pila"
+          ],
+          "distance": 14.712262038984976
+        },
+        {
+          "names": [
+            "Via Giovanni Sega"
+          ],
+          "distance": 35.05589571438669
+        }
+      ]
+    },
+    "45.523955,10.271079": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via 28 Marzo 1849"
+          ],
+          "distance": 0.3296486312528492
+        },
+        {
+          "names": [
+            "Via Noventa"
+          ],
+          "distance": 14.931497406453301
+        },
+        {
+          "names": [
+            "Via Pila"
+          ],
+          "distance": 16.836697305639092
+        },
+        {
+          "names": [
+            "Via Traversale"
+          ],
+          "distance": 18.26769462975762
+        },
+        {
+          "names": [
+            "Via 28 Marzo 1849"
+          ],
+          "distance": 22.95617203168427
+        }
+      ]
+    },
+    "45.523985,10.271433": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pila"
+          ],
+          "distance": 0.46096677193326
+        },
+        {
+          "names": [
+            "Via 28 Marzo 1849"
+          ],
+          "distance": 11.649678887521068
+        },
+        {
+          "names": [
+            "Via Noventa"
+          ],
+          "distance": 11.649678887521068
+        },
+        {
+          "names": [
+            "Via Pila"
+          ],
+          "distance": 20.812182241252714
+        },
+        {
+          "names": [
+            "Via Pila"
+          ],
+          "distance": 20.812182241252714
+        }
+      ]
+    },
     "45.524683,10.265675": {
       "radius": 50.0,
       "result": [
@@ -33,6 +342,111 @@
             "Viale Sant'Eufemia"
           ],
           "distance": 35.355424961471655
+        }
+      ]
+    },
+    "45.524863,10.274481": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Giovanni Ontini"
+          ],
+          "distance": 0.19410732119442423
+        },
+        {
+          "names": [
+            "Via Noventa"
+          ],
+          "distance": 13.498672244548043
+        },
+        {
+          "names": [
+            "Via Noventa"
+          ],
+          "distance": 14.008144769479737
+        },
+        {
+          "names": [
+            "Via Giovanni Ontini"
+          ],
+          "distance": 14.146757186678704
+        },
+        {
+          "names": [
+            "Via Roberto Bracco"
+          ],
+          "distance": 47.446909088065986
+        }
+      ]
+    },
+    "45.524918,10.274732": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Noventa"
+          ],
+          "distance": 1.6881756065106723
+        },
+        {
+          "names": [
+            "Via Giovanni Ontini"
+          ],
+          "distance": 17.123829074192233
+        },
+        {
+          "names": [
+            "Via Giovanni Ontini"
+          ],
+          "distance": 18.452174518361325
+        },
+        {
+          "names": [
+            "Via Noventa"
+          ],
+          "distance": 18.45217451968459
+        },
+        {
+          "names": [
+            "Via Roberto Bracco"
+          ],
+          "distance": 44.26582140435762
+        }
+      ]
+    },
+    "45.524984,10.274227": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Noventa"
+          ],
+          "distance": 0.7048971860583799
+        },
+        {
+          "names": [
+            "Via Giovanni Ontini"
+          ],
+          "distance": 18.746123663674762
+        },
+        {
+          "names": [
+            "Via Noventa"
+          ],
+          "distance": 19.153726909242852
+        },
+        {
+          "names": [
+            "Via Giovanni Ontini"
+          ],
+          "distance": 19.153726909242852
+        },
+        {
+          "names": [
+            "Via Roberto Bracco"
+          ],
+          "distance": 31.387001361913352
         }
       ]
     },

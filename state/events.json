@@ -191,7 +191,7 @@
         ]
       },
       "confidence": 0.85,
-      "status": "scheduled",
+      "status": "active",
       "from_landmark": null,
       "to_landmark": null,
       "direction_description": null,
@@ -919,7 +919,7 @@
         ]
       },
       "confidence": 0.92,
-      "status": "scheduled",
+      "status": "active",
       "from_landmark": null,
       "to_landmark": null,
       "direction_description": null,
@@ -947,7 +947,7 @@
         ]
       },
       "confidence": 0.9,
-      "status": "scheduled",
+      "status": "active",
       "from_landmark": null,
       "to_landmark": null,
       "direction_description": null,

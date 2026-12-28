@@ -1,33 +1,43 @@
 {
-  "timestamp": "2026-12-27T16:19:24+01:00",
+  "timestamp": "2026-12-28T11:42:02+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
   "gemini_enabled": false,
-  "fetched_candidates": 24,
-  "newly_analyzed": 0,
-  "relevant_acts": 0,
+  "fetched_candidates": 25,
+  "newly_analyzed": 1,
+  "relevant_acts": 1,
   "accepted_events": 33,
-  "review_needed_count": 0,
+  "review_needed_count": 7,
   "closures_count": 25,
   "incidents_count": 8,
   "gemini_model": "Antigravity Agent (Flash)",
   "gemini_calls_succeeded": 0,
   "gemini_calls_failed": 0,
   "gemini_last_error": null,
-  "osm_ways_loaded": 0,
-  "osm_streets_indexed": 0,
-  "osm_boundary_loaded": false,
-  "osm_cache_hits": 0,
-  "osm_overpass_ways": 0,
+  "osm_ways_loaded": 1323,
+  "osm_streets_indexed": 284,
+  "osm_boundary_loaded": true,
+  "osm_cache_hits": 1255,
+  "osm_overpass_ways": 75,
   "osm_nominatim_ways": 0,
-  "osm_errors": [],
-  "waze_geocoder_enabled": false,
-  "waze_api_calls": 0,
+  "osm_errors": [
+    "Nominatim error for Via Trinale: Expecting value: line 2 column 1 (char 1)"
+  ],
+  "waze_geocoder_enabled": true,
+  "waze_api_calls": 12,
   "waze_cache_hits": 0,
-  "waze_alignments_applied": 0,
+  "waze_alignments_applied": 1,
   "waze_errors": [],
   "albo_probe_summary": [
+    {
+      "source_id": "2880866",
+      "act": "9640/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "RIF.0513744/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTI",
+      "attachments_count": 1,
+      "pdf_chars": 3562
+    },
     {
       "source_id": "2879814",
       "act": "9626/2026",
@@ -59,14 +69,6 @@
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA C. CATTANEO - PROVVEDIMENTI LIMITATIVI AL TRAF",
       "attachments_count": 1,
       "pdf_chars": 914
-    },
-    {
-      "source_id": "2878102",
-      "act": "9588/2026",
-      "category": "ATTI AMMINISTRATIVI / DELIBERA DI GIUNTA",
-      "title": "AREA TRANSIZIONE ECOLOGICA, AMBIENTE E MOBILITÀ. SETTORE MOBILITÀ. APPROVAZIONE INDIRIZZI E CRITERI PER L’AVVIO DELLA CO",
-      "attachments_count": 8,
-      "pdf_chars": 1114
     }
   ]
 }
