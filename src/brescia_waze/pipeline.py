@@ -111,6 +111,7 @@ def fetch_pending_ordinances(
     max_pages: int = 3,
     max_acts: int = 40,
     ordinances_override: Optional[list[RawOrdinance]] = None,
+    portal_retry_delays: Optional[tuple[float, ...]] = None,
     now: Optional[datetime] = None,
 ) -> PendingBatch:
     """Fetch candidate ordinances, filter out processed acts, extract PDF text, and summarize active events."""
@@ -125,7 +126,10 @@ def fetch_pending_ordinances(
         ordinances = [o.model_copy(deep=True) for o in ordinances_override]
     else:
         ordinances = fetch_recent_ordinances(
-            max_pages=max_pages, max_acts=max_acts, client=http_client
+            max_pages=max_pages,
+            max_acts=max_acts,
+            client=http_client,
+            portal_retry_delays=portal_retry_delays,
         )
 
     new_ordinances = [
@@ -630,6 +634,7 @@ def run_sync(
     waze_geocoder_override: Optional[WazeReverseGeocoder] = None,
     use_waze_geocoder: bool = True,
     analyze_fn: Optional[Callable[[RawOrdinance], OrdinanceAnalysis]] = None,
+    portal_retry_delays: Optional[tuple[float, ...]] = None,
     now: Optional[datetime] = None,
 ) -> dict:
     """Run one complete sync cycle: fetch -> parse -> analyze -> snap -> build -> validate -> render."""
@@ -639,6 +644,7 @@ def run_sync(
         max_pages=max_pages,
         max_acts=max_acts,
         ordinances_override=ordinances_override,
+        portal_retry_delays=portal_retry_delays,
         now=now_dt,
     )
 

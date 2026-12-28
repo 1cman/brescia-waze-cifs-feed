@@ -163,6 +163,7 @@ def _cmd_fetch_pending(args: argparse.Namespace) -> int:
         state_dir=Path(args.state_dir),
         max_pages=args.max_pages,
         max_acts=args.max_acts,
+        portal_retry_delays=() if getattr(args, "no_portal_wait", False) else None,
     )
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -225,6 +226,7 @@ def _cmd_sync(args: argparse.Namespace) -> int:
         min_confidence=args.min_confidence,
         base_pages_url=args.base_pages_url,
         use_waze_geocoder=not bool(args.no_waze_geocode),
+        portal_retry_delays=() if getattr(args, "no_portal_wait", False) else None,
     )
     print(json.dumps(stats, indent=2, ensure_ascii=False))
     return 0
@@ -334,6 +336,11 @@ def main(argv: list[str] | None = None) -> int:
     p_fetch.add_argument("--max-pages", type=int, default=3)
     p_fetch.add_argument("--max-acts", type=int, default=40)
     p_fetch.add_argument("--output", default="/tmp/pending_ordinances.json")
+    p_fetch.add_argument(
+        "--no-portal-wait",
+        action="store_true",
+        help="Fail immediately if Albo Pretorio is unreachable instead of multi-round DNS backoff",
+    )
     p_fetch.set_defaults(func=_cmd_fetch_pending)
 
     p_apply = sub.add_parser(
@@ -376,6 +383,11 @@ def main(argv: list[str] | None = None) -> int:
         default="https://1cman.github.io/brescia-waze-cifs-feed",
     )
     p_sync.add_argument("--no-waze-geocode", action="store_true")
+    p_sync.add_argument(
+        "--no-portal-wait",
+        action="store_true",
+        help="Fail immediately if Albo Pretorio is unreachable instead of multi-round DNS backoff",
+    )
     p_sync.set_defaults(func=_cmd_sync)
 
     p_val = sub.add_parser("validate", help="Validate generated CIFS feeds")

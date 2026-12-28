@@ -43,6 +43,8 @@ Leggi `/tmp/pending_ordinances.json`. Contiene:
 
 Se `pending_items` è **vuoto**, scrivi `{}` in `/tmp/analyses.json` e vai direttamente al **Passo 5** (in modo da aggiornare/potare eventuali eventi scaduti nelle ultime 24 ore).
 
+> **Resilienza DNS/HTTP automatica:** `fetch-pending` esegue automaticamente retry multi-round (~5 minuti, superiore al TTL negativo di 300s di `comune.brescia.it`), fallback IPv4 (`AF_INET`) e retry su errori HTTP transitori `429/500/502/503/504` contro eventuali glitch DNS/Radware su `albopretorio.comune.brescia.it`. Se fallisse comunque dopo tutti i round, verifica `dig albopretorio.comune.brescia.it A` per distinguere un disservizio DNS del Comune (`aemcom.net`) da un blocco di rete locale e ritenta `fetch-pending` una seconda volta prima di dichiarare blocco (per saltare l'attesa nei test usare `--no-portal-wait`).
+
 ### Passo 3 — Analisi semantica e creazione di `/tmp/analyses.json`
 
 Per **ogni** elemento in `pending_items`, analizza `ordinance.title` + `ordinance.raw_text` e produci una voce nella mappa JSON `/tmp/analyses.json` indicizzata per `ordinance.source_id`:

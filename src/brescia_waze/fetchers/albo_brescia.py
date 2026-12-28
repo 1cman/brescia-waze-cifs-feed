@@ -6,8 +6,9 @@ import base64
 from html.parser import HTMLParser
 import logging
 import re
+import socket
 import time
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 from urllib.parse import parse_qs, urljoin, urlparse
 import urllib.request
 
@@ -113,48 +114,158 @@ class _SimpleHTMLParser(HTMLParser):
             self._cur_cell["text"] += data
 
 
+_TRANSIENT_HTTP_STATUSES = frozenset({429, 500, 502, 503, 504})
+_DEFAULT_PORTAL_RETRY_DELAYS: tuple[float, ...] = (15.0, 30.0, 60.0, 90.0, 120.0)
+_DNS_ERROR_MARKERS = (
+    "nameresolutionerror",
+    "temporary failure in name resolution",
+    "failed to resolve",
+    "name or service not known",
+    "nodename nor servname",
+    "getaddrinfo failed",
+)
+
+
+def _is_dns_or_host_error(exc: BaseException) -> bool:
+    """Return True if exc (or any chained cause/context) represents a DNS failure."""
+    cur: Optional[BaseException] = exc
+    seen: set[int] = set()
+    while cur is not None and id(cur) not in seen:
+        seen.add(id(cur))
+        if isinstance(cur, socket.gaierror):
+            return True
+        msg = str(cur).lower()
+        if any(marker in msg for marker in _DNS_ERROR_MARKERS):
+            return True
+        cur = cur.__cause__ or cur.__context__
+    return False
+
+
+def _is_ipv6_unreachable_error(exc: BaseException) -> bool:
+    msg = str(exc).lower()
+    return "network is unreachable" in msg or "errno 101" in msg
+
+
 class _HttpClient:
-    """Thin HTTP client using requests if available, else urllib."""
+    """Thin HTTP client using requests if available, else urllib, with retries and IPv4 fallback."""
 
-    def __init__(self, timeout: float = 30.0) -> None:
+    def __init__(
+        self,
+        timeout: float = 30.0,
+        max_attempts: int = 3,
+        backoff_base: float = 1.0,
+        sleep_fn: Callable[[float], None] = time.sleep,
+    ) -> None:
         self.timeout = timeout
-        self._session = requests.Session() if requests is not None else None
-        if self._session is not None:
-            self._session.headers.update(
-                {
-                    "User-Agent": USER_AGENT,
-                    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                    "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
-                }
-            )
+        self.max_attempts = max(1, int(max_attempts))
+        self.backoff_base = float(backoff_base)
+        self._sleep = sleep_fn
+        self._session = self._build_session() if requests is not None else None
 
-    def get(self, url: str, params: Optional[dict[str, str]] = None) -> tuple[int, str, bytes]:
+    @staticmethod
+    def _build_session() -> Any:
+        session = requests.Session()
+        session.headers.update(
+            {
+                "User-Agent": USER_AGENT,
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
+            }
+        )
+        return session
+
+    def reset_session(self) -> None:
+        """Close and recreate the underlying HTTP session to drop stale sockets/connections."""
+        if requests is None:
+            return
+        if self._session is not None:
+            try:
+                self._session.close()
+            except Exception:
+                pass
+        self._session = self._build_session()
+
+    def _request(
+        self,
+        method: str,
+        url: str,
+        *,
+        params: Optional[dict[str, str]] = None,
+        data: Optional[dict[str, str]] = None,
+    ) -> tuple[int, str, bytes]:
         last_exc: Optional[Exception] = None
-        for attempt in range(3):
+        force_ipv4 = False
+        for attempt in range(self.max_attempts):
+            prev_gai = None
+            patched = False
+            urllib3_cn = None
+            if force_ipv4 and self._session is not None:
+                try:
+                    import urllib3.util.connection as _urllib3_cn
+
+                    urllib3_cn = _urllib3_cn
+                    prev_gai = urllib3_cn.allowed_gai_family
+                    urllib3_cn.allowed_gai_family = lambda: socket.AF_INET
+                    patched = True
+                except Exception:  # pragma: no cover - optional urllib3 internals
+                    patched = False
             try:
                 if self._session is not None:
-                    resp = self._session.get(url, params=params, timeout=self.timeout)
-                    return resp.status_code, str(resp.url), resp.content
-                req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-                with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # nosec B310
-                    return resp.status, resp.geturl(), resp.read()
+                    if method == "POST":
+                        resp = self._session.post(url, data=data, timeout=self.timeout)
+                    else:
+                        resp = self._session.get(url, params=params, timeout=self.timeout)
+                    status, final_url, content = resp.status_code, str(resp.url), resp.content
+                else:
+                    if method == "POST":
+                        from urllib.parse import urlencode
+
+                        encoded = urlencode(data or {}).encode("utf-8")
+                        req = urllib.request.Request(
+                            url, data=encoded, headers={"User-Agent": USER_AGENT}, method="POST"
+                        )
+                    else:
+                        full_url = url
+                        if params:
+                            from urllib.parse import urlencode
+
+                            sep = "&" if "?" in url else "?"
+                            full_url = f"{url}{sep}{urlencode(params)}"
+                        req = urllib.request.Request(full_url, headers={"User-Agent": USER_AGENT})
+                    with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # nosec B310
+                        status, final_url, content = resp.status, resp.geturl(), resp.read()
+
+                if status in _TRANSIENT_HTTP_STATUSES and attempt + 1 < self.max_attempts:
+                    delay = self.backoff_base * (attempt + 1)
+                    logger.warning(
+                        "HTTP %s %s returned %d (attempt %d/%d); retrying in %.1fs",
+                        method,
+                        url,
+                        status,
+                        attempt + 1,
+                        self.max_attempts,
+                        delay,
+                    )
+                    self._sleep(delay)
+                    continue
+                return status, final_url, content
             except Exception as exc:  # pragma: no cover - network retry
                 last_exc = exc
-                time.sleep(1.0 * (attempt + 1))
-        raise RuntimeError(f"HTTP GET failed for {url}: {last_exc}")
+                if _is_dns_or_host_error(exc) or _is_ipv6_unreachable_error(exc):
+                    force_ipv4 = True
+                self.reset_session()
+                if attempt + 1 < self.max_attempts:
+                    self._sleep(self.backoff_base * (attempt + 1))
+            finally:
+                if patched and urllib3_cn is not None and prev_gai is not None:
+                    urllib3_cn.allowed_gai_family = prev_gai
+        raise RuntimeError(f"HTTP {method} failed for {url}: {last_exc}") from last_exc
+
+    def get(self, url: str, params: Optional[dict[str, str]] = None) -> tuple[int, str, bytes]:
+        return self._request("GET", url, params=params)
 
     def post(self, url: str, data: dict[str, str]) -> tuple[int, str, bytes]:
-        if self._session is not None:
-            resp = self._session.post(url, data=data, timeout=self.timeout)
-            return resp.status_code, str(resp.url), resp.content
-        from urllib.parse import urlencode
-
-        encoded = urlencode(data).encode("utf-8")
-        req = urllib.request.Request(
-            url, data=encoded, headers={"User-Agent": USER_AGENT}, method="POST"
-        )
-        with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # nosec B310
-            return resp.status, resp.geturl(), resp.read()
+        return self._request("POST", url, data=data)
 
 
 def _extract_source_id(href: str, row_text: str, fallback_idx: int) -> str:
@@ -796,24 +907,51 @@ def fetch_recent_ordinances(
     max_acts: int = 50,
     category_filter: Optional[str] = "ordinanz",
     client: Optional[_HttpClient] = None,
+    portal_retry_delays: Optional[tuple[float, ...]] = None,
+    sleep_fn: Callable[[float], None] = time.sleep,
 ) -> list[RawOrdinance]:
     """Fetch recent traffic/roadwork ordinances from Comune di Brescia Albo Pretorio."""
-    http = client or _HttpClient()
+    http = client or _HttpClient(sleep_fn=sleep_fn)
+    delays = _DEFAULT_PORTAL_RETRY_DELAYS if portal_retry_delays is None else portal_retry_delays
+    total_rounds = len(delays) + 1
     html = ""
     current_url = ALBO_BASE_URL
+    last_err: Optional[Exception] = None
 
-    for url in (ALBO_BASE_URL, *ALBO_FALLBACK_URLS):
-        try:
-            status, final_url, raw = http.get(url)
-            if status == 200 and len(raw) > 500:
-                html = raw.decode("utf-8", errors="replace")
-                current_url = final_url
-                break
-        except Exception as exc:
-            logger.warning("Failed fetching %s: %s", url, exc)
+    for round_idx in range(total_rounds):
+        for url in (ALBO_BASE_URL, *ALBO_FALLBACK_URLS):
+            try:
+                status, final_url, raw = http.get(url)
+                if status == 200 and len(raw) > 500:
+                    html = raw.decode("utf-8", errors="replace")
+                    current_url = final_url
+                    break
+                last_err = RuntimeError(f"HTTP {status} ({len(raw)} bytes) from {url}")
+            except Exception as exc:
+                last_err = exc
+                logger.warning("Failed fetching %s: %s", url, exc)
+                if _is_dns_or_host_error(exc):
+                    break
+
+        if html:
+            break
+        if round_idx + 1 < total_rounds:
+            delay = delays[round_idx]
+            logger.warning(
+                "Albo Pretorio unreachable on round %d/%d (%s); resetting session and retrying in %.1fs",
+                round_idx + 1,
+                total_rounds,
+                last_err,
+                delay,
+            )
+            if hasattr(http, "reset_session"):
+                http.reset_session()
+            sleep_fn(delay)
 
     if not html:
-        raise RuntimeError("Unable to reach any Comune di Brescia Albo Pretorio URL")
+        raise RuntimeError(
+            f"Unable to reach any Comune di Brescia Albo Pretorio URL after {total_rounds} round(s): {last_err}"
+        )
 
     # Try increasing page size to 50 for better coverage per request
     resized = _try_set_page_size_50(html, current_url, http)

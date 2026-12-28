@@ -2702,8 +2702,10 @@ def _parse_overpass_elements(data: dict[str, Any]) -> list[OsmWay]:
 
 
 def _query_overpass_with_mirrors(query: str) -> Optional[dict[str, Any]]:
-    for endpoint in OVERPASS_ENDPOINTS:
-        for attempt in range(2):
+    for attempt in range(2):
+        if attempt > 0:
+            time.sleep(1.0)
+        for endpoint in OVERPASS_ENDPOINTS:
             try:
                 data = _post_form_json(endpoint, {"data": query}, timeout=30.0)
                 if isinstance(data, dict) and "elements" in data:
@@ -2715,7 +2717,6 @@ def _query_overpass_with_mirrors(query: str) -> Optional[dict[str, Any]]:
                     attempt + 1,
                     exc,
                 )
-                time.sleep(1.0 * (attempt + 1))
     return None
 
 
