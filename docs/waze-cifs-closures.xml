@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<incidents timestamp="2026-12-28T11:42:12+01:00">
+<incidents timestamp="2026-12-29T12:23:40+01:00">
   <incident id="BS-2026-9354-01">
     <creationtime>2026-12-17T16:11:16+01:00</creationtime>
     <updatetime>2026-12-17T16:11:16+01:00</updatetime>
@@ -318,19 +318,28 @@
     <starttime>2026-12-31T21:00:00+01:00</starttime>
     <endtime>2027-01-01T04:00:00+01:00</endtime>
   </incident>
-  <incident id="BS-2026-9610-01">
-    <creationtime>2026-12-26T16:53:19+01:00</creationtime>
-    <updatetime>2026-12-26T16:53:19+01:00</updatetime>
+  <incident id="BS-2026-9641-01">
+    <creationtime>2026-12-29T12:23:25+01:00</creationtime>
+    <updatetime>2026-12-29T12:23:25+01:00</updatetime>
+    <type>ROAD_CLOSED</type>
+    <subtype>ROAD_CLOSED_EVENT</subtype>
+    <description>Evento - Ord. 9641/2026</description>
+    <street>Via Lattanzio Gambara</street>
+    <polyline>45.531637 10.217731 45.531605 10.217898 45.531517 10.218355 45.531430 10.218811 45.531342 10.219268 45.531340 10.219605 45.531339 10.219942</polyline>
+    <direction>ONE_DIRECTION</direction>
+    <starttime>2027-01-23T08:00:00+01:00</starttime>
+    <endtime>2027-01-23T14:00:00+01:00</endtime>
+  </incident>
+  <incident id="BS-2026-9642-01">
+    <creationtime>2026-12-29T12:23:25+01:00</creationtime>
+    <updatetime>2026-12-29T12:23:25+01:00</updatetime>
     <type>ROAD_CLOSED</type>
     <subtype>ROAD_CLOSED_CONSTRUCTION</subtype>
-    <description>Chiusura lavori - Ord. 9610/2026</description>
-    <street>Via Carlo Cattaneo</street>
-    <polyline>45.538546 10.224388 45.538559 10.224282 45.538577 10.224215 45.538645 10.223860</polyline>
+    <description>Chiusura lavori - Ord. 9642/2026</description>
+    <street>Via Giacomo Malvezzi</street>
+    <polyline>45.538242 10.217237 45.538492 10.216930</polyline>
     <direction>ONE_DIRECTION</direction>
-    <starttime>2026-12-28T09:00:00+01:00</starttime>
-    <endtime>2026-12-28T17:00:00+01:00</endtime>
-    <schedule>
-      <monday>09:00-17:00</monday>
-    </schedule>
+    <starttime>2027-01-04T08:00:00+01:00</starttime>
+    <endtime>2027-01-04T12:00:00+01:00</endtime>
   </incident>
 </incidents>

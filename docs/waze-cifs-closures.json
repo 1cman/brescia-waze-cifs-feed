@@ -463,25 +463,40 @@
       "endtime": "2027-01-01T04:00:00+01:00"
     },
     {
-      "id": "BS-2026-9610-01",
-      "creationtime": "2026-12-26T16:53:19+01:00",
-      "updatetime": "2026-12-26T16:53:19+01:00",
+      "id": "BS-2026-9641-01",
+      "creationtime": "2026-12-29T12:23:25+01:00",
+      "updatetime": "2026-12-29T12:23:25+01:00",
       "type": "ROAD_CLOSED",
-      "subtype": "ROAD_CLOSED_CONSTRUCTION",
-      "description": "Chiusura lavori - Ord. 9610/2026",
-      "street": "Via Carlo Cattaneo",
-      "polyline": "45.538546 10.224388 45.538559 10.224282 45.538577 10.224215 45.538645 10.223860",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "description": "Evento - Ord. 9641/2026",
+      "street": "Via Lattanzio Gambara",
+      "polyline": "45.531637 10.217731 45.531605 10.217898 45.531517 10.218355 45.531430 10.218811 45.531342 10.219268 45.531340 10.219605 45.531339 10.219942",
       "direction": "ONE_DIRECTION",
       "location": {
-        "street": "Via Carlo Cattaneo",
-        "polyline": "45.538546 10.224388 45.538559 10.224282 45.538577 10.224215 45.538645 10.223860",
+        "street": "Via Lattanzio Gambara",
+        "polyline": "45.531637 10.217731 45.531605 10.217898 45.531517 10.218355 45.531430 10.218811 45.531342 10.219268 45.531340 10.219605 45.531339 10.219942",
         "direction": "ONE_DIRECTION"
       },
-      "starttime": "2026-12-28T09:00:00+01:00",
-      "endtime": "2026-12-28T17:00:00+01:00",
-      "schedule": {
-        "monday": "09:00-17:00"
-      }
+      "starttime": "2027-01-23T08:00:00+01:00",
+      "endtime": "2027-01-23T14:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9642-01",
+      "creationtime": "2026-12-29T12:23:25+01:00",
+      "updatetime": "2026-12-29T12:23:25+01:00",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_CONSTRUCTION",
+      "description": "Chiusura lavori - Ord. 9642/2026",
+      "street": "Via Giacomo Malvezzi",
+      "polyline": "45.538242 10.217237 45.538492 10.216930",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Giacomo Malvezzi",
+        "polyline": "45.538242 10.217237 45.538492 10.216930",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2027-01-04T08:00:00+01:00",
+      "endtime": "2027-01-04T12:00:00+01:00"
     }
   ]
 }

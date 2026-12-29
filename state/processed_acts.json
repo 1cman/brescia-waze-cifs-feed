@@ -512,6 +512,46 @@
       "status": "review",
       "note": "",
       "updated_at": "2026-12-28T11:42:12+01:00"
+    },
+    "2882888": {
+      "act_number": "9659",
+      "act_year": 2026,
+      "title": "CONCESSIONE DEL SERVIZIO DI RIPRISTINO DELLE CONDIZIONI DI SICUREZZA STRADALE, VIABILITÀ E REINTEGRO DELLE MATRICI AMBIENTALI COMPROMESSE DA INCIDENTI STRADALI LUNGO LE STRADE DI COMPETENZA DEL COMUNE",
+      "status": "ignored",
+      "note": "Determinazione dirigenziale di aggiudicazione/concessione del servizio di ripristino sicurezza stradale post-incidente (2027-2030); nessun provvedimento puntuale sulla circolazione veicolare.",
+      "updated_at": "2026-12-29T12:23:36+01:00"
+    },
+    "2881794": {
+      "act_number": "9652",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA DELLA STRADA ANTICA MANTOVANA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 2 GENNAIO 2027, PER UNA DURATA PRESUNTA DI 40 GG. COD",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-29T12:23:38+01:00"
+    },
+    "2881032": {
+      "act_number": "9643",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA DELLA LAMA - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DEL 28 DICEMBRE 2026 PER LA DURATA DI 1 GIORNO, NELLA FASCIA ORARIA DALLE OR",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-29T12:23:39+01:00"
+    },
+    "2880981": {
+      "act_number": "9642",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA G. MALVEZZI - PROVVEDIMENTI LIMITATIVI AL TRAFFICO ED ALLA SOSTA DEL 4 GENNAIO 2027, PER UNA DURATA PRESUNTA DI 4ORE, NELLA FA",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-29T12:23:40+01:00"
+    },
+    "2880979": {
+      "act_number": "9641",
+      "act_year": 2026,
+      "title": "RIF.0519702/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI IN ZONA TRIBUNALE NELL’AMBITO DELL’INAUGURAZIONE DELL’ANNO GIUDIZIARIO DEL 23.",
+      "status": "accepted",
+      "note": "",
+      "updated_at": "2026-12-29T12:23:40+01:00"
     }
   }
 }

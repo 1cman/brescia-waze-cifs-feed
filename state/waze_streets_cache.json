@@ -450,6 +450,46 @@
         }
       ]
     },
+    "45.526138,10.252606": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Antica Strada Mantovana"
+          ],
+          "distance": 0.7952914727706056
+        }
+      ]
+    },
+    "45.526277,10.252154": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Antica Strada Mantovana"
+          ],
+          "distance": 1.203938496956017
+        },
+        {
+          "names": [
+            "Via Antica Strada Mantovana"
+          ],
+          "distance": 17.84414134637414
+        },
+        {
+          "names": [
+            "Via Antica Strada Mantovana"
+          ],
+          "distance": 18.209855065822122
+        },
+        {
+          "names": [
+            "Via Antica Strada Mantovana"
+          ],
+          "distance": 18.209855065888437
+        }
+      ]
+    },
     "45.526783,10.261621": {
       "radius": 50.0,
       "result": [
@@ -464,6 +504,134 @@
             "Viale della Bornata"
           ],
           "distance": 9.265520573526835
+        }
+      ]
+    },
+    "45.531339,10.219942": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Lattanzio Gambara"
+          ],
+          "distance": 0.5568760388160965
+        },
+        {
+          "names": [
+            "Via Floriano Ferramola"
+          ],
+          "distance": 17.105143771164105
+        },
+        {
+          "names": [
+            "Via Lattanzio Gambara"
+          ],
+          "distance": 17.105143771164105
+        }
+      ]
+    },
+    "45.531637,10.217731": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Lattanzio Gambara"
+          ],
+          "distance": 0.2216843712937284
+        },
+        {
+          "names": [
+            "Via Lattanzio Gambara"
+          ],
+          "distance": 0.5462068254155619
+        },
+        {
+          "names": [
+            "Via Aurelio Saffi"
+          ],
+          "distance": 7.9615805703645774
+        },
+        {
+          "names": [
+            "Via Lattanzio Gambara"
+          ],
+          "distance": 7.9615805703645774
+        },
+        {
+          "names": [
+            "Cavalcavia John Kennedy"
+          ],
+          "distance": 27.46156969573764
+        }
+      ]
+    },
+    "45.531882,10.217146": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Aurelio Saffi"
+          ],
+          "distance": 0.4657432912177237
+        },
+        {
+          "names": [
+            "Cavalcavia John Kennedy"
+          ],
+          "distance": 10.136287537079989
+        },
+        {
+          "names": [
+            "Via Lattanzio Gambara"
+          ],
+          "distance": 11.173933260309804
+        },
+        {
+          "names": [
+            "Via Lattanzio Gambara"
+          ],
+          "distance": 11.238579122812894
+        },
+        {
+          "names": [
+            "Cavalcavia John Kennedy"
+          ],
+          "distance": 18.46001113228113
+        }
+      ]
+    },
+    "45.532611,10.217431": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Aurelio Saffi"
+          ],
+          "distance": 0.39952415420163395
+        },
+        {
+          "names": [
+            "Cavalcavia John Kennedy"
+          ],
+          "distance": 9.930941260923456
+        },
+        {
+          "names": [
+            "Via Solferino"
+          ],
+          "distance": 15.354212650749682
+        },
+        {
+          "names": [
+            "Via Solferino"
+          ],
+          "distance": 15.370498443303253
+        },
+        {
+          "names": [
+            "Via Solferino"
+          ],
+          "distance": 17.708064966997952
         }
       ]
     },
@@ -1505,6 +1673,41 @@
         }
       ]
     },
+    "45.538242,10.217237": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Giacomo Malvezzi"
+          ],
+          "distance": 3.829718667409298
+        },
+        {
+          "names": [
+            "Via Fratelli Porcellaga"
+          ],
+          "distance": 8.5666657196727
+        },
+        {
+          "names": [
+            "Via Fratelli Porcellaga"
+          ],
+          "distance": 9.187854046570797
+        },
+        {
+          "names": [
+            "Piazza Mercato"
+          ],
+          "distance": 14.2860888322722
+        },
+        {
+          "names": [
+            "Vicolo del Capriccio"
+          ],
+          "distance": 26.451138271389347
+        }
+      ]
+    },
     "45.538324,10.194066": {
       "radius": 50.0,
       "result": [
@@ -1548,6 +1751,41 @@
             "Vicolo Settentrionale"
           ],
           "distance": 17.16970831695649
+        }
+      ]
+    },
+    "45.538492,10.216930": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Giacomo Malvezzi"
+          ],
+          "distance": 3.5556131912419775
+        },
+        {
+          "names": [
+            "Via Fratelli Porcellaga"
+          ],
+          "distance": 41.46503451851194
+        },
+        {
+          "names": [
+            "Via Fratelli Porcellaga"
+          ],
+          "distance": 41.47874082636044
+        },
+        {
+          "names": [
+            "Piazza Mercato"
+          ],
+          "distance": 43.66568040726917
+        },
+        {
+          "names": [
+            "Vicolo del Capriccio"
+          ],
+          "distance": 49.52516581309937
         }
       ]
     },
@@ -3382,6 +3620,76 @@
             "Via Terza, Villaggio Badia"
           ],
           "distance": 42.4280065541549
+        }
+      ]
+    },
+    "45.568375,10.245256": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via della Lama"
+          ],
+          "distance": 3.8720629648400475
+        },
+        {
+          "names": [
+            "Via della Lama"
+          ],
+          "distance": 14.681030760131172
+        },
+        {
+          "names": [
+            "Via della Lama"
+          ],
+          "distance": 14.681030760131172
+        },
+        {
+          "names": [
+            "Via della Lama"
+          ],
+          "distance": 31.361972681043152
+        },
+        {
+          "names": [
+            "Via della Lama"
+          ],
+          "distance": 34.8716958015355
+        }
+      ]
+    },
+    "45.569352,10.241631": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via della Lama"
+          ],
+          "distance": 0.8699158624268181
+        },
+        {
+          "names": [
+            "Via Ambaraga"
+          ],
+          "distance": 13.176323371683342
+        },
+        {
+          "names": [
+            "Via Ramiro Rampinelli"
+          ],
+          "distance": 13.18124199018592
+        },
+        {
+          "names": [
+            "Via Fontane"
+          ],
+          "distance": 13.18124199018592
+        },
+        {
+          "names": [
+            "Via Cacciadenno"
+          ],
+          "distance": 21.006769802789645
         }
       ]
     }
