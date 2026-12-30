@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-30T11:01:29+01:00",
+  "timestamp": "2026-12-30T11:43:13+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
   "gemini_enabled": false,
   "fetched_candidates": 27,
-  "newly_analyzed": 5,
-  "relevant_acts": 3,
+  "newly_analyzed": 0,
+  "relevant_acts": 0,
   "accepted_events": 32,
   "review_needed_count": 21,
   "closures_count": 26,
@@ -15,17 +15,17 @@
   "gemini_calls_succeeded": 0,
   "gemini_calls_failed": 0,
   "gemini_last_error": null,
-  "osm_ways_loaded": 1441,
-  "osm_streets_indexed": 303,
-  "osm_boundary_loaded": true,
-  "osm_cache_hits": 1407,
-  "osm_overpass_ways": 35,
+  "osm_ways_loaded": 0,
+  "osm_streets_indexed": 0,
+  "osm_boundary_loaded": false,
+  "osm_cache_hits": 0,
+  "osm_overpass_ways": 0,
   "osm_nominatim_ways": 0,
   "osm_errors": [],
   "waze_geocoder_enabled": true,
-  "waze_api_calls": 76,
-  "waze_cache_hits": 4,
-  "waze_alignments_applied": 5,
+  "waze_api_calls": 0,
+  "waze_cache_hits": 0,
+  "waze_alignments_applied": 0,
   "waze_errors": [],
   "albo_probe_summary": [
     {
@@ -34,7 +34,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DEL ",
       "attachments_count": 1,
-      "pdf_chars": 3385
+      "pdf_chars": 774
     },
     {
       "source_id": "2884688",
@@ -42,7 +42,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DEL ",
       "attachments_count": 1,
-      "pdf_chars": 3385
+      "pdf_chars": 764
     },
     {
       "source_id": "2883893",
@@ -50,7 +50,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA CHIUSURE - PROVVEDIMENTI LIMITATIVI AL TRAFFIC",
       "attachments_count": 2,
-      "pdf_chars": 5914
+      "pdf_chars": 895
     },
     {
       "source_id": "2883813",
@@ -58,7 +58,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA MILANO - PROVVEDIMENTI LIMITATIVI AL TRAFFICO ",
       "attachments_count": 2,
-      "pdf_chars": 5922
+      "pdf_chars": 891
     },
     {
       "source_id": "2883099",
@@ -66,7 +66,7 @@
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
       "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DELLA",
       "attachments_count": 1,
-      "pdf_chars": 3711
+      "pdf_chars": 761
     }
   ]
 }
