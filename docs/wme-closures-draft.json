@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T11:01:29+01:00",
+  "updated_at": "2026-12-30T11:42:00+01:00",
   "count": 57,
   "wme_pedestrian_streets": [
     "Via Dieci Giornate",
@@ -1087,10 +1087,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.522822,
-        10.227776
-      ],
+      "center": null,
       "confidence": 0.6,
       "reason": "Chiusura applicata sull'intera via a doppia carreggiata (lunghezza <= 1.2 km)",
       "notes": ""
@@ -1115,10 +1112,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.521823,
-        10.226683
-      ],
+      "center": null,
       "confidence": 0.6,
       "reason": "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)",
       "notes": ""
@@ -1143,10 +1137,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.522032,
-        10.225413
-      ],
+      "center": null,
       "confidence": 0.6,
       "reason": "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)",
       "notes": ""
@@ -1171,10 +1162,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.542721,
-        10.19248
-      ],
+      "center": null,
       "confidence": 0.6,
       "reason": "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)",
       "notes": ""
@@ -1199,10 +1187,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.520351,
-        10.226241
-      ],
+      "center": null,
       "confidence": 0.6,
       "reason": "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)",
       "notes": ""
@@ -1227,10 +1212,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.519366,
-        10.226185
-      ],
+      "center": null,
       "confidence": 0.6,
       "reason": "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)",
       "notes": ""
@@ -1255,10 +1237,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.543324,
-        10.219758
-      ],
+      "center": null,
       "confidence": 0.6,
       "reason": "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)",
       "notes": ""
@@ -1283,10 +1262,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.543295,
-        10.216453
-      ],
+      "center": null,
       "confidence": 0.45,
       "reason": "Verifica Waze fallita per Contrada del Carmine: Waze vede Via delle Grazie invece di Contrada del Carmine",
       "notes": ""
@@ -1311,10 +1287,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.542309,
-        10.215635
-      ],
+      "center": null,
       "confidence": 0.45,
       "reason": "Verifica Waze fallita per Via Elia Capriolo: Waze vede Via Francesco Lana invece di Via Elia Capriolo",
       "notes": ""
@@ -1339,10 +1312,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.54168,
-        10.217372
-      ],
+      "center": null,
       "confidence": 0.6,
       "reason": "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)",
       "notes": ""
@@ -1367,10 +1337,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.522934,
-        10.289037
-      ],
+      "center": null,
       "confidence": 0.6,
       "reason": "Chiusura applicata sull'intera via a doppia carreggiata (lunghezza <= 1.2 km)",
       "notes": ""
@@ -1395,10 +1362,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.526408,
-        10.29238
-      ],
+      "center": null,
       "confidence": 0.6,
       "reason": "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)",
       "notes": ""
@@ -1423,10 +1387,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.526079,
-        10.292275
-      ],
+      "center": null,
       "confidence": 0.6,
       "reason": "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)",
       "notes": ""
@@ -1451,10 +1412,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.522714,
-        10.288916
-      ],
+      "center": null,
       "confidence": 0.6,
       "reason": "Chiusura applicata sull'intera via (lunghezza <= 1.2 km)",
       "notes": ""
@@ -1479,10 +1437,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.52142,
-        10.273219
-      ],
+      "center": null,
       "confidence": 0.65,
       "reason": "Confidenza insufficiente (0.65 < 0.75)",
       "notes": ""
@@ -1507,10 +1462,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.523637,
-        10.270025
-      ],
+      "center": null,
       "confidence": 0.65,
       "reason": "Confidenza insufficiente (0.65 < 0.75)",
       "notes": ""
@@ -1535,10 +1487,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.523292,
-        10.272651
-      ],
+      "center": null,
       "confidence": 0.65,
       "reason": "Confidenza insufficiente (0.65 < 0.75)",
       "notes": ""
@@ -1563,10 +1512,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.523417,
-        10.273614
-      ],
+      "center": null,
       "confidence": 0.65,
       "reason": "Confidenza insufficiente (0.65 < 0.75)",
       "notes": ""
@@ -1591,10 +1537,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.526227,
-        10.275095
-      ],
+      "center": null,
       "confidence": 0.65,
       "reason": "Confidenza insufficiente (0.65 < 0.75)",
       "notes": ""
@@ -1619,10 +1562,7 @@
       "endtime": null,
       "schedule": {},
       "polyline": null,
-      "center": [
-        45.52487,
-        10.274292
-      ],
+      "center": null,
       "confidence": 0.65,
       "reason": "Confidenza insufficiente (0.65 < 0.75)",
       "notes": ""
