@@ -1,30 +1,6 @@
 {
   "schema_version": 1,
   "events": {
-    "BS-2026-9249-01": {
-      "id": "BS-2026-9249-01",
-      "source_id": "2860368",
-      "act_number": "9249",
-      "source_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio/-/papca/display/2860368",
-      "pdf_url": "https://albopretorio.comune.brescia.it/lo/web/trasparenza/albo-pretorio?p_p_id=jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_resource_id=downloadAllegato&p_p_cacheability=cacheLevelPage&p_p_col_id=column-1&p_p_col_pos=1&p_p_col_count=2&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_downloadSigned=true&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_id=6364018&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_action=mostraDettaglio&_jcitygovalbopubblicazioni_WAR_jcitygovalbiportlet_fromAction=recuperaDettaglio",
-      "creationtime": "2026-12-17T16:11:16+01:00",
-      "updatetime": "2026-12-17T16:11:16+01:00",
-      "description": "Lavori - Ord. 9249/2026",
-      "type": "HAZARD",
-      "subtype": "HAZARD_ON_ROAD_CONSTRUCTION",
-      "street": "Via Senatore Diogene Valotti",
-      "polyline": "45.569175 10.233362 45.568982 10.233253 45.568920 10.233244 45.568882 10.233149 45.568829 10.233121 45.568783 10.233096 45.568701 10.233053",
-      "direction": "BOTH_DIRECTIONS",
-      "starttime": "2026-12-15T12:00:00+01:00",
-      "endtime": "2026-12-29T12:00:00+01:00",
-      "schedule": {},
-      "confidence": 0.82,
-      "status": "expired",
-      "from_landmark": null,
-      "to_landmark": null,
-      "direction_description": null,
-      "notes": ""
-    },
     "BS-2026-9354-01": {
       "id": "BS-2026-9354-01",
       "source_id": "2864537",
