@@ -1,6 +1,507 @@
 {
   "schema_version": 1,
   "entries": {
+    "45.518989,10.228517": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Belvedere"
+          ],
+          "distance": 1.446150921510394
+        },
+        {
+          "names": [
+            "Viale Duca degli Abruzzi"
+          ],
+          "distance": 12.956084793727332
+        },
+        {
+          "names": [
+            "Viale Duca degli Abruzzi"
+          ],
+          "distance": 13.185242860187858
+        },
+        {
+          "names": [
+            "Quartiere Gaetano Bonoris"
+          ],
+          "distance": 37.319973431677866
+        },
+        {
+          "names": [
+            "Viale Duca degli Abruzzi"
+          ],
+          "distance": 37.319973431677866
+        }
+      ]
+    },
+    "45.519533,10.224919": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Belvedere"
+          ],
+          "distance": 0.3329502857602163
+        },
+        {
+          "names": [
+            "Via della Volta"
+          ],
+          "distance": 5.884662973594322
+        },
+        {
+          "names": [
+            "Via Belvedere"
+          ],
+          "distance": 5.890783435403455
+        },
+        {
+          "names": [
+            "Via della Volta"
+          ],
+          "distance": 5.890783435403455
+        },
+        {
+          "names": [
+            "Via della Volta"
+          ],
+          "distance": 12.763569296949939
+        }
+      ]
+    },
+    "45.519557,10.226243": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Giovanni Bonsignori"
+          ],
+          "distance": 0.9406290359199072
+        },
+        {
+          "names": [
+            "Via Belvedere"
+          ],
+          "distance": 12.89020348014512
+        },
+        {
+          "names": [
+            "Via Belvedere"
+          ],
+          "distance": 13.204471668178279
+        },
+        {
+          "names": [
+            "Via Giovanni Bonsignori"
+          ],
+          "distance": 33.0724923166855
+        },
+        {
+          "names": [
+            "Via Piero Gobetti"
+          ],
+          "distance": 33.0724923166855
+        }
+      ]
+    },
+    "45.521111,10.226237": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Giovanni Bonsignori"
+          ],
+          "distance": 0.047348611465514806
+        },
+        {
+          "names": [
+            "Via Ottorino Villa"
+          ],
+          "distance": 12.926852686217623
+        },
+        {
+          "names": [
+            "Via Ottorino Villa"
+          ],
+          "distance": 12.92702067698663
+        },
+        {
+          "names": [
+            "Via Spalato"
+          ],
+          "distance": 47.46249920678221
+        },
+        {
+          "names": [
+            "Via Ottorino Villa"
+          ],
+          "distance": 49.033553387870946
+        }
+      ]
+    },
+    "45.521336,10.225459": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pittori Campini"
+          ],
+          "distance": 0.5712577309473355
+        },
+        {
+          "names": [
+            "Via Ottorino Villa"
+          ],
+          "distance": 9.46430479657735
+        },
+        {
+          "names": [
+            "Via Ottorino Villa"
+          ],
+          "distance": 9.503660976637882
+        },
+        {
+          "names": [
+            "Via Fratelli Rosselli"
+          ],
+          "distance": 34.36960906873307
+        },
+        {
+          "names": [
+            "Via Ottorino Villa"
+          ],
+          "distance": 34.36960906873307
+        }
+      ]
+    },
+    "45.521532,10.283206": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 0.2650567499559721
+        },
+        {
+          "names": [
+            "Via Sant'Orsola"
+          ],
+          "distance": 3.24141449190812
+        },
+        {
+          "names": [
+            "Via Sant'Orsola"
+          ],
+          "distance": 4.40629837761923
+        },
+        {
+          "names": [
+            "Via Luigi Pirandello"
+          ],
+          "distance": 14.925389098292568
+        },
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 20.187802099613428
+        }
+      ]
+    },
+    "45.521567,10.284617": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 0.047097404594185106
+        },
+        {
+          "names": [
+            "Via Marco Praga"
+          ],
+          "distance": 7.279504246098088
+        },
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 7.293041110878271
+        },
+        {
+          "names": [
+            "Via Sant'Orsola"
+          ],
+          "distance": 14.533387057611193
+        },
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 14.533387057611193
+        }
+      ]
+    },
+    "45.521761,10.225426": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pittori Campini"
+          ],
+          "distance": 0.8299922048901848
+        },
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 11.398493714493304
+        },
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 11.399718228704002
+        },
+        {
+          "names": [
+            "Via Pittori Campini"
+          ],
+          "distance": 11.4034443491674
+        }
+      ]
+    },
+    "45.521783,10.286517": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 0.21644353562180488
+        },
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 12.671900542393377
+        },
+        {
+          "names": [
+            "Via Salodiana"
+          ],
+          "distance": 22.00510735809113
+        },
+        {
+          "names": [
+            "Via Salodiana"
+          ],
+          "distance": 22.158963231758626
+        },
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 22.228245140946377
+        }
+      ]
+    },
+    "45.521797,10.228159": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 1.1423440689126825
+        },
+        {
+          "names": [
+            "Via Bartolomeo Montagna"
+          ],
+          "distance": 43.27036472650318
+        },
+        {
+          "names": [
+            "Via Bartolomeo Montagna"
+          ],
+          "distance": 43.9060089720015
+        },
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 44.523011620123945
+        },
+        {
+          "names": [
+            "Via Bartolomeo Montagna"
+          ],
+          "distance": 47.930263173473364
+        }
+      ]
+    },
+    "45.521801,10.227625": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 0.12058877085753732
+        },
+        {
+          "names": [
+            "Via Bartolomeo Montagna"
+          ],
+          "distance": 7.1022728748403186
+        },
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 7.107130045933729
+        },
+        {
+          "names": [
+            "Via Bartolomeo Montagna"
+          ],
+          "distance": 15.43637389906332
+        },
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 15.441892163574837
+        }
+      ]
+    },
+    "45.521805,10.227318": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 0.3609931503849755
+        },
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 6.074704252446977
+        },
+        {
+          "names": [
+            "Via Bartolomeo Montagna"
+          ],
+          "distance": 6.074704252473458
+        },
+        {
+          "names": [
+            "Via Bartolomeo Montagna"
+          ],
+          "distance": 14.406200611619804
+        },
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 14.406200611656873
+        }
+      ]
+    },
+    "45.521846,10.225610": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 2.264237608411474
+        },
+        {
+          "names": [
+            "Via Pittori Campini"
+          ],
+          "distance": 12.456853173079267
+        },
+        {
+          "names": [
+            "Via Pittori Campini"
+          ],
+          "distance": 12.940602519954973
+        },
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 12.940602519954973
+        },
+        {
+          "names": [
+            "Via Bartolomeo Montagna"
+          ],
+          "distance": 46.20511204713938
+        }
+      ]
+    },
+    "45.521919,10.225415": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pittori Campini"
+          ],
+          "distance": 0.820045627071965
+        },
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 4.405085154476849
+        },
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 4.523771151519125
+        },
+        {
+          "names": [
+            "Via Pittori Campini"
+          ],
+          "distance": 4.5237711522102275
+        },
+        {
+          "names": [
+            "Via Bartolomeo Montagna"
+          ],
+          "distance": 39.47311296300777
+        }
+      ]
+    },
+    "45.521999,10.288418": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 0.5359167311977224
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 49.16925426023656
+        }
+      ]
+    },
     "45.522171,10.270951": {
       "radius": 50.0,
       "result": [
@@ -33,6 +534,122 @@
             "Via Giovanni Sega"
           ],
           "distance": 34.732839324002924
+        }
+      ]
+    },
+    "45.522234,10.225399": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pittori Campini"
+          ],
+          "distance": 0.2966783356094144
+        },
+        {
+          "names": [
+            "Via Bartolomeo Montagna"
+          ],
+          "distance": 8.045856317567562
+        },
+        {
+          "names": [
+            "Via Pittori Campini"
+          ],
+          "distance": 8.058710391683157
+        },
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 35.91018898886447
+        },
+        {
+          "names": [
+            "Via Vincenzo Civerchio"
+          ],
+          "distance": 35.96564211343243
+        }
+      ]
+    },
+    "45.522294,10.289155": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 0.5084644664491373
+        },
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 20.181958530850096
+        }
+      ]
+    },
+    "45.522335,10.225394": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pittori Campini"
+          ],
+          "distance": 0.17430837770740026
+        },
+        {
+          "names": [
+            "Via Bartolomeo Montagna"
+          ],
+          "distance": 2.054770499353482
+        },
+        {
+          "names": [
+            "Via Pittori Campini"
+          ],
+          "distance": 2.054770499353482
+        },
+        {
+          "names": [
+            "Via Angiolina Ferrari"
+          ],
+          "distance": 28.57459095050905
+        },
+        {
+          "names": [
+            "Via Angiolina Ferrari"
+          ],
+          "distance": 31.038460475892286
+        }
+      ]
+    },
+    "45.522371,10.290243": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 0.3563564294055076
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 38.569256112424036
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 46.101046420364746
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 46.101046420364746
         }
       ]
     },
@@ -71,6 +688,297 @@
         }
       ]
     },
+    "45.522605,10.225386": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Pittori Campini"
+          ],
+          "distance": 0.04451283233305053
+        },
+        {
+          "names": [
+            "Via Angiolina Ferrari"
+          ],
+          "distance": 3.804590795898148
+        },
+        {
+          "names": [
+            "Via Angiolina Ferrari"
+          ],
+          "distance": 4.03271134965991
+        },
+        {
+          "names": [
+            "Ferrovia"
+          ],
+          "distance": 16.668852662664154
+        },
+        {
+          "names": [
+            "Via Bartolomeo Montagna"
+          ],
+          "distance": 29.052903110135972
+        }
+      ]
+    },
+    "45.522750,10.229747": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 0.265261151512033
+        },
+        {
+          "names": [
+            "Via Berardo Maggi"
+          ],
+          "distance": 12.553010141807716
+        },
+        {
+          "names": [
+            "Viale Duca degli Abruzzi"
+          ],
+          "distance": 14.302923641129944
+        },
+        {
+          "names": [
+            "Viale Duca degli Abruzzi"
+          ],
+          "distance": 14.521509953901178
+        },
+        {
+          "names": [
+            "Via del Carso"
+          ],
+          "distance": 30.38730408623303
+        }
+      ]
+    },
+    "45.522798,10.227582": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 0.24448835120144535
+        },
+        {
+          "names": [
+            "Via Angiolina Ferrari"
+          ],
+          "distance": 10.719800363643367
+        },
+        {
+          "names": [
+            "Via Angiolina Ferrari"
+          ],
+          "distance": 10.719997295352416
+        },
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 17.95490101420053
+        },
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 17.961249950352855
+        }
+      ]
+    },
+    "45.522806,10.288278": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 0.37754258077515224
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 3.530420224601176
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 10.916164673438209
+        }
+      ]
+    },
+    "45.522811,10.288038": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 2.7989461329576177
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 3.849500738900798
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 14.424206316391
+        }
+      ]
+    },
+    "45.522905,10.228345": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 0.1736211587328539
+        },
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 12.150994217160349
+        },
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 12.789578945256062
+        },
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 12.789578945256062
+        },
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 35.24166397342275
+        }
+      ]
+    },
+    "45.522919,10.227785": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 4.015139252016203
+        },
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 11.571925509343542
+        },
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 12.212817272120706
+        },
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 12.849243055990037
+        },
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 13.512739483742733
+        }
+      ]
+    },
+    "45.523062,10.288808": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 0.2209929730460321
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 4.562993641666806
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 10.124224995536556
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 18.523057730204933
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 18.523057730204933
+        }
+      ]
+    },
+    "45.523086,10.288745": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 1.6751825356878303
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 4.710117841758872
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 12.775541251297287
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 21.12360156044742
+        },
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 21.12360156044742
+        }
+      ]
+    },
     "45.523162,10.269057": {
       "radius": 50.0,
       "result": [
@@ -103,6 +1011,58 @@
             "Via Indipendenza"
           ],
           "distance": 19.1384707643954
+        }
+      ]
+    },
+    "45.523225,10.291733": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 0.6106445595542206
+        },
+        {
+          "names": [
+            "Via della Musia"
+          ],
+          "distance": 25.400669811623107
+        },
+        {
+          "names": [
+            "Via della Musia"
+          ],
+          "distance": 25.41054340481072
+        },
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 25.41054340481072
+        }
+      ]
+    },
+    "45.523319,10.290734": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Monte Mascheda"
+          ],
+          "distance": 1.016476779959112
+        },
+        {
+          "names": [
+            "Via della Musia"
+          ],
+          "distance": 13.292323813933207
+        },
+        {
+          "names": [
+            "Via della Musia"
+          ],
+          "distance": 13.393770926100908
         }
       ]
     },
@@ -170,6 +1130,41 @@
         }
       ]
     },
+    "45.523507,10.227842": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 0.9193340666717892
+        },
+        {
+          "names": [
+            "Via del Brasile"
+          ],
+          "distance": 14.99843387746085
+        },
+        {
+          "names": [
+            "Via del Brasile"
+          ],
+          "distance": 15.017108840650947
+        },
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 47.32713950070202
+        },
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 47.36263859146587
+        }
+      ]
+    },
     "45.523509,10.274247": {
       "radius": 50.0,
       "result": [
@@ -202,6 +1197,41 @@
             "Via Antonio Corsetti"
           ],
           "distance": 48.209520130985254
+        }
+      ]
+    },
+    "45.523515,10.228688": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 0.09417319153477896
+        },
+        {
+          "names": [
+            "Via del Brasile"
+          ],
+          "distance": 12.734932125799768
+        },
+        {
+          "names": [
+            "Via del Brasile"
+          ],
+          "distance": 13.588386550126472
+        },
+        {
+          "names": [
+            "Villaggio Angiolina Ferrari"
+          ],
+          "distance": 37.48248680828888
+        },
+        {
+          "names": [
+            "Via del Brasile"
+          ],
+          "distance": 45.937789366869026
         }
       ]
     },
@@ -307,6 +1337,58 @@
             "Via Pila"
           ],
           "distance": 20.812182241252714
+        }
+      ]
+    },
+    "45.524091,10.290625": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Salvatore di Giacomo"
+          ],
+          "distance": 1.0356888218024474
+        },
+        {
+          "names": [
+            "Via della Musia"
+          ],
+          "distance": 12.232092218098941
+        },
+        {
+          "names": [
+            "Via della Musia"
+          ],
+          "distance": 12.844987341145098
+        },
+        {
+          "names": [
+            "Via Fiorini"
+          ],
+          "distance": 14.489931520529627
+        },
+        {
+          "names": [
+            "Via Salvatore di Giacomo"
+          ],
+          "distance": 35.795866845100974
+        }
+      ]
+    },
+    "45.524377,10.292658": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 0.0789692724556481
+        },
+        {
+          "names": [
+            "Via Fiorini"
+          ],
+          "distance": 38.6528212142296
         }
       ]
     },
@@ -450,6 +1532,268 @@
         }
       ]
     },
+    "45.524985,10.291572": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Salvatore di Giacomo"
+          ],
+          "distance": 0.8909264252551429
+        },
+        {
+          "names": [
+            "Via Salvatore di Giacomo"
+          ],
+          "distance": 21.324927058074472
+        },
+        {
+          "names": [
+            "Via Giovanni Verga"
+          ],
+          "distance": 21.32492705817738
+        },
+        {
+          "names": [
+            "Via Salvatore di Giacomo"
+          ],
+          "distance": 38.49372250787173
+        }
+      ]
+    },
+    "45.525656,10.293268": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 0.3597106313813746
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 14.178651390703608
+        },
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 14.25303205606301
+        }
+      ]
+    },
+    "45.525818,10.293142": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 0.6506331448677685
+        },
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 13.906891306870186
+        },
+        {
+          "names": [
+            "Via Carlo Goldoni"
+          ],
+          "distance": 14.013470528448115
+        },
+        {
+          "names": [
+            "Via Zambaldi"
+          ],
+          "distance": 49.230886244687355
+        },
+        {
+          "names": [
+            "Via Salvatore di Giacomo"
+          ],
+          "distance": 49.24690002275882
+        }
+      ]
+    },
+    "45.525923,10.292427": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Salvatore di Giacomo"
+          ],
+          "distance": 0.8207681605751501
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 4.444804535234443
+        },
+        {
+          "names": [
+            "Via Zambaldi"
+          ],
+          "distance": 4.478102553264572
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 4.478102555337686
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 47.97450314813712
+        }
+      ]
+    },
+    "45.525955,10.292448": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 0.957270457621469
+        },
+        {
+          "names": [
+            "Via Salvatore di Giacomo"
+          ],
+          "distance": 1.0942310748453477
+        },
+        {
+          "names": [
+            "Via Zambaldi"
+          ],
+          "distance": 1.4110243076265652
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 1.4110243080329565
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 47.260276861599834
+        }
+      ]
+    },
+    "45.525987,10.292466": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Zambaldi"
+          ],
+          "distance": 1.0309781103313829
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 2.4166740447329715
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 2.9576120984554186
+        },
+        {
+          "names": [
+            "Via Salvatore di Giacomo"
+          ],
+          "distance": 2.9576120984554186
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 46.61908854157915
+        }
+      ]
+    },
+    "45.526053,10.292500": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Zambaldi"
+          ],
+          "distance": 0.7941331071008814
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 9.257109814290708
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 9.81696280342424
+        },
+        {
+          "names": [
+            "Via Salvatore di Giacomo"
+          ],
+          "distance": 9.81696280342424
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 45.88219760487953
+        }
+      ]
+    },
+    "45.526055,10.292501": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Zambaldi"
+          ],
+          "distance": 0.788976093760218
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 9.463248316367736
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 10.027728831133714
+        },
+        {
+          "names": [
+            "Via Salvatore di Giacomo"
+          ],
+          "distance": 10.027728831133714
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 45.87446029734517
+        }
+      ]
+    },
     "45.526138,10.252606": {
       "radius": 50.0,
       "result": [
@@ -458,6 +1802,41 @@
             "Via Antica Strada Mantovana"
           ],
           "distance": 0.7952914727706056
+        }
+      ]
+    },
+    "45.526186,10.292559": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Zambaldi"
+          ],
+          "distance": 0.9511661472393306
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 22.68134012104092
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 23.73047618421313
+        },
+        {
+          "names": [
+            "Via Salvatore di Giacomo"
+          ],
+          "distance": 23.73047618421313
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 46.9478349066509
         }
       ]
     },
@@ -490,6 +1869,46 @@
         }
       ]
     },
+    "45.526451,10.292678": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Zambaldi"
+          ],
+          "distance": 1.1678143930479008
+        },
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 49.483470351408364
+        }
+      ]
+    },
+    "45.526536,10.291213": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Giacinto Gallina"
+          ],
+          "distance": 0.9465064278132532
+        },
+        {
+          "names": [
+            "Via Sant'Orsola"
+          ],
+          "distance": 13.412098089709742
+        },
+        {
+          "names": [
+            "Via Sant'Orsola"
+          ],
+          "distance": 13.475922935355987
+        }
+      ]
+    },
     "45.526783,10.261621": {
       "radius": 50.0,
       "result": [
@@ -504,6 +1923,52 @@
             "Viale della Bornata"
           ],
           "distance": 9.265520573526835
+        }
+      ]
+    },
+    "45.526983,10.292917": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Zambaldi"
+          ],
+          "distance": 1.595948377642903
+        }
+      ]
+    },
+    "45.527773,10.292424": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Zambaldi"
+          ],
+          "distance": 3.5234717083397373
+        },
+        {
+          "names": [
+            "Via Sant'Orsola"
+          ],
+          "distance": 13.765039181764338
+        },
+        {
+          "names": [
+            "Via Sant'Orsola"
+          ],
+          "distance": 14.150010356967984
+        },
+        {
+          "names": [
+            "Via Sant'Orsola"
+          ],
+          "distance": 46.78632525154419
+        },
+        {
+          "names": [
+            "Via Arturo Verni"
+          ],
+          "distance": 46.78632525154419
         }
       ]
     },
@@ -2464,6 +3929,76 @@
         }
       ]
     },
+    "45.540586,10.219482": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via San Faustino"
+          ],
+          "distance": 1.7117644465689235
+        },
+        {
+          "names": [
+            "Corso Goffredo Mameli"
+          ],
+          "distance": 12.03067977576663
+        },
+        {
+          "names": [
+            "Largo Formentone"
+          ],
+          "distance": 13.518069597324772
+        },
+        {
+          "names": [
+            "Corso Goffredo Mameli"
+          ],
+          "distance": 13.518069597324772
+        },
+        {
+          "names": [
+            "Rua Sovera"
+          ],
+          "distance": 31.17078270509834
+        }
+      ]
+    },
+    "45.540618,10.192391": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Villa Glori"
+          ],
+          "distance": 0.09725277951102972
+        },
+        {
+          "names": [
+            "Via Domenico Chinca"
+          ],
+          "distance": 29.616237224581333
+        },
+        {
+          "names": [
+            "Via Villa Glori"
+          ],
+          "distance": 29.616237224581333
+        },
+        {
+          "names": [
+            "Via Rose"
+          ],
+          "distance": 41.21269736575176
+        },
+        {
+          "names": [
+            "Via Rose"
+          ],
+          "distance": 45.71709992428698
+        }
+      ]
+    },
     "45.541001,10.230752": {
       "radius": 50.0,
       "result": [
@@ -2521,6 +4056,99 @@
         }
       ]
     },
+    "45.541414,10.217297": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 1.3654830312563662
+        },
+        {
+          "names": [
+            "Via Giovita Scalvini"
+          ],
+          "distance": 28.18757438415659
+        },
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 28.18757438415659
+        }
+      ]
+    },
+    "45.541481,10.217315": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 1.6411051184499321
+        },
+        {
+          "names": [
+            "Via Giovita Scalvini"
+          ],
+          "distance": 21.40547605908335
+        },
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 21.40547605908335
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 47.22479681335984
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 47.40823503590794
+        }
+      ]
+    },
+    "45.541549,10.217333": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 1.9391765209679654
+        },
+        {
+          "names": [
+            "Via Giovita Scalvini"
+          ],
+          "distance": 14.562707456377519
+        },
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 14.562707456377519
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 40.3875383073928
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 40.508380215591046
+        }
+      ]
+    },
     "45.541568,10.223483": {
       "radius": 50.0,
       "result": [
@@ -2532,6 +4160,111 @@
         }
       ]
     },
+    "45.541574,10.219022": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 3.3244715550313155
+        },
+        {
+          "names": [
+            "Rua Sovera"
+          ],
+          "distance": 14.218650907576846
+        },
+        {
+          "names": [
+            "Rua Sovera"
+          ],
+          "distance": 14.243154985269221
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 14.243154985269221
+        },
+        {
+          "names": [
+            "Via Valerio Paitone"
+          ],
+          "distance": 25.215081033239304
+        }
+      ]
+    },
+    "45.541616,10.217350": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 2.2830486292200023
+        },
+        {
+          "names": [
+            "Via Giovita Scalvini"
+          ],
+          "distance": 7.970699798897947
+        },
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 7.970699798897947
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 33.66772442297487
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 33.730283710536554
+        }
+      ]
+    },
+    "45.541649,10.217359": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 2.4096338151349546
+        },
+        {
+          "names": [
+            "Via Giovita Scalvini"
+          ],
+          "distance": 4.9112207088197115
+        },
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 4.9112207088197115
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 30.34356239549963
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 30.383933706962168
+        }
+      ]
+    },
     "45.541659,10.235092": {
       "radius": 50.0,
       "result": [
@@ -2540,6 +4273,41 @@
             "Via Panoramica"
           ],
           "distance": 1.387111000610222
+        }
+      ]
+    },
+    "45.541683,10.217368": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 2.5586687377390236
+        },
+        {
+          "names": [
+            "Via Giovita Scalvini"
+          ],
+          "distance": 2.688301729179898
+        },
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 2.688301729179898
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 26.924935118468944
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 26.94261513615143
         }
       ]
     },
@@ -2583,6 +4351,87 @@
         }
       ]
     },
+    "45.541966,10.192415": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Villa Glori"
+          ],
+          "distance": 1.1560788752494617
+        }
+      ]
+    },
+    "45.541983,10.217218": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 1.0401656896980576
+        },
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 18.829808428167635
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 18.829808428167635
+        },
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 32.55952247005045
+        },
+        {
+          "names": [
+            "Via Giovita Scalvini"
+          ],
+          "distance": 32.55952247070013
+        }
+      ]
+    },
+    "45.541988,10.217190": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 1.104439316489584
+        },
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 20.8531207668378
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 20.8531207668378
+        },
+        {
+          "names": [
+            "Contrada San Giovanni"
+          ],
+          "distance": 33.84819046024083
+        },
+        {
+          "names": [
+            "Via Giovita Scalvini"
+          ],
+          "distance": 33.848190460876275
+        }
+      ]
+    },
     "45.542100,10.228349": {
       "radius": 50.0,
       "result": [
@@ -2603,6 +4452,111 @@
             "Via del Castello"
           ],
           "distance": 19.899721409189166
+        }
+      ]
+    },
+    "45.542282,10.219395": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 1.073876192773068
+        },
+        {
+          "names": [
+            "Rua Sovera"
+          ],
+          "distance": 9.542678744422993
+        },
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 9.542678744422993
+        },
+        {
+          "names": [
+            "Via San Faustino"
+          ],
+          "distance": 12.128123205505617
+        },
+        {
+          "names": [
+            "Via San Faustino"
+          ],
+          "distance": 12.446298298573659
+        }
+      ]
+    },
+    "45.542322,10.215384": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 1.900329950599101
+        },
+        {
+          "names": [
+            "Via Francesco Lana"
+          ],
+          "distance": 2.7136059694028067
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 3.494288473256715
+        },
+        {
+          "names": [
+            "Via Francesco Lana"
+          ],
+          "distance": 3.494288473256715
+        },
+        {
+          "names": [
+            "Vicolo Medici"
+          ],
+          "distance": 22.47456086188587
+        }
+      ]
+    },
+    "45.542333,10.215328": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Francesco Lana"
+          ],
+          "distance": 1.3384806597686258
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 1.920675530531166
+        },
+        {
+          "names": [
+            "Via Francesco Lana"
+          ],
+          "distance": 2.2307573937520577
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 2.2307573937520577
+        },
+        {
+          "names": [
+            "Via Marsala"
+          ],
+          "distance": 26.358947085673396
         }
       ]
     },
@@ -2795,6 +4749,181 @@
         }
       ]
     },
+    "45.542698,10.213566": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 0.6228778375256003
+        },
+        {
+          "names": [
+            "Via delle Grazie"
+          ],
+          "distance": 7.133044534239001
+        },
+        {
+          "names": [
+            "Via delle Grazie"
+          ],
+          "distance": 7.186623279799646
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 7.186623279799646
+        },
+        {
+          "names": [
+            "Vicolo del Laghetto"
+          ],
+          "distance": 31.897849078534584
+        }
+      ]
+    },
+    "45.542715,10.213481": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 0.7206381493346589
+        },
+        {
+          "names": [
+            "Via delle Grazie"
+          ],
+          "distance": 13.316108311942143
+        },
+        {
+          "names": [
+            "Via delle Grazie"
+          ],
+          "distance": 13.36941884605672
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 13.36941884605672
+        },
+        {
+          "names": [
+            "Vicolo del Laghetto"
+          ],
+          "distance": 38.08879933861201
+        }
+      ]
+    },
+    "45.542931,10.217836": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 2.659660339114166
+        },
+        {
+          "names": [
+            "Vicolo dell'Anguilla"
+          ],
+          "distance": 13.768636293413476
+        },
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 13.768636293413476
+        },
+        {
+          "names": [
+            "Via Federico Borgondio"
+          ],
+          "distance": 32.35741416275764
+        },
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 32.365189072345586
+        }
+      ]
+    },
+    "45.542946,10.217783": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 2.8342649784219165
+        },
+        {
+          "names": [
+            "Vicolo dell'Anguilla"
+          ],
+          "distance": 17.73701612287773
+        },
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 17.73701612287773
+        },
+        {
+          "names": [
+            "Via Federico Borgondio"
+          ],
+          "distance": 36.35792031450327
+        },
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 36.36211263622798
+        }
+      ]
+    },
+    "45.543093,10.211755": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 1.5709012483237494
+        },
+        {
+          "names": [
+            "Via Elia Capriolo"
+          ],
+          "distance": 5.403697736790841
+        },
+        {
+          "names": [
+            "Via Nicolò Tartaglia"
+          ],
+          "distance": 11.72231352988848
+        },
+        {
+          "names": [
+            "Via Alessandro Manzoni"
+          ],
+          "distance": 11.821674960557084
+        },
+        {
+          "names": [
+            "Via Nicolò Tartaglia"
+          ],
+          "distance": 11.821674960557084
+        }
+      ]
+    },
     "45.543251,10.231077": {
       "radius": 50.0,
       "result": [
@@ -2827,6 +4956,111 @@
             "Via San Rocchino"
           ],
           "distance": 24.710507316678093
+        }
+      ]
+    },
+    "45.543275,10.192783": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Villa Glori"
+          ],
+          "distance": 0.9398302860031458
+        },
+        {
+          "names": [
+            "Via Villa Glori"
+          ],
+          "distance": 30.98987921880964
+        },
+        {
+          "names": [
+            "Via Villa Glori"
+          ],
+          "distance": 30.989879220804394
+        },
+        {
+          "names": [
+            "Ferrovia"
+          ],
+          "distance": 48.4083218906729
+        },
+        {
+          "names": [
+            "Via Villa Glori"
+          ],
+          "distance": 48.42595969042023
+        }
+      ]
+    },
+    "45.543448,10.216057": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 2.7590909521584894
+        },
+        {
+          "names": [
+            "Via Federico Odorici"
+          ],
+          "distance": 24.755663184645975
+        },
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 24.8124559571778
+        },
+        {
+          "names": [
+            "Vicolo Medici"
+          ],
+          "distance": 26.25519913950637
+        },
+        {
+          "names": [
+            "Vicolo Tre Archi"
+          ],
+          "distance": 29.780288959833864
+        }
+      ]
+    },
+    "45.543459,10.216022": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 2.6331135155789425
+        },
+        {
+          "names": [
+            "Via Federico Odorici"
+          ],
+          "distance": 22.092317022471168
+        },
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 22.13193610035322
+        },
+        {
+          "names": [
+            "Vicolo Medici"
+          ],
+          "distance": 26.3993468529448
+        },
+        {
+          "names": [
+            "Vicolo Tre Archi"
+          ],
+          "distance": 31.258087018577886
         }
       ]
     },
@@ -3145,6 +5379,76 @@
         }
       ]
     },
+    "45.543947,10.214271": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via delle Grazie"
+          ],
+          "distance": 1.3660305878571246
+        },
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 2.2402593010371956
+        },
+        {
+          "names": [
+            "Via delle Grazie"
+          ],
+          "distance": 2.6985088352984836
+        },
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 2.698508835953992
+        },
+        {
+          "names": [
+            "Via Santa Caterina"
+          ],
+          "distance": 27.80135701309729
+        }
+      ]
+    },
+    "45.543952,10.214253": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via delle Grazie"
+          ],
+          "distance": 0.012636051842996803
+        },
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 2.235357912977409
+        },
+        {
+          "names": [
+            "Via delle Grazie"
+          ],
+          "distance": 2.2402660043178013
+        },
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 2.2402660050487686
+        },
+        {
+          "names": [
+            "Via Santa Caterina"
+          ],
+          "distance": 27.854759607896938
+        }
+      ]
+    },
     "45.544054,10.224255": {
       "radius": 50.0,
       "result": [
@@ -3390,6 +5694,76 @@
         }
       ]
     },
+    "45.544456,10.220003": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via San Faustino"
+          ],
+          "distance": 0.2808110581113035
+        },
+        {
+          "names": [
+            "Via della Rocca"
+          ],
+          "distance": 16.390195832077474
+        },
+        {
+          "names": [
+            "Via del Castello"
+          ],
+          "distance": 22.49716339324805
+        },
+        {
+          "names": [
+            "Via Porta Pile"
+          ],
+          "distance": 23.4515204592266
+        },
+        {
+          "names": [
+            "Via San Faustino"
+          ],
+          "distance": 27.00071483443906
+        }
+      ]
+    },
+    "45.544494,10.212510": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 0.5502938781277302
+        },
+        {
+          "names": [
+            "Contrada del Carmine"
+          ],
+          "distance": 7.71477858511033
+        },
+        {
+          "names": [
+            "Via Nicolò Tartaglia"
+          ],
+          "distance": 13.399147726942891
+        },
+        {
+          "names": [
+            "Via Montebello"
+          ],
+          "distance": 13.458749305020534
+        },
+        {
+          "names": [
+            "Via Nicolò Tartaglia"
+          ],
+          "distance": 13.458749305020534
+        }
+      ]
+    },
     "45.544519,10.227323": {
       "radius": 50.0,
       "result": [
@@ -3416,6 +5790,35 @@
             "Via Antonio Molinari"
           ],
           "distance": 49.071898655615875
+        }
+      ]
+    },
+    "45.544549,10.193414": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Villa Glori"
+          ],
+          "distance": 1.4691303444879873
+        },
+        {
+          "names": [
+            "Via Villa Glori"
+          ],
+          "distance": 29.751756053905257
+        },
+        {
+          "names": [
+            "Via Villa Glori"
+          ],
+          "distance": 29.751756053905257
+        },
+        {
+          "names": [
+            "Via Villa Glori"
+          ],
+          "distance": 42.17781874755048
         }
       ]
     },
@@ -3550,6 +5953,41 @@
             "Via Trento"
           ],
           "distance": 12.762066133129544
+        }
+      ]
+    },
+    "45.545378,10.193804": {
+      "radius": 50.0,
+      "result": [
+        {
+          "names": [
+            "Via Villa Glori"
+          ],
+          "distance": 0.03813248470732943
+        },
+        {
+          "names": [
+            "Via Milano"
+          ],
+          "distance": 14.440291844064543
+        },
+        {
+          "names": [
+            "Via Luciano Manara"
+          ],
+          "distance": 14.50339736936194
+        },
+        {
+          "names": [
+            "Via Milano"
+          ],
+          "distance": 14.50339736936194
+        },
+        {
+          "names": [
+            "Via Villa Glori"
+          ],
+          "distance": 33.30930272375654
         }
       ]
     },

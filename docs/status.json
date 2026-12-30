@@ -1,72 +1,72 @@
 {
-  "timestamp": "2026-12-29T12:23:25+01:00",
+  "timestamp": "2026-12-30T11:01:29+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
   "gemini_enabled": false,
   "fetched_candidates": 27,
   "newly_analyzed": 5,
-  "relevant_acts": 4,
+  "relevant_acts": 3,
   "accepted_events": 32,
-  "review_needed_count": 7,
+  "review_needed_count": 21,
   "closures_count": 26,
   "incidents_count": 6,
   "gemini_model": "Antigravity Agent (Flash)",
   "gemini_calls_succeeded": 0,
   "gemini_calls_failed": 0,
   "gemini_last_error": null,
-  "osm_ways_loaded": 1407,
-  "osm_streets_indexed": 293,
+  "osm_ways_loaded": 1441,
+  "osm_streets_indexed": 303,
   "osm_boundary_loaded": true,
-  "osm_cache_hits": 1323,
-  "osm_overpass_ways": 145,
+  "osm_cache_hits": 1407,
+  "osm_overpass_ways": 35,
   "osm_nominatim_ways": 0,
   "osm_errors": [],
   "waze_geocoder_enabled": true,
-  "waze_api_calls": 10,
-  "waze_cache_hits": 0,
-  "waze_alignments_applied": 1,
+  "waze_api_calls": 76,
+  "waze_cache_hits": 4,
+  "waze_alignments_applied": 5,
   "waze_errors": [],
   "albo_probe_summary": [
     {
-      "source_id": "2882888",
-      "act": "9659/2026",
-      "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
-      "title": "CONCESSIONE DEL SERVIZIO DI RIPRISTINO DELLE CONDIZIONI DI SICUREZZA STRADALE, VIABILITÀ E REINTEGRO DELLE MATRICI AMBIE",
-      "attachments_count": 2,
-      "pdf_chars": 6217
-    },
-    {
-      "source_id": "2881794",
-      "act": "9652/2026",
+      "source_id": "2884690",
+      "act": "9673/2026",
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA DELLA STRADA ANTICA MANTOVANA - PROVVEDIMENTI ",
-      "attachments_count": 2,
-      "pdf_chars": 5958
-    },
-    {
-      "source_id": "2881032",
-      "act": "9643/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA DELLA LAMA - PROVVEDIMENTI LIMITATIVI AL TRAFF",
-      "attachments_count": 2,
-      "pdf_chars": 6063
-    },
-    {
-      "source_id": "2880981",
-      "act": "9642/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA G. MALVEZZI - PROVVEDIMENTI LIMITATIVI AL TRAF",
-      "attachments_count": 2,
-      "pdf_chars": 6698
-    },
-    {
-      "source_id": "2880979",
-      "act": "9641/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "RIF.0519702/2026 - ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTIC",
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DEL ",
       "attachments_count": 1,
-      "pdf_chars": 5247
+      "pdf_chars": 3385
+    },
+    {
+      "source_id": "2884688",
+      "act": "9672/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DEL ",
+      "attachments_count": 1,
+      "pdf_chars": 3385
+    },
+    {
+      "source_id": "2883893",
+      "act": "9670/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA CHIUSURE - PROVVEDIMENTI LIMITATIVI AL TRAFFIC",
+      "attachments_count": 2,
+      "pdf_chars": 5914
+    },
+    {
+      "source_id": "2883813",
+      "act": "9666/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA MILANO - PROVVEDIMENTI LIMITATIVI AL TRAFFICO ",
+      "attachments_count": 2,
+      "pdf_chars": 5922
+    },
+    {
+      "source_id": "2883099",
+      "act": "9661/2026",
+      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DELLA",
+      "attachments_count": 1,
+      "pdf_chars": 3711
     }
   ]
 }

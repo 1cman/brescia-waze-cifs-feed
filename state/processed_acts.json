@@ -552,6 +552,46 @@
       "status": "accepted",
       "note": "",
       "updated_at": "2026-12-29T12:23:40+01:00"
+    },
+    "2884690": {
+      "act_number": "9673",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DEL CORTEO RE MAGI – EPIFANIA 2027 VILLAGGIO FER-RARI DEL 06.01.2027",
+      "status": "review",
+      "note": "",
+      "updated_at": "2026-12-30T11:01:46+01:00"
+    },
+    "2884688": {
+      "act_number": "9672",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DEL CORTEO DEI RE MAGI IN CENTRO STORICO DEL 06.01.2027",
+      "status": "review",
+      "note": "",
+      "updated_at": "2026-12-30T11:01:50+01:00"
+    },
+    "2883893": {
+      "act_number": "9670",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA CHIUSURE - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DELL’11 GENNAIO 2027 PER UNA DURATA PRESUNTA DI 8 ORE, NELLA FASCIA ORARIA DAL",
+      "status": "ignored",
+      "note": "Chiusura esclusivamente della pista ciclabile sul lato est di Via Chiusure (nessuna modifica alla carreggiata veicolare).",
+      "updated_at": "2026-12-30T11:01:50+01:00"
+    },
+    "2883813": {
+      "act_number": "9666",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA MILANO - PROVVEDIMENTI LIMITATIVI AL TRAFFICO DELL’11 GENNAIO 2027 PER UNA DURATA PRESUNTA DI 8 ORE, NELLA FASCIA ORARIA DALLE",
+      "status": "ignored",
+      "note": "Chiusura esclusivamente della pista ciclopedonale sul lato sud di Via Milano (nessuna modifica alla carreggiata veicolare).",
+      "updated_at": "2026-12-30T11:01:50+01:00"
+    },
+    "2883099": {
+      "act_number": "9661",
+      "act_year": 2026,
+      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DELLA MANIFESTAZIONE “MARCIA DELLA PACE” DEL 01.01.2027",
+      "status": "review",
+      "note": "",
+      "updated_at": "2026-12-30T11:01:54+01:00"
     }
   }
 }
