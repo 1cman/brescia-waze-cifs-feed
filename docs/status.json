@@ -1,72 +1,78 @@
 {
-  "timestamp": "2026-12-30T12:03:39+01:00",
+  "timestamp": "2026-12-31T12:28:45+01:00",
   "analyzer_engine": "antigravity-agent",
   "analyzer_model": "Antigravity Agent (Flash)",
   "dry_run": false,
   "gemini_enabled": false,
-  "fetched_candidates": 27,
-  "newly_analyzed": 0,
-  "relevant_acts": 0,
-  "accepted_events": 32,
-  "review_needed_count": 21,
+  "fetched_candidates": 34,
+  "newly_analyzed": 12,
+  "relevant_acts": 6,
+  "accepted_events": 37,
+  "review_needed_count": 72,
   "closures_count": 26,
-  "incidents_count": 6,
+  "incidents_count": 11,
   "gemini_model": "Antigravity Agent (Flash)",
   "gemini_calls_succeeded": 0,
   "gemini_calls_failed": 0,
   "gemini_last_error": null,
-  "osm_ways_loaded": 0,
-  "osm_streets_indexed": 0,
-  "osm_boundary_loaded": false,
-  "osm_cache_hits": 0,
+  "osm_ways_loaded": 1777,
+  "osm_streets_indexed": 347,
+  "osm_boundary_loaded": true,
+  "osm_cache_hits": 1441,
   "osm_overpass_ways": 0,
-  "osm_nominatim_ways": 0,
-  "osm_errors": [],
+  "osm_nominatim_ways": 336,
+  "osm_errors": [
+    "Overpass unavailable for batch (Bollani, Sega, Leonessa)",
+    "Overpass unavailable for batch (Noce, Margheriti, Fornaci)",
+    "Overpass unavailable for batch (Roma, Romolo, Giovanni)",
+    "Overpass unavailable for batch (Verrocchio, Brunelleschi, Modigliani)",
+    "Overpass unavailable for batch (Boario, Cadizzoni, Guerini)"
+  ],
   "waze_geocoder_enabled": true,
-  "waze_api_calls": 0,
-  "waze_cache_hits": 0,
-  "waze_alignments_applied": 0,
+  "waze_api_calls": 210,
+  "waze_cache_hits": 19,
+  "waze_alignments_applied": 8,
   "waze_errors": [],
   "albo_probe_summary": [
     {
-      "source_id": "2884690",
-      "act": "9673/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DEL ",
-      "attachments_count": 1,
-      "pdf_chars": 774
+      "source_id": "2887707",
+      "act": "9706/2026",
+      "category": "ATTI AMMINISTRATIVI / DELIBERA DI GIUNTA",
+      "title": "UNITÀ DI STAFF AL SINDACO. SETTORE POLIZIA LOCALE. UTILIZZO DEL FONDO PER LA PROMOZIONE DELLA LEGALITÀ E DI RISTORO DEL ",
+      "attachments_count": 8,
+      "pdf_chars": 9106
     },
     {
-      "source_id": "2884688",
-      "act": "9672/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORA-NEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DEL ",
-      "attachments_count": 1,
-      "pdf_chars": 764
+      "source_id": "2887683",
+      "act": "9698/2026",
+      "category": "ATTI AMMINISTRATIVI / DELIBERA DI GIUNTA",
+      "title": "AREA DI SUPPORTO AL SINDACO – UNITÀ DI STAFF CIVICA AVVOCATURA. AUTORIZZAZIONE ALLA COSTITUZIONE DEL COMUNE NEI RICORSI ",
+      "attachments_count": 6,
+      "pdf_chars": 5085
     },
     {
-      "source_id": "2883893",
-      "act": "9670/2026",
+      "source_id": "2887516",
+      "act": "9694/2026",
+      "category": "ATTI AMMINISTRATIVI / DETERMINAZIONI DIRIGENZIALI",
+      "title": "COMPENSAZIONE DEBITI/CREDITI A FAVORE DI CALZOLAIO MICHELE SIANI IN OCCASIONE DELLA LIQUIDAZIONE DI EURO 1.321,93 (FATTU",
+      "attachments_count": 4,
+      "pdf_chars": 4255
+    },
+    {
+      "source_id": "2886815",
+      "act": "9692/2026",
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA CHIUSURE - PROVVEDIMENTI LIMITATIVI AL TRAFFIC",
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA DELLA MUSIA - PROVVEDIMENTI LIMITATIVI AL TRAF",
       "attachments_count": 2,
-      "pdf_chars": 895
+      "pdf_chars": 6789
     },
     {
-      "source_id": "2883813",
-      "act": "9666/2026",
+      "source_id": "2886743",
+      "act": "9691/2026",
       "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA MILANO - PROVVEDIMENTI LIMITATIVI AL TRAFFICO ",
+      "title": "ORDINANZA EMANATA DAL DIRIGENTE DEL SETTORE INFRASTRUTTURE STRADALI - VIA V^ PRESSO IL Q.RE C. ABBA - PROVVEDIMENTI LIMI",
       "attachments_count": 2,
-      "pdf_chars": 891
-    },
-    {
-      "source_id": "2883099",
-      "act": "9661/2026",
-      "category": "ATTI AMMINISTRATIVI / ORDINANZE",
-      "title": "ORDINANZA EMANATA DAL RESPONSABILE DEL SETTORE POLIZIA LOCALE DI TEMPORANEI PROVVEDIMENTI VIABILISTICI NELL’AMBITO DELLA",
-      "attachments_count": 1,
-      "pdf_chars": 761
+      "pdf_chars": 6085
     }
   ]
 }

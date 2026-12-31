@@ -608,6 +608,100 @@
       },
       "starttime": "2027-01-02T08:00:00+01:00",
       "endtime": "2027-02-11T08:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9685-01",
+      "creationtime": "2026-12-31T12:28:45+01:00",
+      "updatetime": "2026-12-31T12:28:45+01:00",
+      "type": "HAZARD",
+      "subtype": "HAZARD_ON_ROAD_CONSTRUCTION",
+      "description": "Restringimento - Ord. 9685/2026",
+      "street": "Via Giovanni Sega",
+      "polyline": "45.522924 10.271002 45.523256 10.271282 45.523199 10.271456 45.523382 10.271615",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Giovanni Sega",
+        "polyline": "45.522924 10.271002 45.523256 10.271282 45.523199 10.271456 45.523382 10.271615",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2027-01-04T07:30:00+01:00",
+      "endtime": "2027-01-08T07:30:00+01:00"
+    },
+    {
+      "id": "BS-2026-9686-01",
+      "creationtime": "2026-12-31T12:28:45+01:00",
+      "updatetime": "2026-12-31T12:28:45+01:00",
+      "type": "HAZARD",
+      "subtype": "HAZARD_ON_ROAD_LANE_CLOSED",
+      "description": "Senso unico alt. - Ord. 9686/2026",
+      "street": "Via Domenico Bollani",
+      "polyline": "45.560645 10.236746 45.560618 10.236833 45.560491 10.237238",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via Domenico Bollani",
+        "polyline": "45.560645 10.236746 45.560618 10.236833 45.560491 10.237238",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2027-01-04T08:00:00+01:00",
+      "endtime": "2027-02-03T08:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9689-01",
+      "creationtime": "2026-12-31T12:28:45+01:00",
+      "updatetime": "2026-12-31T12:28:45+01:00",
+      "type": "HAZARD",
+      "subtype": "HAZARD_ON_ROAD_CONSTRUCTION",
+      "description": "Restringimento - Ord. 9689/2026",
+      "street": "Via 4 Novembre",
+      "polyline": "45.537680 10.219860 45.537723 10.219520 45.537748 10.219330",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via 4 Novembre",
+        "polyline": "45.537680 10.219860 45.537723 10.219520 45.537748 10.219330",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2027-01-04T08:00:00+01:00",
+      "endtime": "2027-01-05T17:00:00+01:00",
+      "schedule": {
+        "monday": "08:00-17:00",
+        "tuesday": "08:00-17:00"
+      }
+    },
+    {
+      "id": "BS-2026-9691-01",
+      "creationtime": "2026-12-31T12:28:45+01:00",
+      "updatetime": "2026-12-31T12:28:45+01:00",
+      "type": "HAZARD",
+      "subtype": "HAZARD_ON_ROAD_CONSTRUCTION",
+      "description": "Restringimento - Ord. 9691/2026",
+      "street": "Via Quinta Quartiere Cesare Abba",
+      "polyline": "45.560488 10.195803 45.560616 10.195295",
+      "direction": "ONE_DIRECTION",
+      "location": {
+        "street": "Via Quinta Quartiere Cesare Abba",
+        "polyline": "45.560488 10.195803 45.560616 10.195295",
+        "direction": "ONE_DIRECTION"
+      },
+      "starttime": "2027-01-04T08:00:00+01:00",
+      "endtime": "2027-01-06T08:00:00+01:00"
+    },
+    {
+      "id": "BS-2026-9692-01",
+      "creationtime": "2026-12-31T12:28:45+01:00",
+      "updatetime": "2026-12-31T12:28:45+01:00",
+      "type": "HAZARD",
+      "subtype": "HAZARD_ON_ROAD_LANE_CLOSED",
+      "description": "Senso unico alt. - Ord. 9692/2026",
+      "street": "Via della Musia",
+      "polyline": "45.521328 10.291298 45.521663 10.291422",
+      "direction": "BOTH_DIRECTIONS",
+      "location": {
+        "street": "Via della Musia",
+        "polyline": "45.521328 10.291298 45.521663 10.291422",
+        "direction": "BOTH_DIRECTIONS"
+      },
+      "starttime": "2027-01-07T08:00:00+01:00",
+      "endtime": "2027-01-31T08:00:00+01:00"
     }
   ]
 }
