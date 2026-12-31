@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Brescia Albo Closures Assistant (WME SDK)
 // @namespace    https://github.com/1cman/brescia-waze-cifs-feed
-// @version      1.0.1
+// @version      1.0.2
 // @description  Assistente WME SDK ufficiale (Closure Assistance) per ispezionare e applicare in WME le ordinanze stradali dell'Albo Pretorio di Brescia sui veri segmenti Waze.
 // @author       1cman
 // @match        https://www.waze.com/editor*
@@ -40,11 +40,52 @@
   let draftData = { items: [], wme_pedestrian_streets: [], updated_at: "" };
   let activeFilter = "all";
   let selectedItem = null;
+  let selectedCardEl = null;
   let pendingMatchAfterLoad = false;
+  let matchRequestToken = 0;
+  let matchStatusNotice = "";
   let lastMatchedSegments = [];
   let lastPedestrianHits = [];
   let overlayReady = false;
   let ui = {};
+
+  function toPageData(value) {
+    if (value === null || value === undefined || typeof value !== "object") {
+      return value;
+    }
+    const serialized = JSON.stringify(value);
+    if (typeof cloneInto === "function") {
+      try {
+        return cloneInto(JSON.parse(serialized), PAGE_WINDOW);
+      } catch (_e) {
+        // Fallback below
+      }
+    }
+    if (PAGE_WINDOW && PAGE_WINDOW.JSON && typeof PAGE_WINDOW.JSON.parse === "function") {
+      try {
+        return PAGE_WINDOW.JSON.parse(serialized);
+      } catch (_e) {
+        // Fallback below
+      }
+    }
+    return value;
+  }
+
+  function toPageEventArgs(eventName, eventHandler) {
+    const handler =
+      typeof exportFunction === "function" ? exportFunction(eventHandler, PAGE_WINDOW) : eventHandler;
+    if (PAGE_WINDOW && typeof PAGE_WINDOW.Object === "function") {
+      try {
+        const obj = new PAGE_WINDOW.Object();
+        obj.eventName = eventName;
+        obj.eventHandler = handler;
+        return obj;
+      } catch (_e) {
+        // Fallback below
+      }
+    }
+    return { eventName, eventHandler: handler };
+  }
 
   function normalizeStreetName(name) {
     if (!name) return "";
@@ -147,7 +188,7 @@
     }
     ids.forEach((sid) => {
       try {
-        const st = wmeSDK.DataModel.Streets.getById({ streetId: sid });
+        const st = wmeSDK.DataModel.Streets.getById(toPageData({ streetId: sid }));
         if (st && st.name) names.push(st.name);
       } catch (_e) {
         // Ignore unavailable street records
@@ -267,64 +308,112 @@
   }
 
   function ensureOverlayLayer() {
-    if (overlayReady) return;
+    if (overlayReady) return true;
     try {
-      wmeSDK.Map.addLayer({
-        layerName: OVERLAY_LAYER_NAME,
-        styleRules: [
-          {
-            style: {
-              strokeColor: "#0284c7",
-              strokeOpacity: 0.9,
-              strokeWidth: 8,
-              strokeDashstyle: "dash",
+      wmeSDK.Map.addLayer(
+        toPageData({
+          layerName: OVERLAY_LAYER_NAME,
+          styleRules: [
+            {
+              style: {
+                strokeColor: "#0284c7",
+                strokeOpacity: 0.9,
+                strokeWidth: 8,
+                strokeDashstyle: "dash",
+                fillColor: "#0284c7",
+                fillOpacity: 0.45,
+                pointRadius: 10,
+              },
             },
-          },
-        ],
-      });
+          ],
+        })
+      );
       overlayReady = true;
-    } catch (_e) {
-      overlayReady = true;
+    } catch (err) {
+      const msg = String((err && err.message) || err || "");
+      if (/already exists/i.test(msg)) {
+        overlayReady = true;
+      } else {
+        console.warn("[Brescia Albo] addLayer failed:", err);
+        return false;
+      }
     }
+    try {
+      wmeSDK.Map.setLayerVisibility(toPageData({ layerName: OVERLAY_LAYER_NAME, visibility: true }));
+    } catch (_e) {
+      // Ignore visibility errors
+    }
+    return overlayReady;
+  }
+
+  function buildCleanGeoJsonCoords(poly) {
+    const coords = [];
+    for (let i = 0; i < poly.length; i++) {
+      const lat = Number(poly[i][0]);
+      const lon = Number(poly[i][1]);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+      if (coords.length > 0) {
+        const prev = coords[coords.length - 1];
+        if (prev[0] === lon && prev[1] === lat) continue;
+      }
+      coords.push([lon, lat]);
+    }
+    return coords;
   }
 
   function drawOverlay(item) {
-    ensureOverlayLayer();
+    if (!ensureOverlayLayer()) return;
     try {
-      wmeSDK.Map.removeAllFeaturesFromLayer({ layerName: OVERLAY_LAYER_NAME });
+      wmeSDK.Map.removeAllFeaturesFromLayer(toPageData({ layerName: OVERLAY_LAYER_NAME }));
     } catch (_e) {
       // Ignore if layer is empty
     }
     const poly = parsePolyline(item.polyline);
-    if (poly.length >= 2) {
-      const geojsonCoords = poly.map((p) => [p[1], p[0]]);
-      wmeSDK.Map.addFeatureToLayer({
-        layerName: OVERLAY_LAYER_NAME,
-        feature: {
-          id: "brescia-albo-draft-line",
-          type: "Feature",
-          geometry: { type: "LineString", coordinates: geojsonCoords },
-          properties: { name: item.street },
-        },
-      });
-    } else if (Array.isArray(item.center) && item.center.length === 2) {
-      wmeSDK.Map.addFeatureToLayer({
-        layerName: OVERLAY_LAYER_NAME,
-        feature: {
-          id: "brescia-albo-draft-pt",
-          type: "Feature",
-          geometry: { type: "Point", coordinates: [item.center[1], item.center[0]] },
-          properties: { name: item.street },
-        },
-      });
+    const geojsonCoords = buildCleanGeoJsonCoords(poly);
+    try {
+      if (geojsonCoords.length >= 2) {
+        wmeSDK.Map.addFeatureToLayer(
+          toPageData({
+            layerName: OVERLAY_LAYER_NAME,
+            feature: {
+              id: "brescia-albo-draft-line",
+              type: "Feature",
+              geometry: { type: "LineString", coordinates: geojsonCoords },
+              properties: { name: String(item.street || "") },
+            },
+          })
+        );
+      } else if (
+        Array.isArray(item.center) &&
+        item.center.length === 2 &&
+        Number.isFinite(Number(item.center[0])) &&
+        Number.isFinite(Number(item.center[1]))
+      ) {
+        wmeSDK.Map.addFeatureToLayer(
+          toPageData({
+            layerName: OVERLAY_LAYER_NAME,
+            feature: {
+              id: "brescia-albo-draft-pt",
+              type: "Feature",
+              geometry: { type: "Point", coordinates: [Number(item.center[1]), Number(item.center[0])] },
+              properties: { name: String(item.street || "") },
+            },
+          })
+        );
+      }
+    } catch (err) {
+      console.warn("[Brescia Albo] addFeatureToLayer failed:", err);
     }
   }
 
   function findMatchingWmeSegments(item) {
     const poly = parsePolyline(item.polyline);
     const center =
-      Array.isArray(item.center) && item.center.length === 2
-        ? item.center
+      Array.isArray(item.center) &&
+      item.center.length === 2 &&
+      Number.isFinite(Number(item.center[0])) &&
+      Number.isFinite(Number(item.center[1]))
+        ? [Number(item.center[0]), Number(item.center[1])]
         : poly.length
           ? poly[Math.floor(poly.length / 2)]
           : null;
@@ -358,7 +447,7 @@
         dist = haversineMeters(mid[0], mid[1], center[0], center[1]);
         if (dist > 120) return;
       } else {
-        return;
+        dist = 0;
       }
 
       const info = {
@@ -402,6 +491,13 @@
       ui.matchBox.appendChild(meta);
     }
 
+    if (matchStatusNotice) {
+      const notice = document.createElement("div");
+      notice.style.cssText = "margin-top:5px;font-size:11px;color:#0369a1;font-weight:600;";
+      notice.textContent = matchStatusNotice;
+      ui.matchBox.appendChild(notice);
+    }
+
     if (lastPedestrianHits.length > 0) {
       const warn = document.createElement("div");
       warn.style.cssText = "margin-top:6px;padding:6px;border-radius:4px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:11px;";
@@ -432,56 +528,153 @@
       dupWarn.textContent = "Attenzione: su uno o più segmenti esistono già chiusure in WME (Feed o Editor). Verifica prima di aggiungerne altre.";
       ui.matchBox.appendChild(dupWarn);
     }
+
+    const rematchBtn = document.createElement("button");
+    rematchBtn.type = "button";
+    rematchBtn.textContent = "Riesegui ricerca qui";
+    rematchBtn.style.cssText = "margin-top:6px;font-size:11px;padding:2px 7px;cursor:pointer;";
+    rematchBtn.addEventListener("click", () => {
+      pendingMatchAfterLoad = false;
+      matchStatusNotice = "";
+      runMatchOnLoadedMap();
+    });
+    ui.matchBox.appendChild(rematchBtn);
   }
 
   function runMatchOnLoadedMap() {
     if (!selectedItem) return;
-    const { drivable, pedestrian, poly } = findMatchingWmeSegments(selectedItem);
-    lastMatchedSegments = drivable;
-    lastPedestrianHits = pedestrian;
+    try {
+      const { drivable, pedestrian, poly } = findMatchingWmeSegments(selectedItem);
+      lastMatchedSegments = drivable;
+      lastPedestrianHits = pedestrian;
 
-    const ids = drivable.map((m) => m.seg.id);
-    if (ids.length) {
-      try {
-        wmeSDK.Editing.setSelection({ selection: { ids, objectType: "segment" } });
-      } catch (_e) {
-        // Ignore selection errors if map not yet editable
+      const ids = drivable.map((m) => m.seg.id);
+      if (ids.length) {
+        try {
+          wmeSDK.Editing.setSelection(toPageData({ selection: { ids, objectType: "segment" } }));
+        } catch (err) {
+          console.warn("[Brescia Albo] setSelection failed:", err);
+        }
       }
-    }
-    const mode = ui.dirSelect ? ui.dirSelect.value : "AUTO";
-    const previewDirs = drivable.map((m) =>
-      decideClosureDirectionsForSegment(m.seg, selectedItem, poly, mode)
-    );
-    renderMatchStatus();
-    if (ui.applyBtn) {
-      const count = previewDirs.reduce((a, d) => a + d.length, 0);
-      ui.applyBtn.textContent = `Applica chiusura in WME (${count} direz. su ${ids.length} seg.)`;
+      const mode = ui.dirSelect ? ui.dirSelect.value : "AUTO";
+      const previewDirs = drivable.map((m) =>
+        decideClosureDirectionsForSegment(m.seg, selectedItem, poly, mode)
+      );
+      renderMatchStatus();
+      if (ui.applyBtn) {
+        const count = previewDirs.reduce((a, d) => a + d.length, 0);
+        ui.applyBtn.textContent = `Applica chiusura in WME (${count} direz. su ${ids.length} seg.)`;
+      }
+    } catch (err) {
+      console.error("[Brescia Albo] Errore ricerca segmenti WME:", err);
+      matchStatusNotice = `Errore ricerca segmenti: ${(err && err.message) || err}`;
+      renderMatchStatus();
     }
   }
 
-  function focusAndMatchItem(item) {
+  function centerMapOnTarget(target, zoomLevel) {
+    const lonLat = { lat: Number(target.lat), lon: Number(target.lon) };
+    try {
+      wmeSDK.Map.setMapCenter(toPageData({ lonLat, zoomLevel }));
+      return;
+    } catch (err) {
+      console.warn("[Brescia Albo] setMapCenter con zoomLevel fallito, provo fallback:", err);
+    }
+    wmeSDK.Map.setMapCenter(toPageData({ lonLat }));
+    if (typeof wmeSDK.Map.setZoomLevel === "function") {
+      wmeSDK.Map.setZoomLevel(toPageData({ zoomLevel }));
+    }
+  }
+
+  function isWmeMapLoading() {
+    try {
+      return Boolean(wmeSDK && wmeSDK.State && typeof wmeSDK.State.isMapLoading === "function" && wmeSDK.State.isMapLoading());
+    } catch (_e) {
+      return false;
+    }
+  }
+
+  function focusAndMatchItem(item, cardEl) {
     selectedItem = item;
-    drawOverlay(item);
+    lastMatchedSegments = [];
+    lastPedestrianHits = [];
+    if (selectedCardEl && selectedCardEl !== cardEl) {
+      selectedCardEl.style.border = "1px solid #cbd5e1";
+      selectedCardEl.style.background = "#fff";
+    }
+    if (cardEl) {
+      selectedCardEl = cardEl;
+      cardEl.style.border = "2px solid #0284c7";
+      cardEl.style.background = "#f0f9ff";
+    }
+
     const poly = parsePolyline(item.polyline);
     const target =
-      Array.isArray(item.center) && item.center.length === 2
-        ? { lat: item.center[0], lon: item.center[1] }
+      Array.isArray(item.center) &&
+      item.center.length === 2 &&
+      Number.isFinite(Number(item.center[0])) &&
+      Number.isFinite(Number(item.center[1]))
+        ? { lat: Number(item.center[0]), lon: Number(item.center[1]) }
         : poly.length
           ? { lat: poly[Math.floor(poly.length / 2)][0], lon: poly[Math.floor(poly.length / 2)][1] }
           : null;
+
     if (!target) {
+      pendingMatchAfterLoad = false;
+      matchStatusNotice = "Coordinate non disponibili per questa ordinanza: centra la mappa manualmente e premi 'Riesegui ricerca qui'.";
+      runMatchOnLoadedMap();
+      if (ui.matchBox && typeof ui.matchBox.scrollIntoView === "function") {
+        ui.matchBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      return;
+    }
+
+    matchStatusNotice = "Centramento mappa e ricerca segmenti WME in corso...";
+    renderMatchStatus();
+    if (ui.matchBox && typeof ui.matchBox.scrollIntoView === "function") {
+      ui.matchBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    const token = ++matchRequestToken;
+    pendingMatchAfterLoad = true;
+
+    try {
+      centerMapOnTarget(target, 17);
+    } catch (err) {
+      pendingMatchAfterLoad = false;
+      console.error("[Brescia Albo] setMapCenter failed:", err);
+      matchStatusNotice = `Errore centramento mappa: ${(err && err.message) || err}`;
       renderMatchStatus();
       return;
     }
-    pendingMatchAfterLoad = true;
-    wmeSDK.Map.setMapCenter({ lonLat: target, zoomLevel: 17 });
-    // Also attempt immediately in case data is already cached at target zoom
+
+    try {
+      drawOverlay(item);
+    } catch (err) {
+      console.warn("[Brescia Albo] drawOverlay failed:", err);
+    }
+
+    // Attempt early match if area data is already cached, without cancelling wme-map-data-loaded when 0 results yet
     setTimeout(() => {
-      if (pendingMatchAfterLoad) {
+      if (token !== matchRequestToken || !pendingMatchAfterLoad || selectedItem !== item) return;
+      if (isWmeMapLoading()) return;
+      runMatchOnLoadedMap();
+      if (lastMatchedSegments.length > 0 || lastPedestrianHits.length > 0) {
         pendingMatchAfterLoad = false;
-        runMatchOnLoadedMap();
+        matchStatusNotice = "";
+        renderMatchStatus();
       }
-    }, 900);
+    }, 700);
+
+    // Final fallback if wme-map-data-loaded does not fire (e.g. map already centered on same tile)
+    setTimeout(() => {
+      if (token !== matchRequestToken || !pendingMatchAfterLoad || selectedItem !== item) return;
+      if (!isWmeMapLoading()) {
+        pendingMatchAfterLoad = false;
+        matchStatusNotice = "";
+      }
+      runMatchOnLoadedMap();
+    }, 2800);
   }
 
   function applyClosuresToSelection() {
@@ -509,22 +702,24 @@
     let added = 0;
     let errors = 0;
     segIds.forEach((segId) => {
-      const seg = wmeSDK.DataModel.Segments.getById({ segmentId: segId });
+      const seg = wmeSDK.DataModel.Segments.getById(toPageData({ segmentId: segId }));
       if (!seg || seg.isDrivable === false || PEDESTRIAN_ROAD_TYPES.has(Number(seg.roadType))) return;
       const dirs = decideClosureDirectionsForSegment(seg, selectedItem, poly, overrideMode);
       dirs.forEach((isForward) => {
         windows.forEach((w) => {
           try {
-            wmeSDK.DataModel.RoadClosures.addClosure({
-              segmentId: segId,
-              isForward,
-              startDate: w.startDate,
-              endDate: w.endDate,
-              description: desc,
-              fromNodeClosed,
-              isPermanent,
-              trafficEventId: null,
-            });
+            wmeSDK.DataModel.RoadClosures.addClosure(
+              toPageData({
+                segmentId: segId,
+                isForward,
+                startDate: w.startDate,
+                endDate: w.endDate,
+                description: desc,
+                fromNodeClosed,
+                isPermanent,
+                trafficEventId: null,
+              })
+            );
             added += 1;
           } catch (err) {
             errors += 1;
@@ -542,6 +737,7 @@
   function renderList() {
     if (!ui.list) return;
     ui.list.innerHTML = "";
+    selectedCardEl = null;
     const filtered = (draftData.items || []).filter((it) => {
       if (activeFilter === "review") return it.status === "review" || it.status === "suppressed";
       if (activeFilter === "closed") return it.type === "ROAD_CLOSED";
@@ -563,7 +759,11 @@
 
     filtered.forEach((item) => {
       const card = document.createElement("div");
-      card.style.cssText = "border:1px solid #cbd5e1;border-radius:6px;padding:7px;margin-bottom:6px;background:#fff;font-size:11.5px;";
+      const isSelected = Boolean(selectedItem && selectedItem.id === item.id);
+      card.style.cssText = isSelected
+        ? "border:2px solid #0284c7;border-radius:6px;padding:7px;margin-bottom:6px;background:#f0f9ff;font-size:11.5px;"
+        : "border:1px solid #cbd5e1;border-radius:6px;padding:7px;margin-bottom:6px;background:#fff;font-size:11.5px;";
+      if (isSelected) selectedCardEl = card;
 
       const top = document.createElement("div");
       top.style.cssText = "display:flex;justify-content:space-between;gap:6px;align-items:center;";
@@ -600,7 +800,7 @@
       btn.type = "button";
       btn.textContent = "Centra e trova segmenti WME";
       btn.style.cssText = "font-size:11px;padding:2px 6px;cursor:pointer;";
-      btn.addEventListener("click", () => focusAndMatchItem(item));
+      btn.addEventListener("click", () => focusAndMatchItem(item, card));
       actions.appendChild(btn);
 
       if (item.pdf_url) {
@@ -673,7 +873,7 @@
   async function init(sdk) {
     wmeSDK = sdk;
     if (wmeSDK.State && typeof wmeSDK.State.isReady === "function" && !wmeSDK.State.isReady()) {
-      await wmeSDK.Events.once({ eventName: "wme-ready" });
+      await wmeSDK.Events.once(toPageData({ eventName: "wme-ready" }));
     }
 
     const { tabLabel, tabPane } = await wmeSDK.Sidebar.registerScriptTab();
@@ -780,15 +980,15 @@
     wrap.appendChild(ui.list);
     tabPane.appendChild(wrap);
 
-    wmeSDK.Events.on({
-      eventName: "wme-map-data-loaded",
-      eventHandler: () => {
+    wmeSDK.Events.on(
+      toPageEventArgs("wme-map-data-loaded", () => {
         if (pendingMatchAfterLoad && selectedItem) {
           pendingMatchAfterLoad = false;
+          matchStatusNotice = "";
           runMatchOnLoadedMap();
         }
-      },
-    });
+      })
+    );
 
     renderMatchStatus();
     fetchDraft();
@@ -807,10 +1007,12 @@
             console.error("[Brescia Albo] getWmeSdk non trovato dopo SDK_INITIALIZED.");
             return;
           }
-          const sdk = factory({
-            scriptId: "brescia-albo-closures",
-            scriptName: "Brescia Albo Closures",
-          });
+          const sdk = factory(
+            toPageData({
+              scriptId: "brescia-albo-closures",
+              scriptName: "Brescia Albo Closures",
+            })
+          );
           return init(sdk);
         })
         .catch((err) => {
@@ -821,10 +1023,12 @@
 
     if (typeof getSdkFn === "function") {
       try {
-        const sdk = getSdkFn({
-          scriptId: "brescia-albo-closures",
-          scriptName: "Brescia Albo Closures",
-        });
+        const sdk = getSdkFn(
+          toPageData({
+            scriptId: "brescia-albo-closures",
+            scriptName: "Brescia Albo Closures",
+          })
+        );
         init(sdk).catch((err) => {
           console.error("[Brescia Albo] Errore inizializzazione WME SDK:", err);
         });
